@@ -1046,6 +1046,13 @@
         if (info && info.mode === 'desktop') {
           runtime.isDesktopHost = true;
           document.getElementById('aboutRuntimeMode').textContent = 'Windows 桌面客户端模式（支持一键热更新）';
+          // 桌面端心跳保活与关闭通知
+          setInterval(() => {
+            fetch('/api/ping', { cache: 'no-store' }).catch(() => {});
+          }, 5000);
+          window.addEventListener('beforeunload', () => {
+            try { navigator.sendBeacon('/api/bye'); } catch (e) {}
+          });
         }
       }
     } catch (e) {}

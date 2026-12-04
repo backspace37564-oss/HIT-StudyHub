@@ -14,7 +14,7 @@ import zipfile
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 APP_NAME = "HIT 工科刷题宝"
-APP_VERSION = "1.0.0"
+APP_VERSION = "1.0.1"
 GITHUB_OWNER = "backspace37564-oss"
 GITHUB_REPO = "HIT-StudyHub"
 PREFERRED_PORT = 18650
@@ -128,13 +128,18 @@ def do_hot_update(web_dir):
     return {"ok": True, "updatedFiles": updated, "version": new_ver, "message": f"已同步 {updated} 个文件（当前版本 v{new_ver}）"}
 
 
-def make_handler(web_dir):
+def make_handler(web_dir, lifecycle):
     class StudyHubHandler(SimpleHTTPRequestHandler):
         def __init__(self, *args, **kwargs):
             super().__init__(*args, directory=web_dir, **kwargs)
 
         def log_message(self, format, *args):
             pass
+
+        def _touch(self):
+            lifecycle["last_seen"] = time.time()
+            lifecycle["connected"] = True
+            lifecycle["bye_at"] = None
 
         def _send_json(self, obj, status=200):
             body = json.dumps(obj, ensure_ascii=False).encode("utf-8")
@@ -146,6 +151,10 @@ def make_handler(web_dir):
             self.wfile.write(body)
 
         def do_GET(self):
+            self._touch()
+            if self.path.startswith("/api/ping"):
+                self._send_json({"ok": True})
+                return
             if self.path.startswith("/api/info"):
                 self._send_json({
                     "mode": "desktop",
@@ -165,6 +174,11 @@ def make_handler(web_dir):
             super().do_GET()
 
         def do_POST(self):
+            if self.path.startswith("/api/bye"):
+                lifecycle["bye_at"] = time.time()
+                self._send_json({"ok": True})
+                return
+            self._touch()
             if self.path.startswith("/api/do-update"):
                 try:
                     res = do_hot_update(web_dir)
@@ -208,11 +222,12 @@ def launch_window(url):
             browser,
             f"--app={url}",
             f"--user-data-dir={profile_dir}",
+            "--new-window",
             "--window-size=1320,860",
         ]
-        return subprocess.Popen(cmd)
+        subprocess.Popen(cmd)
+        return
     webbrowser.open(url)
-    return None
 
 
 def main():
@@ -220,30 +235,44 @@ def main():
     sync_bundled_web(web_dir)
 
     if is_port_in_use(PREFERRED_PORT):
-        # 已有实例在运行，直接拉起独立窗口
         launch_window(f"http://127.0.0.1:{PREFERRED_PORT}/index.html")
         return
 
+    lifecycle = {
+        "started_at": time.time(),
+        "last_seen": time.time(),
+        "connected": False,
+        "bye_at": None,
+    }
+
     port = PREFERRED_PORT
     try:
-        server = ThreadingHTTPServer(("127.0.0.1", port), make_handler(web_dir))
+        server = ThreadingHTTPServer(("127.0.0.1", port), make_handler(web_dir, lifecycle))
     except OSError:
-        server = ThreadingHTTPServer(("127.0.0.1", 0), make_handler(web_dir))
+        server = ThreadingHTTPServer(("127.0.0.1", 0), make_handler(web_dir, lifecycle))
         port = server.server_address[1]
 
     t = threading.Thread(target=server.serve_forever, daemon=True)
     t.start()
 
+    # 等待端口就绪后再拉起窗口
+    time.sleep(0.35)
     url = f"http://127.0.0.1:{port}/index.html"
-    proc = launch_window(url)
+    launch_window(url)
 
     try:
-        if proc is not None:
-            proc.wait()
-            time.sleep(0.5)
-        else:
-            while True:
-                time.sleep(60)
+        while True:
+            time.sleep(1.0)
+            now = time.time()
+            # 页面主动触发关闭且 4 秒内无刷新重连 -> 自动退出
+            if lifecycle["bye_at"] is not None and (now - lifecycle["bye_at"]) > 4.0:
+                break
+            # 页面已连接但超过 25 秒无心跳（窗口被强制关闭）-> 自动退出
+            if lifecycle["connected"] and (now - lifecycle["last_seen"]) > 25.0:
+                break
+            # 启动超过 90 秒仍无任何访问 -> 自动退出
+            if not lifecycle["connected"] and (now - lifecycle["started_at"]) > 90.0:
+                break
     except KeyboardInterrupt:
         pass
     finally:
