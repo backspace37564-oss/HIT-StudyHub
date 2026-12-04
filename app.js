@@ -17,7 +17,7 @@
   const APP_CONFIG = window.APP_CONFIG || {
     appName: '巴比伦',
     appSubtitle: 'BABYLON // ARCHIVE',
-    version: '1.3.1',
+    version: '1.3.2',
     githubOwner: 'backspace37564-oss',
     githubRepo: 'HIT-StudyHub',
     author: 'backspace37564-oss',
@@ -268,9 +268,11 @@
     document.getElementById('chapterHero').innerHTML = `
       <span class="hero-watermark" aria-hidden="true">${numStr}</span>
       <span class="hero-reticle" aria-hidden="true"></span>
-      <span class="oe-eyebrow archive-eyebrow"><span class="archive-node">NODE ${numStr}</span><span class="archive-separator">//</span><span>SECTOR ${numStr} · ${escHtml(ARCHIVE_SECTORS[ch.id] || 'CONTROL ARCHIVE')}</span><span class="archive-weight">${escHtml(ch.examWeight || 'CORE SYLLABUS')}</span></span>
-      <h2>${escHtml(ch.title)}</h2>
-      <p>${escHtml(ch.summary)}</p>
+      <div class="chapter-hero-copy">
+        <span class="oe-eyebrow archive-eyebrow"><span class="archive-node">NODE ${numStr}</span><span class="archive-separator">//</span><span>SECTOR ${numStr} · ${escHtml(ARCHIVE_SECTORS[ch.id] || 'CONTROL ARCHIVE')}</span><span class="archive-weight">${escHtml(ch.examWeight || 'CORE SYLLABUS')}</span></span>
+        <h2>${escHtml(ch.title)}</h2>
+        <p>${escHtml(ch.summary)}</p>
+      </div>
       <div class="hero-kpi-row">
         <div class="hero-kpi"><span class="hero-kpi-val">${chQs.length}</span><span class="hero-kpi-lbl">本章总题数</span></div>
         <div class="hero-kpi"><span class="hero-kpi-val">${origAnsCnt}</span><span class="hero-kpi-lbl">原题 / 学生解答</span></div>
@@ -384,13 +386,20 @@
     renderMath(container);
   }
 
+  function buildOptionContent(opt, idx) {
+    const letter = String.fromCharCode(65 + idx);
+    const prefix = new RegExp(String.raw`^\s*${letter}\s*[.、．:：)]\s*`, 'i');
+    const text = String(opt ?? '').replace(prefix, '');
+    return `<span class="q-option-letter">${letter}</span><span class="q-option-text">${escHtml(text)}</span>`;
+  }
+
   function buildBrowseCardHtml(q, indexNum, showWrongEditor) {
     const isWrong = !!state.wrong[q.id];
     const isMastered = !!state.mastered[q.id];
     const ch = CHAPTER_MAP[q.chapterId];
     const aType = q.answerSourceType || (q.hasOfficialAnswer ? 'original' : 'ai');
     const optsHtml = (q.options && q.options.length)
-      ? `<div class="q-options">${q.options.map(opt => `<div class="q-option-btn" style="cursor:default;">${escHtml(opt)}</div>`).join('')}</div>`
+      ? `<div class="q-options">${q.options.map((opt, idx) => `<div class="q-option-btn" style="cursor:default;">${buildOptionContent(opt, idx)}</div>`).join('')}</div>`
       : '';
     const figHtml = q.figureImg
       ? `<div class="q-figure-box">
@@ -418,18 +427,25 @@
     return `
       <article class="q-card ${isWrong ? 'is-wrong' : isMastered ? 'is-mastered' : ''}" data-qid="${q.id}">
         <div class="q-head">
-          <div class="q-tags">
-            <span class="pill pill-ink num">${String(indexNum).padStart(2, '0')} · ${escHtml(q.type)}</span>
-            <span class="pill pill-paper">${escHtml(q.sourceCategory || '本科真题')}</span>
-            <span class="pill ${ansSrcPillClass(aType)}" title="${escHtml(ansSrcFull(q))}">答案：${escHtml(ansSrcShort(q))}</span>
-            ${ch ? `<span class="pill pill-paper">第${ch.num}章 ${escHtml(ch.shortTitle)}</span>` : ''}
-            ${calcBadge}
-            <span class="pill pill-paper">${diffLabel(q.difficulty)}</span>
-            ${(q.knowledgePoints || []).map(k => `<span class="pill pill-slate">${escHtml(k)}</span>`).join('')}
-            ${isWrong ? `<span class="pill pill-crimson">错题</span>` : ''}
-            ${isMastered ? `<span class="pill pill-slate">已掌握</span>` : ''}
+          <div class="q-heading-main">
+            <div class="q-index-block" aria-label="第 ${indexNum} 题，${escHtml(q.type)}">
+              <span class="q-index-num">${String(indexNum).padStart(2, '0')}</span>
+              <span class="q-index-type">${escHtml(q.type)}</span>
+            </div>
+            <div class="q-meta">
+              <div class="q-tags">
+                <span class="pill pill-paper">${escHtml(q.sourceCategory || '本科真题')}</span>
+                <span class="pill ${ansSrcPillClass(aType)}" title="${escHtml(ansSrcFull(q))}">答案：${escHtml(ansSrcShort(q))}</span>
+                ${ch ? `<span class="pill pill-paper">第${ch.num}章 ${escHtml(ch.shortTitle)}</span>` : ''}
+                ${calcBadge}
+                <span class="pill pill-paper">${diffLabel(q.difficulty)}</span>
+                ${(q.knowledgePoints || []).map(k => `<span class="pill pill-slate">${escHtml(k)}</span>`).join('')}
+                ${isWrong ? `<span class="pill pill-crimson">错题</span>` : ''}
+                ${isMastered ? `<span class="pill pill-slate">已掌握</span>` : ''}
+              </div>
+              <div class="q-source"><span class="q-source-label">SOURCE</span><span>题源：${escHtml(q.source)}</span></div>
+            </div>
           </div>
-          <div class="q-source">题源：${escHtml(q.source)}</div>
         </div>
         <div class="q-stem">${escHtml(q.stem)}</div>
         ${figHtml}
@@ -790,7 +806,7 @@
         } else if (selOpt === letter) {
           cls += ' selected';
         }
-        return `<button class="${cls}" data-opt="${letter}" ${selOpt ? 'disabled' : ''}>${escHtml(opt)}</button>`;
+        return `<button class="${cls}" data-opt="${letter}" ${selOpt ? 'disabled' : ''}>${buildOptionContent(opt, idx)}</button>`;
       }).join('')}</div>`;
     } else {
       optsHtml = `<textarea class="scratchpad" id="runnerScratch" placeholder="草稿区：记录传递函数、关键步骤或自测结论...">${escHtml(state.drafts[qid] || '')}</textarea>`;
@@ -810,19 +826,26 @@
     const card = document.getElementById('runnerCard');
     card.innerHTML = `
       <div class="q-head">
-        <div class="q-tags">
-          <span class="pill pill-ink num">${String(sess.idx + 1).padStart(2, '0')} · ${escHtml(q.type)}</span>
-          <span class="pill pill-paper">${escHtml(q.sourceCategory || '本科真题')}</span>
-          <span class="pill ${ansSrcPillClass(aType)}" title="${escHtml(ansSrcFull(q))}">答案：${escHtml(ansSrcShort(q))}</span>
-          ${ch ? `<span class="pill pill-paper">第${ch.num}章 ${escHtml(ch.shortTitle)}</span>` : ''}
-          ${calcBadge}
-          <span class="pill pill-paper">${diffLabel(q.difficulty)}</span>
-          ${(q.knowledgePoints || []).map(k => `<span class="pill pill-slate">${escHtml(k)}</span>`).join('')}
+        <div class="q-heading-main">
+          <div class="q-index-block" aria-label="第 ${sess.idx + 1} 题，${escHtml(q.type)}">
+            <span class="q-index-num">${String(sess.idx + 1).padStart(2, '0')}</span>
+            <span class="q-index-type">${escHtml(q.type)}</span>
+          </div>
+          <div class="q-meta">
+            <div class="q-tags">
+              <span class="pill pill-paper">${escHtml(q.sourceCategory || '本科真题')}</span>
+              <span class="pill ${ansSrcPillClass(aType)}" title="${escHtml(ansSrcFull(q))}">答案：${escHtml(ansSrcShort(q))}</span>
+              ${ch ? `<span class="pill pill-paper">第${ch.num}章 ${escHtml(ch.shortTitle)}</span>` : ''}
+              ${calcBadge}
+              <span class="pill pill-paper">${diffLabel(q.difficulty)}</span>
+              ${(q.knowledgePoints || []).map(k => `<span class="pill pill-slate">${escHtml(k)}</span>`).join('')}
+            </div>
+            <div class="q-source"><span class="q-source-label">SOURCE</span><span>题源：${escHtml(q.source)}</span></div>
+          </div>
         </div>
-        <div class="q-source">题源：${escHtml(q.source)}</div>
       </div>
 
-      <div class="q-stem" style="font-size:1.04rem;">${escHtml(q.stem)}</div>
+      <div class="q-stem">${escHtml(q.stem)}</div>
       ${figHtml}
       ${optsHtml}
 
@@ -1235,6 +1258,7 @@
     document.getElementById('activeSubjectTag').textContent = activeSubject.tag || '01';
     document.getElementById('activeSubjectName').textContent = activeSubject.name;
     document.getElementById('navVersionText').textContent = `v${APP_CONFIG.version}`;
+    document.getElementById('archiveLogVersion').textContent = `LOG · v${APP_CONFIG.version}`;
     document.getElementById('aboutAppName').textContent = APP_CONFIG.appName;
     document.getElementById('aboutCurVer').textContent = `v${APP_CONFIG.version}`;
     const repoUrl = `https://github.com/${APP_CONFIG.githubOwner}/${APP_CONFIG.githubRepo}`;

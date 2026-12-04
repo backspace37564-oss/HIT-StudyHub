@@ -57,7 +57,7 @@
         <button class="btn-dark-outline" id="btnStatsModal">进度</button>
         <button class="btn-dark-outline" id="btnBackupModal">备份</button>
         <button class="btn-dark-outline" id="btnAboutModal">
-          <span class="num" id="navVersionText">v1.3.1</span><span class="update-dot hidden" id="navUpdateDot"></span>
+          <span class="num" id="navVersionText">v1.3.2</span><span class="update-dot hidden" id="navUpdateDot"></span>
         </button>
       </div>
     </div>
@@ -70,7 +70,7 @@
       <div class="chapters-layout">
         <aside class="chapter-sidebar">
           <div class="sidebar-header">
-            <h2><span class="archive-log-label">LOG · v1.3.1</span>SYLLABUS · 考纲</h2>
+            <h2><span class="archive-log-label" id="archiveLogVersion">LOG · v1.3.2</span>SYLLABUS · 考纲</h2>
             <span class="muted-text num" id="totalQCount">0 题</span>
           </div>
           <div id="chapterNavList" class="chapter-nav-list"></div>
@@ -297,7 +297,7 @@
     <!-- ==================== 视图3：错题库 ==================== -->
     <section id="view-wrong" class="view-section">
       <div class="oe-dark-banner">
-        <span class="hero-watermark">03</span>
+        <span class="hero-watermark" aria-hidden="true">03</span>
         <div class="banner-flex">
           <div>
             <span class="oe-eyebrow">03 · ERRATA ARCHIVE</span>
@@ -333,7 +333,7 @@
     <!-- ==================== 视图4：历年原卷 ==================== -->
     <section id="view-papers" class="view-section">
       <div class="oe-dark-banner">
-        <span class="hero-watermark">04</span>
+        <span class="hero-watermark" aria-hidden="true">04</span>
         <span class="oe-eyebrow">04 · SOURCE ARCHIVE</span>
         <h2>历年原卷、课件与作业汇编</h2>
         <p>按真实试卷、课件例题集与课程作业分组索引，支持整套顺序刷题。</p>
@@ -377,7 +377,7 @@
             <div>
               <h4 id="aboutAppName">巴比伦</h4>
               <p class="about-archive-label">BABYLON // ARCHIVE · LOG 01</p>
-              <p class="muted-text" style="color:var(--oe-dark-muted);">版本 <strong class="num" id="aboutCurVer" style="color:#fff;">v1.3.1</strong> · <span id="aboutRuntimeMode">网页 / PWA 模式</span></p>
+              <p class="muted-text" style="color:var(--oe-dark-muted);">版本 <strong class="num" id="aboutCurVer" style="color:#fff;">v1.3.2</strong> · <span id="aboutRuntimeMode">网页 / PWA 模式</span></p>
             </div>
           </div>
           <div class="about-links">
@@ -400,7 +400,7 @@
   </div>
 
   <!-- 高清图灯箱 -->
-  <div id="lightboxModal" class="modal hidden">
+  <div id="lightboxModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="原卷高清图示预览">
     <div class="modal-backdrop" data-close-modal="lightboxModal"></div>
     <div class="lightbox-content">
       <div class="lightbox-head">
@@ -408,7 +408,7 @@
         <button class="btn btn-sm btn-outline-dark" data-close-modal="lightboxModal">关闭</button>
       </div>
       <div class="lightbox-body">
-        <img id="lightboxImg" src="" alt="原卷图示" />
+        <img id="lightboxImg" src="" alt="原卷高清图示" />
       </div>
     </div>
   </div>
