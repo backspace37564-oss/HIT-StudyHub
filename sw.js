@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hit-studyhub-v1.0.0';
+const CACHE_NAME = 'hit-studyhub-v1.1.0';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -8,7 +8,10 @@ const CORE_ASSETS = [
   './data/subjects.js',
   './data/auto_control.js',
   './assets/icon-192.png',
-  './assets/icon-512.png'
+  './assets/icon-512.png',
+  './vendor/katex.min.css',
+  './vendor/katex.min.js',
+  './vendor/auto-render.min.js'
 ];
 
 self.addEventListener('install', event => {

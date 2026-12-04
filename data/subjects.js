@@ -1,6 +1,6 @@
 window.APP_CONFIG = {
   appName: "HIT 工科刷题宝",
-  version: "1.0.2",
+  version: "1.1.0",
   githubOwner: "backspace37564-oss",
   githubRepo: "HIT-StudyHub",
   author: "backspace37564-oss"
@@ -13,7 +13,7 @@ window.SUBJECT_REGISTRY = [
     "icon": "🎛️",
     "status": "ready",
     "dataFile": "data/auto_control.js",
-    "desc": "哈工大 801 考研真题、本部/深圳本科期末真题与精选作业（9章 274 题）",
+    "desc": "哈工大 801 考研真题、本部/深圳本科真题、本课课件例题与原版作业题（9章 372 题，纯离线公式渲染）",
     "defaultExcludedChapters": [
       "ch7",
       "ch9"

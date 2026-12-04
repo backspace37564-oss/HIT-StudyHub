@@ -14,7 +14,7 @@ import zipfile
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 APP_NAME = "HIT 工科刷题宝"
-APP_VERSION = "1.0.2"
+APP_VERSION = "1.1.0"
 GITHUB_OWNER = "backspace37564-oss"
 GITHUB_REPO = "HIT-StudyHub"
 PREFERRED_PORT = 18650
@@ -27,6 +27,7 @@ WEB_ITEMS = [
     "sw.js",
     "data",
     "assets",
+    "vendor",
 ]
 
 
