@@ -1,12 +1,12 @@
 # 巴比伦 · BABYLON
 
-**BABYLON // ARCHIVE · v1.3.0**
+**BABYLON // ARCHIVE · v1.3.1**
 
 面向哈尔滨工业大学（HIT / HITSZ）本科学习与 801 考研备考的离线刷题档案。当前完整收录《自动控制原理》372 题，支持 Windows 绿色客户端、手机 PWA、离线 KaTeX 公式、错题复盘、组卷模考和多科目扩展。
 
 - 仓库：https://github.com/backspace37564-oss/HIT-StudyHub
 - 网页版 / 手机 PWA：https://backspace37564-oss.github.io/HIT-StudyHub/
-- Windows 下载：在 [Releases](https://github.com/backspace37564-oss/HIT-StudyHub/releases) 获取 `Babylon_v1.3.0_Windows.exe`
+- Windows 下载：在 [Releases](https://github.com/backspace37564-oss/HIT-StudyHub/releases) 获取 `Babylon_v1.3.1_Windows.exe`
 
 ## 题库范围与答案来源
 
@@ -28,7 +28,7 @@
 
 - **章节考纲**：按 9 章查看考纲、核心公式、知识点与对应题目。
 - **自定义组卷**：按章节、题型、题量与计算量筛选；支持顺序刷题、随机组卷和标准模考预设。
-- **逐题训练**：答案默认折叠，选择题即时判分，主观题提供草稿与计时。
+- **逐题训练**：答案默认折叠，选择题即时判分，答错自动收入错题库；主观题提供草稿与计时。
 - **错题与进度**：错因标签、复盘笔记、掌握进度、JSON 导入 / 导出备份。
 - **历年原卷**：集中查看带原始出处的试卷题目与附图。
 - **多科目架构**：预留《信号与系统》《电路与电子技术》《工程数学》等科目槽位。
@@ -42,7 +42,7 @@ KaTeX 及其字体、自动渲染脚本均随项目保存在 `vendor/`，题目�
 
 ## Windows 一键客户端
 
-1. 下载并双击 `Babylon_v1.3.0_Windows.exe`；本地打包文件名为 `巴比伦.exe`。
+1. 下载并双击 `Babylon_v1.3.1_Windows.exe`；本地打包文件名为 `巴比伦.exe`。
 2. 无需安装 Python、Node.js 或其他运行环境，程序会启动本地服务并打开独立应用窗口。
 3. 点击右上角版本号，在「关于与更新」中检查新版本；确认后可一键同步最新题库和界面。
 4. 在线更新只同步网页资源，不主动清空本地学习记录。更新前建议先导出备份。
@@ -80,7 +80,7 @@ KaTeX 及其字体、自动渲染脚本均随项目保存在 `vendor/`，题目�
 python -m PyInstaller --noconfirm --onefile --windowed --name "巴比伦" --icon "assets/app.ico" --add-data "index.html;." --add-data "styles.css;." --add-data "app.js;." --add-data "manifest.json;." --add-data "sw.js;." --add-data "data;data" --add-data "assets;assets" --add-data "vendor;vendor" desktop_launcher.py
 ```
 
-构建产物位于 `dist/巴比伦.exe`。用于 GitHub Release 的英文副本命名为 `dist/Babylon_v1.3.0_Windows.exe`。
+构建产物位于 `dist/巴比伦.exe`。用于 GitHub Release 的英文副本命名为 `dist/Babylon_v1.3.1_Windows.exe`。
 
 ## 项目结构
 

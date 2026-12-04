@@ -17,7 +17,7 @@
   const APP_CONFIG = window.APP_CONFIG || {
     appName: '巴比伦',
     appSubtitle: 'BABYLON // ARCHIVE',
-    version: '1.3.0',
+    version: '1.3.1',
     githubOwner: 'backspace37564-oss',
     githubRepo: 'HIT-StudyHub',
     author: 'backspace37564-oss',
@@ -80,16 +80,48 @@
     };
   }
 
+  function isPlainRecord(value) {
+    return !!value && typeof value === 'object' && !Array.isArray(value);
+  }
+
+  function normalizeBuilderPrefs(rawPrefs) {
+    const defaults = getDefaultBuilderPrefs();
+    const raw = isPlainRecord(rawPrefs) ? rawPrefs : {};
+    const prefs = { ...defaults, ...raw };
+    const validChapterIds = new Set(BANK.chapters.map(c => c.id));
+    prefs.selChapters = Array.isArray(raw.selChapters)
+      ? [...new Set(raw.selChapters.filter(id => validChapterIds.has(id)))]
+      : defaults.selChapters;
+
+    const rawCounts = isPlainRecord(raw.typeCounts) ? raw.typeCounts : {};
+    prefs.typeCounts = Object.fromEntries(QUESTION_TYPES.map(t => [
+      t,
+      Math.max(0, parseInt(rawCounts[t] ?? defaults.typeCounts[t], 10) || 0),
+    ]));
+
+    const allowedValues = {
+      orderMode: ['by_type', 'random'],
+      bigCalcLoad: ['all', 'light', 'medium', 'heavy'],
+      ansSrc: ['all', 'original', 'student', 'ai'],
+      diff: ['all', '1', '2', '3', '4', '5'],
+      pool: ['all', 'unseen_first', 'wrong_only'],
+    };
+    Object.entries(allowedValues).forEach(([key, values]) => {
+      if (!values.includes(prefs[key])) prefs[key] = defaults[key];
+    });
+    if (typeof prefs.srcCat !== 'string' || !prefs.srcCat) prefs.srcCat = 'all';
+    return prefs;
+  }
+
   function ensureSubjectState(sid) {
-    if (!rootState.bySubject[sid]) {
-      rootState.bySubject[sid] = { mastered: {}, wrong: {}, drafts: {}, builderPrefs: null };
-    }
-    const s = rootState.bySubject[sid];
-    if (!s.builderPrefs) {
-      s.builderPrefs = getDefaultBuilderPrefs();
-    } else if (!s.builderPrefs.ansSrc) {
-      s.builderPrefs.ansSrc = 'all';
-    }
+    if (!isPlainRecord(rootState.bySubject)) rootState.bySubject = {};
+    const existing = rootState.bySubject[sid];
+    const s = isPlainRecord(existing) ? existing : {};
+    rootState.bySubject[sid] = s;
+    if (!isPlainRecord(s.mastered)) s.mastered = {};
+    if (!isPlainRecord(s.wrong)) s.wrong = {};
+    if (!isPlainRecord(s.drafts)) s.drafts = {};
+    s.builderPrefs = normalizeBuilderPrefs(s.builderPrefs);
     return s;
   }
 
@@ -746,9 +778,9 @@
         </div>`
       : '';
 
+    const correctLetter = (q.answer || '').trim().charAt(0).toUpperCase();
     let optsHtml = '';
     if (q.options && q.options.length) {
-      const correctLetter = (q.answer || '').trim().charAt(0).toUpperCase();
       optsHtml = `<div class="q-options">${q.options.map((opt, idx) => {
         const letter = String.fromCharCode(65 + idx);
         let cls = 'q-option-btn';
@@ -758,7 +790,7 @@
         } else if (selOpt === letter) {
           cls += ' selected';
         }
-        return `<button class="${cls}" data-opt="${letter}">${escHtml(opt)}</button>`;
+        return `<button class="${cls}" data-opt="${letter}" ${selOpt ? 'disabled' : ''}>${escHtml(opt)}</button>`;
       }).join('')}</div>`;
     } else {
       optsHtml = `<textarea class="scratchpad" id="runnerScratch" placeholder="草稿区：记录传递函数、关键步骤或自测结论...">${escHtml(state.drafts[qid] || '')}</textarea>`;
@@ -836,7 +868,18 @@
     renderMath(card);
 
     card.querySelectorAll('.q-option-btn[data-opt]').forEach(btn => {
-      btn.addEventListener('click', () => { sess.selectedOpt[qid] = btn.dataset.opt; renderRunnerQuestion(); });
+      btn.addEventListener('click', () => {
+        if (sess.selectedOpt[qid]) return;
+        sess.selectedOpt[qid] = btn.dataset.opt;
+        sess.revealed[qid] = true;
+        const isCorrect = sess.selectedOpt[qid] === correctLetter;
+        if (!isCorrect && !state.wrong[qid]) {
+          state.wrong[qid] = { addedAt: Date.now(), tag: '', note: '' };
+          saveState();
+        }
+        showToast(isCorrect ? '回答正确' : '回答错误，已收入错题库');
+        renderRunnerQuestion();
+      });
     });
     const scratch = document.getElementById('runnerScratch');
     if (scratch) scratch.addEventListener('change', () => { state.drafts[qid] = scratch.value; saveState(); });
@@ -1354,13 +1397,26 @@
       reader.onload = () => {
         try {
           const parsed = JSON.parse(reader.result);
-          if (parsed.bySubject) rootState = parsed;
-          else rootState.bySubject[activeSubject.id] = { mastered: parsed.mastered || {}, wrong: parsed.wrong || {}, drafts: parsed.drafts || {}, builderPrefs: getDefaultBuilderPrefs() };
+          if (!isPlainRecord(parsed)) throw new Error('Invalid backup root');
+          if (parsed.bySubject !== undefined) {
+            if (!isPlainRecord(parsed.bySubject)) throw new Error('Invalid subject state');
+            rootState = { activeSubjectId: activeSubject.id, bySubject: parsed.bySubject };
+          } else {
+            rootState.bySubject[activeSubject.id] = {
+              mastered: parsed.mastered || {},
+              wrong: parsed.wrong || {},
+              drafts: parsed.drafts || {},
+              builderPrefs: parsed.builderPrefs || getDefaultBuilderPrefs(),
+            };
+          }
           state = ensureSubjectState(activeSubject.id);
           saveState(); renderChapterView(); renderBuilderPanel();
+          if (ui.view === 'wrong') renderWrongView();
           document.getElementById('backupMsg').textContent = '导入成功，已恢复进度、错题库与组卷记忆。';
         } catch (err) {
           document.getElementById('backupMsg').textContent = '文件格式无效，请选择合法的备份 JSON。';
+        } finally {
+          e.target.value = '';
         }
       };
       reader.readAsText(file);

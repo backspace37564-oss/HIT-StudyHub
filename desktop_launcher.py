@@ -14,7 +14,7 @@ import zipfile
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 APP_NAME = "巴比伦"
-APP_VERSION = "1.3.0"
+APP_VERSION = "1.3.1"
 GITHUB_OWNER = "backspace37564-oss"
 GITHUB_REPO = "HIT-StudyHub"
 PREFERRED_PORT = 18650
@@ -117,10 +117,15 @@ def do_hot_update(web_dir):
             if not member.startswith(prefix) or member.endswith("/"):
                 continue
             rel = member[len(prefix):]
-            top = rel.split("/")[0]
+            parts = re.split(r"[/\\]", rel)
+            if not rel or any(part in ("", ".", "..") for part in parts):
+                continue
+            top = parts[0]
             if top not in WEB_ITEMS:
                 continue
-            target = os.path.join(web_dir, rel.replace("/", os.sep))
+            target = os.path.abspath(os.path.join(web_dir, rel.replace("/", os.sep)))
+            if os.path.commonpath([os.path.abspath(web_dir), target]) != os.path.abspath(web_dir):
+                continue
             os.makedirs(os.path.dirname(target), exist_ok=True)
             with zf.open(member) as src, open(target, "wb") as dst:
                 shutil.copyfileobj(src, dst)
