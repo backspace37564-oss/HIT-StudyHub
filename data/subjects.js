@@ -1,7 +1,7 @@
 window.APP_CONFIG = {
-  appName: "墨枢题研",
-  appSubtitle: "MOSHU DOSSIER",
-  version: "1.2.0",
+  appName: "巴比伦",
+  appSubtitle: "BABYLON // ARCHIVE",
+  version: "1.3.0",
   githubOwner: "backspace37564-oss",
   githubRepo: "HIT-StudyHub",
   author: "backspace37564-oss"

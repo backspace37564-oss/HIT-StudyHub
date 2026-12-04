@@ -13,8 +13,8 @@ import webbrowser
 import zipfile
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
-APP_NAME = "墨枢题研"
-APP_VERSION = "1.2.0"
+APP_NAME = "巴比伦"
+APP_VERSION = "1.3.0"
 GITHUB_OWNER = "backspace37564-oss"
 GITHUB_REPO = "HIT-StudyHub"
 PREFERRED_PORT = 18650
@@ -211,6 +211,8 @@ def find_app_browser():
 
 
 def launch_window(url):
+    if os.environ.get("BABYLON_NO_BROWSER") == "1":
+        return
     browser = find_app_browser()
     if browser:
         profile_dir = os.path.join(

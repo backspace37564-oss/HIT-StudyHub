@@ -1,4 +1,4 @@
-/* 墨枢题研 · MOSHU DOSSIER
+/* 巴比伦 · BABYLON // ARCHIVE
  * Strictly aligned with Obsidian Editorial Design System (--oe-*)
  * Alternating Obsidian Dark (#0E0F12) x Warm Paper (#F7F6F2) + Surgical Crimson (#D61F3C) */
 :root {
@@ -25,6 +25,9 @@
   --oe-crimson-soft: #FDF1F3;
   --oe-crimson-line: #E58A99;
 
+  /* I/O-inspired archive trace: used only for tiny node labels and status dots. */
+  --oe-archive-cyan: #38BDF8;
+
   --oe-gold: #C89B3C;
   --oe-gold-text: #7A5A12;
   --oe-gold-soft: #FBF6E8;
@@ -34,9 +37,9 @@
   --oe-slate-soft: #EFF3F7;
   --oe-slate-line: #A3B4C6;
 
-  --oe-font-sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --oe-font-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", Georgia, serif;
-  --oe-font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --oe-font-sans: "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", "Inter", system-ui, sans-serif;
+  --oe-font-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+  --oe-font-mono: "JetBrains Mono", "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
 
   --oe-radius-sm: 3px;
   --oe-radius-md: 6px;
@@ -49,6 +52,7 @@ body {
   font-family: var(--oe-font-serif);
   background: var(--oe-paper);
   color: var(--oe-body);
+  font-size: 16px;
   line-height: 1.8;
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
@@ -57,10 +61,19 @@ body {
 h1, h2, h3, h4, h5, button, input, select, label {
   font-family: var(--oe-font-sans);
 }
+h1, h2, h3 { letter-spacing: -0.02em; }
+h1 { font-weight: 900; }
+h2, h3 { font-weight: 800; }
 
 .hidden { display: none !important; }
 .muted-text { color: var(--oe-muted); font-family: var(--oe-font-sans); font-size: 0.85rem; }
-.num, .oe-num { font-variant-numeric: tabular-nums; font-family: var(--oe-font-mono); }
+.num, .oe-num, .archive-log-label, .brand-en, .archive-status, .subj-tag,
+.tab-num, .ch-nav-num, .ch-nav-cnt, .hero-kpi-val, .badge-count, .match-num,
+.type-qty-avail, .type-qty-input, .timer-pill, .progress-text, .dot-btn,
+.stat-val, .m-num {
+  font-family: var(--oe-font-mono);
+  font-variant-numeric: tabular-nums lining-nums;
+}
 
 /* ==================== 顶部曜石导航栏 ==================== */
 .topbar {
@@ -174,6 +187,17 @@ h1, h2, h3, h4, h5, button, input, select, label {
   background: var(--oe-crimson);
 }
 
+.archive-status {
+  display: inline-flex; align-items: center; gap: 6px;
+  color: var(--oe-archive-cyan); font-family: var(--oe-font-mono);
+  font-size: 0.58rem; letter-spacing: 0.12em; white-space: nowrap;
+  opacity: 0.78;
+}
+.archive-status-dot {
+  width: 4px; height: 4px; border-radius: 50%;
+  background: var(--oe-archive-cyan); flex: 0 0 auto;
+}
+
 /* ==================== 按钮系统（零渐变、零重阴影） ==================== */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
@@ -235,6 +259,12 @@ h1, h2, h3, h4, h5, button, input, select, label {
   font-size: 0.78rem; font-weight: 800; letter-spacing: 0.16em;
   text-transform: uppercase; color: var(--oe-ink);
 }
+.archive-log-label {
+  display: block; margin-bottom: 2px;
+  color: var(--oe-archive-cyan); font-family: var(--oe-font-mono);
+  font-size: 0.56rem; font-weight: 500; letter-spacing: 0.13em;
+  opacity: 0.72;
+}
 .chapter-nav-list { display: flex; flex-direction: column; gap: 4px; }
 .chapter-nav-item {
   width: 100%; text-align: left;
@@ -270,6 +300,25 @@ h1, h2, h3, h4, h5, button, input, select, label {
   padding: 26px 28px;
   margin-bottom: 20px;
 }
+.chapter-hero::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    linear-gradient(to right, #fff 1px, transparent 1px),
+    linear-gradient(to bottom, #fff 1px, transparent 1px);
+  background-size: 56px 56px;
+  opacity: 0.05;
+}
+.hero-reticle {
+  position: absolute; right: 54px; top: 50%; width: 112px; height: 112px;
+  margin-top: -56px; border: 1px solid #fff; border-radius: 50%;
+  opacity: 0.05; pointer-events: none;
+}
+.hero-reticle::before, .hero-reticle::after {
+  content: ""; position: absolute; background: #fff;
+}
+.hero-reticle::before { left: -22px; right: -22px; top: 50%; height: 1px; }
+.hero-reticle::after { top: -22px; bottom: -22px; left: 50%; width: 1px; }
+.chapter-hero h2, .chapter-hero p, .chapter-hero .hero-kpi-row { position: relative; z-index: 1; }
 .hero-watermark {
   position: absolute; right: 20px; top: -14px;
   font-family: var(--oe-font-sans); font-size: 7.5rem; font-weight: 900;
@@ -282,6 +331,17 @@ h1, h2, h3, h4, h5, button, input, select, label {
   margin-bottom: 8px; display: block;
 }
 .oe-eyebrow-light { color: var(--oe-crimson); }
+.archive-eyebrow {
+  position: relative; z-index: 2; display: flex; align-items: center;
+  flex-wrap: wrap; gap: 5px 9px; padding-right: 96px;
+  color: var(--oe-dark-muted); letter-spacing: 0.13em;
+}
+.archive-node { color: var(--oe-archive-cyan); font-weight: 500; }
+.archive-separator { color: var(--oe-crimson-on-dark); }
+.archive-weight {
+  color: var(--oe-crimson-on-dark); border-left: 1px solid var(--oe-obsidian-line);
+  padding-left: 9px; letter-spacing: 0.08em;
+}
 .chapter-hero h2, .oe-dark-banner h2 {
   font-size: 1.65rem; font-weight: 900; letter-spacing: -0.02em; line-height: 1.2;
   color: var(--oe-dark-text); margin-bottom: 8px;
@@ -347,7 +407,7 @@ h1, h2, h3, h4, h5, button, input, select, label {
   overflow-x: auto; font-size: 0.92rem;
 }
 .kp-formula-item { margin: 4px 0; }
-.kp-notes { font-family: var(--oe-font-serif); font-size: 0.9rem; color: var(--oe-body); line-height: 1.7; }
+.kp-notes { font-family: var(--oe-font-serif); font-size: 16px; color: var(--oe-body); line-height: 1.8; }
 .kp-pitfall {
   font-family: var(--oe-font-sans); font-size: 0.82rem;
   background: var(--oe-gold-soft); border-left: 2.5px solid var(--oe-gold);
@@ -383,6 +443,7 @@ h1, h2, h3, h4, h5, button, input, select, label {
   padding: 12px 14px;
   margin-bottom: 16px;
   display: flex; flex-direction: column; gap: 10px;
+  font-family: var(--oe-font-sans);
 }
 .filter-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.84rem; }
 .filter-group label { font-weight: 700; color: var(--oe-ink); }
@@ -428,7 +489,7 @@ h1, h2, h3, h4, h5, button, input, select, label {
 }
 .q-stem {
   font-family: var(--oe-font-serif);
-  font-size: 1rem; line-height: 1.85; color: var(--oe-ink);
+  font-size: 16px !important; line-height: 1.8; color: var(--oe-ink);
   margin-bottom: 14px; white-space: pre-wrap; word-break: break-word;
 }
 
@@ -436,7 +497,7 @@ h1, h2, h3, h4, h5, button, input, select, label {
 .q-option-btn {
   text-align: left; background: var(--oe-paper); border: 1px solid var(--oe-paper-line);
   border-radius: var(--oe-radius-sm); padding: 10px 14px;
-  font-family: var(--oe-font-serif); font-size: 0.95rem; color: var(--oe-ink);
+  font-family: var(--oe-font-serif); font-size: 16px; line-height: 1.8; color: var(--oe-ink);
   cursor: pointer; transition: all 0.15s;
 }
 .q-option-btn:hover { border-color: var(--oe-ink); background: var(--oe-white); }
@@ -488,7 +549,7 @@ h1, h2, h3, h4, h5, button, input, select, label {
 }
 .verdict-src-badge.src-ai { border-color: var(--oe-crimson-on-dark); color: var(--oe-crimson-on-dark); }
 .verdict-src-badge.src-student { border-color: var(--oe-gold); color: var(--oe-gold); }
-.verdict-body { font-family: var(--oe-font-serif); font-size: 0.98rem; line-height: 1.75; }
+.verdict-body { font-family: var(--oe-font-serif); font-size: 16px; line-height: 1.8; }
 
 .sol-box {
   background: var(--oe-paper);
@@ -496,8 +557,12 @@ h1, h2, h3, h4, h5, button, input, select, label {
   border-radius: var(--oe-radius-sm);
   padding: 14px 18px;
   font-family: var(--oe-font-serif);
-  font-size: 0.95rem; line-height: 1.85; color: var(--oe-body);
+  font-size: 16px; line-height: 1.8; color: var(--oe-body);
   white-space: pre-wrap;
+}
+.q-stem strong, .sol-box strong, .kp-notes strong {
+  font-family: var(--oe-font-sans);
+  font-weight: 700;
 }
 .sol-label {
   font-family: var(--oe-font-mono); font-size: 0.72rem; font-weight: 700;
@@ -715,6 +780,10 @@ kbd {
 .about-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
 .about-logo { width: 46px; height: 46px; border-radius: 4px; border: 1px solid var(--oe-obsidian-line); }
 .about-brand h4 { font-size: 1.08rem; color: var(--oe-dark-text); margin-bottom: 2px; }
+.about-archive-label {
+  color: var(--oe-archive-cyan); font-family: var(--oe-font-mono);
+  font-size: 0.58rem; letter-spacing: 0.12em; opacity: 0.72;
+}
 .about-links { display: flex; flex-direction: column; gap: 6px; font-family: var(--oe-font-sans); font-size: 0.84rem; }
 .about-links a { color: var(--oe-crimson-on-dark); text-decoration: none; font-weight: 700; }
 .about-links a:hover { text-decoration: underline; }
@@ -821,4 +890,13 @@ kbd {
   .m-nav-btn .m-num { font-family: var(--oe-font-mono); font-size: 0.78rem; color: var(--oe-dark-muted); }
   .m-nav-btn.active { color: var(--oe-dark-text); }
   .m-nav-btn.active .m-num { color: var(--oe-crimson-on-dark); }
+}
+
+/* Quiet archive notation remains secondary on narrow screens. */
+@media (max-width: 1180px) { .archive-status { display: none; } }
+@media (max-width: 640px) {
+  .archive-eyebrow { padding-right: 0; gap: 4px 7px; font-size: 0.62rem; }
+  .archive-weight { border-left: 0; padding-left: 0; flex-basis: 100%; }
+  .hero-reticle { right: 18px; width: 84px; height: 84px; margin-top: -42px; }
+  .chapter-hero::before { background-size: 42px 42px; opacity: 0.04; }
 }

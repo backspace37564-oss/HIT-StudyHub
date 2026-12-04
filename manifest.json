@@ -1,7 +1,7 @@
 {
-  "name": "墨枢题研 · MOSHU DOSSIER",
-  "short_name": "墨枢题研",
-  "description": "面向工科考研与本科备考的离线多科目真题与考纲研习系统（首期：哈工大自动控制原理 372 题）",
+  "name": "巴比伦 · BABYLON // ARCHIVE",
+  "short_name": "巴比伦",
+  "description": "巴比伦：哈工大自动控制原理及多科目离线智能刷题档案（372 题 · 纯离线 KaTeX）",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#F7F6F2",

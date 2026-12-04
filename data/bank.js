@@ -1,13 +1,13 @@
 window.HIT_BANK = {
   "meta": {
-    "version": "1.2.0",
+    "version": "1.3.0",
     "subjectId": "auto_control",
     "subjectName": "自动控制原理",
     "generatedAt": "2026-12-04",
     "totalQuestions": 372,
     "totalChapters": 9,
     "renderedFigurePages": 47,
-    "appName": "墨枢题研"
+    "appName": "巴比伦"
   },
   "chapters": [
     {

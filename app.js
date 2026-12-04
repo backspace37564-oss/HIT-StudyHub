@@ -8,10 +8,16 @@
   const CALC_LABELS = { light: '轻计算', medium: '中等计算', heavy: '重计算' };
   const ANS_SRC_SHORT = { original: '原题答案', student: '学生解答', ai: 'AI 推导' };
 
+  const ARCHIVE_SECTORS = {
+    ch1: 'SYSTEM FOUNDATIONS', ch2: 'MATHEMATICAL MODEL', ch3: 'TIME DOMAIN',
+    ch4: 'ROOT LOCUS', ch5: 'FREQUENCY DOMAIN', ch6: 'CONTROL & PID',
+    ch7: 'DISCRETE SYSTEMS', ch8: 'NONLINEAR SYSTEMS', ch9: 'STATE SPACE',
+  };
+
   const APP_CONFIG = window.APP_CONFIG || {
-    appName: '墨枢题研',
-    appSubtitle: 'MOSHU DOSSIER',
-    version: '1.2.0',
+    appName: '巴比伦',
+    appSubtitle: 'BABYLON // ARCHIVE',
+    version: '1.3.0',
     githubOwner: 'backspace37564-oss',
     githubRepo: 'HIT-StudyHub',
     author: 'backspace37564-oss',
@@ -228,8 +234,9 @@
     const numStr = String(ch.num).padStart(2, '0');
 
     document.getElementById('chapterHero').innerHTML = `
-      <span class="hero-watermark">${numStr}</span>
-      <span class="oe-eyebrow">CHAPTER ${numStr} · ${escHtml(ch.examWeight || 'CORE SYLLABUS')}</span>
+      <span class="hero-watermark" aria-hidden="true">${numStr}</span>
+      <span class="hero-reticle" aria-hidden="true"></span>
+      <span class="oe-eyebrow archive-eyebrow"><span class="archive-node">NODE ${numStr}</span><span class="archive-separator">//</span><span>SECTOR ${numStr} · ${escHtml(ARCHIVE_SECTORS[ch.id] || 'CONTROL ARCHIVE')}</span><span class="archive-weight">${escHtml(ch.examWeight || 'CORE SYLLABUS')}</span></span>
       <h2>${escHtml(ch.title)}</h2>
       <p>${escHtml(ch.summary)}</p>
       <div class="hero-kpi-row">
@@ -1181,6 +1188,7 @@
   }
 
   function refreshHeaderMeta() {
+    document.title = `${APP_CONFIG.appName} · ${APP_CONFIG.appSubtitle}`;
     document.getElementById('activeSubjectTag').textContent = activeSubject.tag || '01';
     document.getElementById('activeSubjectName').textContent = activeSubject.name;
     document.getElementById('navVersionText').textContent = `v${APP_CONFIG.version}`;
@@ -1335,7 +1343,7 @@
       const blob = new Blob([JSON.stringify(rootState, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = `墨枢题研_进度备份_${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `巴比伦_进度备份_${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       document.getElementById('backupMsg').textContent = '已导出全科目进度与组卷记忆 JSON。';
     });

@@ -6,10 +6,18 @@
   <meta name="theme-color" content="#0E0F12" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>墨枢题研 · MOSHU DOSSIER</title>
+  <title>巴比伦 · BABYLON // ARCHIVE</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="assets/icon-192.png" />
   <link rel="apple-touch-icon" href="assets/icon-192.png" />
+  <!-- Non-blocking WebFont enhancement; local CSS stacks are the immediate offline fallback. -->
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&amp;family=Noto+Sans+SC:wght@700;800;900&amp;family=Noto+Serif+SC:wght@400;600;700&amp;display=swap"
+        media="print" onload="this.media='all'" />
+  <noscript>
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&amp;family=Noto+Sans+SC:wght@700;800;900&amp;family=Noto+Serif+SC:wght@400;600;700&amp;display=swap" />
+  </noscript>
   <link rel="stylesheet" href="vendor/katex.min.css" />
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -19,10 +27,10 @@
     <div class="topbar-inner">
       <div class="brand-wrap">
         <div class="brand-mark">
-          <img src="assets/icon-192.png" alt="墨枢题研" class="brand-logo-img" />
+          <img src="assets/icon-192.png" alt="巴比伦" class="brand-logo-img" />
           <div class="brand-title-block">
-            <span class="brand-name">墨枢题研</span>
-            <span class="brand-en">MOSHU DOSSIER</span>
+            <span class="brand-name">巴比伦</span>
+            <span class="brand-en">BABYLON // ARCHIVE</span>
           </div>
         </div>
         <button class="subject-switcher-btn" id="btnSubjectModal" title="切换或扩展科目">
@@ -41,11 +49,15 @@
         <button class="nav-tab" data-view="papers"><span class="tab-num">04</span> 历年原卷</button>
       </nav>
 
+      <div class="archive-status" title="本地档案节点已就绪">
+        <span class="archive-status-dot" aria-hidden="true"></span>
+        <span>NODE 01 · LOCAL</span>
+      </div>
       <div class="topbar-actions">
         <button class="btn-dark-outline" id="btnStatsModal">进度</button>
         <button class="btn-dark-outline" id="btnBackupModal">备份</button>
         <button class="btn-dark-outline" id="btnAboutModal">
-          <span class="num" id="navVersionText">v1.2.0</span><span class="update-dot hidden" id="navUpdateDot"></span>
+          <span class="num" id="navVersionText">v1.3.0</span><span class="update-dot hidden" id="navUpdateDot"></span>
         </button>
       </div>
     </div>
@@ -58,7 +70,7 @@
       <div class="chapters-layout">
         <aside class="chapter-sidebar">
           <div class="sidebar-header">
-            <h2>SYLLABUS · 考纲</h2>
+            <h2><span class="archive-log-label">LOG · v1.3.0</span>SYLLABUS · 考纲</h2>
             <span class="muted-text num" id="totalQCount">0 题</span>
           </div>
           <div id="chapterNavList" class="chapter-nav-list"></div>
@@ -355,16 +367,17 @@
     <div class="modal-backdrop" data-close-modal="aboutModal"></div>
     <div class="modal-dialog">
       <div class="modal-head">
-        <h3>关于「墨枢题研」与在线更新</h3>
+        <h3>关于「巴比伦」与在线更新</h3>
         <button class="btn btn-sm btn-ghost" data-close-modal="aboutModal">关闭</button>
       </div>
       <div class="modal-body">
         <div class="about-card">
           <div class="about-brand">
-            <img src="assets/icon-192.png" alt="墨枢题研" class="about-logo" />
+            <img src="assets/icon-192.png" alt="巴比伦" class="about-logo" />
             <div>
-              <h4 id="aboutAppName">墨枢题研</h4>
-              <p class="muted-text" style="color:var(--oe-dark-muted);">版本 <strong class="num" id="aboutCurVer" style="color:#fff;">v1.2.0</strong> · <span id="aboutRuntimeMode">网页 / PWA 模式</span></p>
+              <h4 id="aboutAppName">巴比伦</h4>
+              <p class="about-archive-label">BABYLON // ARCHIVE · LOG 01</p>
+              <p class="muted-text" style="color:var(--oe-dark-muted);">版本 <strong class="num" id="aboutCurVer" style="color:#fff;">v1.3.0</strong> · <span id="aboutRuntimeMode">网页 / PWA 模式</span></p>
             </div>
           </div>
           <div class="about-links">
