@@ -1,0 +1,254 @@
+import io
+import json
+import os
+import re
+import shutil
+import socket
+import subprocess
+import sys
+import threading
+import time
+import urllib.request
+import webbrowser
+import zipfile
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+
+APP_NAME = "HIT 工科刷题宝"
+APP_VERSION = "1.0.0"
+GITHUB_OWNER = "backspace37564-oss"
+GITHUB_REPO = "HIT-StudyHub"
+PREFERRED_PORT = 18650
+
+WEB_ITEMS = [
+    "index.html",
+    "styles.css",
+    "app.js",
+    "manifest.json",
+    "sw.js",
+    "data",
+    "assets",
+]
+
+
+def get_bundle_dir():
+    if getattr(sys, "frozen", False) and hasattr(sys, "_MEIPASS"):
+        return sys._MEIPASS
+    return os.path.dirname(os.path.abspath(__file__))
+
+
+def get_runtime_web_dir():
+    base = os.environ.get("LOCALAPPDATA") or os.path.expanduser("~")
+    web_dir = os.path.join(base, "HIT-StudyHub", "web")
+    os.makedirs(web_dir, exist_ok=True)
+    return web_dir
+
+
+def sync_bundled_web(web_dir):
+    bundle_dir = get_bundle_dir()
+    marker = os.path.join(web_dir, ".bundled_version")
+    existing = ""
+    if os.path.exists(marker):
+        try:
+            existing = open(marker, encoding="utf-8").read().strip()
+        except Exception:
+            existing = ""
+    index_exists = os.path.exists(os.path.join(web_dir, "index.html"))
+    if index_exists and existing == APP_VERSION:
+        return
+    for item in WEB_ITEMS:
+        src = os.path.join(bundle_dir, item)
+        dst = os.path.join(web_dir, item)
+        if not os.path.exists(src):
+            continue
+        if os.path.isdir(src):
+            shutil.copytree(src, dst, dirs_exist_ok=True)
+        else:
+            shutil.copy2(src, dst)
+    with open(marker, "w", encoding="utf-8") as f:
+        f.write(APP_VERSION)
+
+
+def read_local_version(web_dir):
+    subj_js = os.path.join(web_dir, "data", "subjects.js")
+    if os.path.exists(subj_js):
+        try:
+            txt = open(subj_js, encoding="utf-8").read()
+            m = re.search(r'version\s*:\s*"([^"]+)"', txt)
+            if m:
+                return m.group(1)
+        except Exception:
+            pass
+    return APP_VERSION
+
+
+def fetch_latest_release():
+    url = f"https://api.github.com/repos/{GITHUB_OWNER}/{GITHUB_REPO}/releases/latest"
+    req = urllib.request.Request(
+        url,
+        headers={
+            "Accept": "application/vnd.github+json",
+            "User-Agent": f"HIT-StudyHub/{APP_VERSION}",
+        },
+    )
+    with urllib.request.urlopen(req, timeout=12) as resp:
+        rel = json.loads(resp.read().decode("utf-8"))
+        tag = rel.get("tag_name", "")
+        return {
+            "latestVersion": tag.lstrip("vV"),
+            "tagName": tag,
+            "releaseUrl": rel.get("html_url", f"https://github.com/{GITHUB_OWNER}/{GITHUB_REPO}/releases"),
+            "notes": rel.get("body", ""),
+        }
+
+
+def do_hot_update(web_dir):
+    zip_url = f"https://github.com/{GITHUB_OWNER}/{GITHUB_REPO}/archive/refs/heads/main.zip"
+    req = urllib.request.Request(zip_url, headers={"User-Agent": f"HIT-StudyHub/{APP_VERSION}"})
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        data = resp.read()
+    with zipfile.ZipFile(io.BytesIO(data)) as zf:
+        names = zf.namelist()
+        if not names:
+            raise RuntimeError("下载的更新包为空")
+        prefix = names[0].split("/")[0] + "/"
+        updated = 0
+        for member in names:
+            if not member.startswith(prefix) or member.endswith("/"):
+                continue
+            rel = member[len(prefix):]
+            top = rel.split("/")[0]
+            if top not in WEB_ITEMS:
+                continue
+            target = os.path.join(web_dir, rel.replace("/", os.sep))
+            os.makedirs(os.path.dirname(target), exist_ok=True)
+            with zf.open(member) as src, open(target, "wb") as dst:
+                shutil.copyfileobj(src, dst)
+            updated += 1
+    new_ver = read_local_version(web_dir)
+    return {"ok": True, "updatedFiles": updated, "version": new_ver, "message": f"已同步 {updated} 个文件（当前版本 v{new_ver}）"}
+
+
+def make_handler(web_dir):
+    class StudyHubHandler(SimpleHTTPRequestHandler):
+        def __init__(self, *args, **kwargs):
+            super().__init__(*args, directory=web_dir, **kwargs)
+
+        def log_message(self, format, *args):
+            pass
+
+        def _send_json(self, obj, status=200):
+            body = json.dumps(obj, ensure_ascii=False).encode("utf-8")
+            self.send_response(status)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(body)
+
+        def do_GET(self):
+            if self.path.startswith("/api/info"):
+                self._send_json({
+                    "mode": "desktop",
+                    "appName": APP_NAME,
+                    "version": read_local_version(web_dir),
+                    "owner": GITHUB_OWNER,
+                    "repo": GITHUB_REPO,
+                })
+                return
+            if self.path.startswith("/api/check-update"):
+                try:
+                    info = fetch_latest_release()
+                    self._send_json(info)
+                except Exception as e:
+                    self._send_json({"error": str(e)}, status=502)
+                return
+            super().do_GET()
+
+        def do_POST(self):
+            if self.path.startswith("/api/do-update"):
+                try:
+                    res = do_hot_update(web_dir)
+                    self._send_json(res)
+                except Exception as e:
+                    self._send_json({"ok": False, "error": str(e)}, status=500)
+                return
+            self._send_json({"error": "Not found"}, status=404)
+
+    return StudyHubHandler
+
+
+def is_port_in_use(port):
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        return s.connect_ex(("127.0.0.1", port)) == 0
+
+
+def find_app_browser():
+    candidates = [
+        r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+        r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
+        r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+        r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
+    ]
+    for p in candidates:
+        if os.path.exists(p):
+            return p
+    return None
+
+
+def launch_window(url):
+    browser = find_app_browser()
+    if browser:
+        profile_dir = os.path.join(
+            os.environ.get("LOCALAPPDATA") or os.path.expanduser("~"),
+            "HIT-StudyHub",
+            "browser_profile",
+        )
+        os.makedirs(profile_dir, exist_ok=True)
+        cmd = [
+            browser,
+            f"--app={url}",
+            f"--user-data-dir={profile_dir}",
+            "--window-size=1320,860",
+        ]
+        return subprocess.Popen(cmd)
+    webbrowser.open(url)
+    return None
+
+
+def main():
+    web_dir = get_runtime_web_dir()
+    sync_bundled_web(web_dir)
+
+    if is_port_in_use(PREFERRED_PORT):
+        # 已有实例在运行，直接拉起独立窗口
+        launch_window(f"http://127.0.0.1:{PREFERRED_PORT}/index.html")
+        return
+
+    port = PREFERRED_PORT
+    try:
+        server = ThreadingHTTPServer(("127.0.0.1", port), make_handler(web_dir))
+    except OSError:
+        server = ThreadingHTTPServer(("127.0.0.1", 0), make_handler(web_dir))
+        port = server.server_address[1]
+
+    t = threading.Thread(target=server.serve_forever, daemon=True)
+    t.start()
+
+    url = f"http://127.0.0.1:{port}/index.html"
+    proc = launch_window(url)
+
+    try:
+        if proc is not None:
+            proc.wait()
+            time.sleep(0.5)
+        else:
+            while True:
+                time.sleep(60)
+    except KeyboardInterrupt:
+        pass
+    finally:
+        server.shutdown()
+
+
+if __name__ == "__main__":
+    main()

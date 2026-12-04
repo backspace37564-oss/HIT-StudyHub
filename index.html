@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#13294B" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>HIT 工科刷题宝 · 自动控制原理</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 顶部导航栏 -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <button class="subject-switcher-btn" id="btnSubjectModal" title="切换或扩展科目">
+          <span class="subj-icon" id="activeSubjectIcon">🎛️</span>
+          <span class="subj-text">
+            <strong id="activeSubjectName">自动控制原理</strong>
+            <small id="bankMetaLine">加载题库中...</small>
+          </span>
+          <span class="subj-caret">▾</span>
+        </button>
+      </div>
+
+      <nav class="nav-tabs" role="tablist">
+        <button class="nav-tab active" data-view="chapters">📚 章节知识点</button>
+        <button class="nav-tab" data-view="builder">⚡ 组卷刷题</button>
+        <button class="nav-tab" data-view="wrong">
+          📕 错题本 <span class="badge-count" id="navWrongCount">0</span>
+        </button>
+        <button class="nav-tab" data-view="papers">📄 历年原卷</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="btn btn-ghost btn-sm" id="btnStatsModal" title="学习进度与掌握热力图">📊 进度</button>
+        <button class="btn btn-ghost btn-sm" id="btnBackupModal" title="导出或导入本地进度">💾 备份</button>
+        <button class="btn btn-ghost btn-sm" id="btnAboutModal" title="作者信息与检查更新">
+          ℹ️ <span id="navVersionText">v1.0.0</span><span class="update-dot hidden" id="navUpdateDot"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主内容区 -->
+  <main class="main-container">
+    <!-- ==================== 视图1：章节与知识点 ==================== -->
+    <section id="view-chapters" class="view-section active">
+      <div class="chapters-layout">
+        <aside class="chapter-sidebar">
+          <div class="sidebar-header">
+            <h2>考试大纲章节</h2>
+            <span class="muted-text" id="totalQCount">0 题</span>
+          </div>
+          <div id="chapterNavList" class="chapter-nav-list"></div>
+        </aside>
+
+        <div class="chapter-content">
+          <div id="chapterHero" class="chapter-hero"></div>
+
+          <div class="section-block">
+            <div class="block-header">
+              <h3>📌 本章核心知识点汇总</h3>
+              <div class="block-actions">
+                <button class="btn btn-sm btn-outline" id="btnToggleKbCollapse">收起/展开</button>
+                <button class="btn btn-sm btn-primary" id="btnPracticeThisChapter">🚀 一键刷本章</button>
+              </div>
+            </div>
+            <div id="kpCardsGrid" class="kp-grid"></div>
+          </div>
+
+          <div class="section-block">
+            <div class="block-header">
+              <h3>
+                📝 对应知识点题库
+                <span class="pill pill-navy" id="filteredListCount">0 题</span>
+                <span id="activeKpChip" class="active-kp-chip hidden"></span>
+              </h3>
+              <div class="block-actions">
+                <button class="btn btn-sm btn-teal" id="btnStartFilteredPractice">▶ 逐题刷筛选结果</button>
+              </div>
+            </div>
+
+            <div class="filter-bar">
+              <div class="filter-group">
+                <label>题型：</label>
+                <div id="chTypeFilters" class="chip-row"></div>
+              </div>
+              <div class="filter-row-2">
+                <select id="chSourceCatFilter" class="select-input">
+                  <option value="all">全部来源类型</option>
+                  <option value="考研真题公开节选">考研真题公开节选</option>
+                  <option value="本科真题">本科真题</option>
+                  <option value="平时作业精选">平时作业精选</option>
+                  <option value="教材经典习题">教材经典习题</option>
+                </select>
+                <select id="chCalcLoadFilter" class="select-input">
+                  <option value="all">大题计算量：全部</option>
+                  <option value="light">🟢 轻计算大题</option>
+                  <option value="medium">🟡 中等计算大题</option>
+                  <option value="heavy">🔴 重计算大题</option>
+                </select>
+                <select id="chDiffFilter" class="select-input">
+                  <option value="all">全部难度</option>
+                  <option value="1">★ 基础</option>
+                  <option value="2">★★ 中等</option>
+                  <option value="3">★★★ 拔高</option>
+                </select>
+                <select id="chStatusFilter" class="select-input">
+                  <option value="all">全部状态</option>
+                  <option value="unseen">仅未做</option>
+                  <option value="mastered">仅已掌握</option>
+                  <option value="wrong">仅错题</option>
+                </select>
+                <input type="text" id="chSearchInput" class="text-input" placeholder="搜索题干、知识点或来源..." />
+                <button class="btn btn-sm btn-ghost" id="btnResetChFilters">重置</button>
+              </div>
+            </div>
+
+            <div id="chapterQuestionList" class="question-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 视图2：自定义组卷刷题 ==================== -->
+    <section id="view-builder" class="view-section">
+      <div id="builderPanel" class="builder-card">
+        <div class="builder-header">
+          <div>
+            <h2>⚡ 自定义组卷 · 逐题刷题</h2>
+            <p class="muted-text">
+              自动记忆你的勾选配置（首次默认排除第7、9章）；支持分别指定各题型题量与出题顺序
+            </p>
+          </div>
+          <div class="match-counter">
+            <span class="match-label">预计生成题数</span>
+            <span class="match-num" id="builderPlannedCount">16</span>
+            <span class="match-sub" id="builderMatchSub">池内共 0 题可用</span>
+          </div>
+        </div>
+
+        <!-- 快捷一键模考/方案条 -->
+        <div class="preset-bar">
+          <div class="preset-bar-left">
+            <span class="preset-label">🎯 快捷组卷方案：</span>
+            <button class="btn btn-sm btn-primary" id="btnPresetMock106">标准模考（10选择 + 6大题）</button>
+            <button class="btn btn-sm btn-teal" id="btnInstantMock106">🚀 直接开刷（10选择 + 6大题）</button>
+            <button class="btn btn-sm btn-outline" id="btnPresetObj">客观速刷（15选择+10填空）</button>
+            <button class="btn btn-sm btn-outline" id="btnPresetBig">大题攻坚（4计算+2作图）</button>
+          </div>
+          <button class="link-btn" id="btnResetBuilderDefaults">↺ 恢复默认配置</button>
+        </div>
+
+        <div class="builder-grid">
+          <!-- 1. 章节勾选 -->
+          <div class="builder-box">
+            <div class="builder-box-head">
+              <h3>1. 选择考查章节 <span class="muted-text" style="font-weight:400;">(自动保存)</span></h3>
+              <div class="quick-links">
+                <button class="link-btn" data-ch-preset="default">默认(不含7/9章)</button>
+                <button class="link-btn" data-ch-preset="all">全选</button>
+                <button class="link-btn" data-ch-preset="classic">1-6章</button>
+                <button class="link-btn" data-ch-preset="modern">7-9章</button>
+                <button class="link-btn" data-ch-preset="none">清空</button>
+              </div>
+            </div>
+            <div id="builderChapterChecks" class="check-grid"></div>
+          </div>
+
+          <!-- 2. 各题型独立数量 + 筛选条件 -->
+          <div class="builder-box">
+            <div class="builder-box-head">
+              <h3>2. 分别指定各题型数量</h3>
+              <div class="quick-links">
+                <button class="link-btn" id="btnZeroAllCounts">数量清零</button>
+              </div>
+            </div>
+            <div id="builderTypeQuantities" class="type-qty-list"></div>
+
+            <div class="builder-sub-opts">
+              <div class="opt-row">
+                <label>出题顺序：</label>
+                <div class="chip-row" id="builderOrderChips">
+                  <button class="chip active" data-order="by_type">📋 按题型顺序</button>
+                  <button class="chip" data-order="random">🎲 完全随机打乱</button>
+                </div>
+              </div>
+              <div class="opt-row">
+                <label>大题计算量：</label>
+                <div class="chip-row" id="builderCalcChips">
+                  <button class="chip active" data-calc="all">全部计算量</button>
+                  <button class="chip" data-calc="light">🟢 轻计算</button>
+                  <button class="chip" data-calc="medium">🟡 中等计算</button>
+                  <button class="chip" data-calc="heavy">🔴 重计算</button>
+                </div>
+              </div>
+              <div class="opt-row">
+                <label>来源类型：</label>
+                <div class="chip-row" id="builderSrcCatChips">
+                  <button class="chip active" data-srccat="all">全部来源</button>
+                  <button class="chip" data-srccat="考研真题公开节选">801考研</button>
+                  <button class="chip" data-srccat="本科真题">本科真题</button>
+                  <button class="chip" data-srccat="平时作业精选">平时作业</button>
+                  <button class="chip" data-srccat="教材经典习题">教材习题</button>
+                </div>
+              </div>
+              <div class="opt-row">
+                <label>难度 / 范围：</label>
+                <div class="chip-row" id="builderDiffChips">
+                  <button class="chip active" data-diff="all">全难度</button>
+                  <button class="chip" data-diff="1">基础</button>
+                  <button class="chip" data-diff="2">中等</button>
+                  <button class="chip" data-diff="3">拔高</button>
+                </div>
+                <div class="chip-row" id="builderPoolChips">
+                  <button class="chip active" data-pool="all">随机抽题</button>
+                  <button class="chip" data-pool="unseen_first">优先未做</button>
+                  <button class="chip" data-pool="wrong_only">仅抽错题</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="builder-footer">
+          <div class="builder-plan-summary" id="builderPlanSummary"></div>
+          <button class="btn btn-primary btn-lg" id="btnGenerateQuiz">🚀 一键生成并开始逐题刷题</button>
+        </div>
+      </div>
+
+      <!-- 沉浸式逐题刷题器 -->
+      <div id="runnerPanel" class="runner-wrap hidden">
+        <div class="runner-topbar">
+          <div class="runner-left">
+            <button class="btn btn-ghost btn-sm" id="btnExitRunner">← 返回组卷</button>
+            <span class="runner-title" id="runnerSessionTitle">自定义刷题</span>
+          </div>
+          <div class="runner-right">
+            <span class="timer-pill" id="runnerTimer">⏱ 00:00</span>
+            <button class="btn btn-ghost btn-sm" id="btnToggleTimer">暂停</button>
+            <span class="progress-text" id="runnerProgressText">1 / 16</span>
+          </div>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="runnerProgressBar"></div>
+        </div>
+
+        <div id="runnerDots" class="runner-dots"></div>
+        <div id="runnerCard" class="runner-card"></div>
+
+        <div class="shortcut-bar">
+          <span>快捷键：</span>
+          <kbd>Space</kbd> 显隐答案解析 · <kbd>←</kbd>/<kbd>→</kbd> 切题 · <kbd>W</kbd> 标错题 · <kbd>M</kbd> 标掌握
+        </div>
+      </div>
+
+      <!-- 本轮刷题结算报告 -->
+      <div id="summaryPanel" class="summary-card hidden"></div>
+    </section>
+
+    <!-- ==================== 视图3：错题本 ==================== -->
+    <section id="view-wrong" class="view-section">
+      <div class="page-banner banner-crimson">
+        <div>
+          <h2>📕 个人错题库</h2>
+          <p>刷题中标注的错题自动归集于此，支持错因标签、复盘笔记与一键重练</p>
+        </div>
+        <div class="banner-actions">
+          <button class="btn btn-primary" id="btnPracticeAllWrong">🔥 一键重练全部错题</button>
+          <button class="btn btn-outline-light" id="btnClearWrongConfirm">清空错题本</button>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-row-2">
+          <select id="wrongChapterFilter" class="select-input">
+            <option value="all">全部章节</option>
+          </select>
+          <select id="wrongTypeFilter" class="select-input">
+            <option value="all">全部题型</option>
+          </select>
+          <select id="wrongTagFilter" class="select-input">
+            <option value="all">全部错因标签</option>
+            <option value="概念混淆">概念混淆</option>
+            <option value="公式遗忘">公式遗忘</option>
+            <option value="计算粗心">计算粗心</option>
+            <option value="判据/法则用错">判据/法则用错</option>
+            <option value="作图不规范">作图不规范</option>
+          </select>
+          <input type="text" id="wrongSearchInput" class="text-input" placeholder="搜索错题题干或笔记..." />
+        </div>
+      </div>
+
+      <div id="wrongListContainer" class="question-list"></div>
+    </section>
+
+    <!-- ==================== 视图4：历年原卷 ==================== -->
+    <section id="view-papers" class="view-section">
+      <div class="page-banner banner-navy">
+        <div>
+          <h2>📄 历年真题与作业汇编</h2>
+          <p>按真实试卷/作业分组浏览，支持整套顺序刷题</p>
+        </div>
+      </div>
+      <div id="papersGrid" class="papers-grid"></div>
+    </section>
+  </main>
+
+  <!-- 手机端底部导航栏 -->
+  <nav class="mobile-bottom-nav" role="tablist">
+    <button class="m-nav-btn active" data-view="chapters"><span>📚</span><small>知识点</small></button>
+    <button class="m-nav-btn" data-view="builder"><span>⚡</span><small>组卷刷题</small></button>
+    <button class="m-nav-btn" data-view="wrong"><span>📕</span><small>错题(<b id="mobWrongCount">0</b>)</small></button>
+    <button class="m-nav-btn" data-view="papers"><span>📄</span><small>原卷</small></button>
+  </nav>
+
+  <!-- 科目切换与扩展中心弹窗 -->
+  <div id="subjectModal" class="modal hidden">
+    <div class="modal-backdrop" data-close-modal="subjectModal"></div>
+    <div class="modal-dialog modal-lg">
+      <div class="modal-head">
+        <h3>📚 科目切换与多科目扩展中心</h3>
+        <button class="btn btn-sm btn-ghost" data-close-modal="subjectModal">✕</button>
+      </div>
+      <div class="modal-body" id="subjectModalBody"></div>
+    </div>
+  </div>
+
+  <!-- 关于作者与检查更新弹窗 -->
+  <div id="aboutModal" class="modal hidden">
+    <div class="modal-backdrop" data-close-modal="aboutModal"></div>
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h3>ℹ️ 关于软件与在线更新</h3>
+        <button class="btn btn-sm btn-ghost" data-close-modal="aboutModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="about-card">
+          <div class="about-brand">
+            <img src="assets/icon-192.png" alt="Logo" class="about-logo" />
+            <div>
+              <h4 id="aboutAppName">HIT 工科刷题宝</h4>
+              <p class="muted-text">当前版本：<strong id="aboutCurVer">v1.0.0</strong> · 运行模式：<span id="aboutRuntimeMode">网页/PWA模式</span></p>
+            </div>
+          </div>
+          <div class="about-links">
+            <div>👤 <strong>GitHub 作者</strong>：<a id="aboutAuthorLink" href="https://github.com/backspace37564-oss" target="_blank" rel="noopener">backspace37564-oss</a></div>
+            <div>📦 <strong>开源仓库</strong>：<a id="aboutRepoLink" href="https://github.com/backspace37564-oss/HIT-StudyHub" target="_blank" rel="noopener">backspace37564-oss/HIT-StudyHub</a></div>
+            <div>📱 <strong>手机端直达 (PWA)</strong>：<a id="aboutPagesLink" href="https://backspace37564-oss.github.io/HIT-StudyHub/" target="_blank" rel="noopener">打开手机网页版（可添加到主屏幕）</a></div>
+          </div>
+        </div>
+
+        <div class="update-box">
+          <div class="update-actions">
+            <button class="btn btn-primary" id="btnCheckUpdate">🔍 检查更新</button>
+            <button class="btn btn-teal hidden" id="btnDoUpdate">⚡ 一键更新到最新版</button>
+          </div>
+          <div id="updateStatusMsg" class="update-status-msg">点击「检查更新」自动联网比对 GitHub 最新版本</div>
+          <div id="updateReleaseNotes" class="update-notes hidden"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 图片高清放大灯箱 -->
+  <div id="lightboxModal" class="modal hidden">
+    <div class="modal-backdrop" data-close-modal="lightboxModal"></div>
+    <div class="lightbox-content">
+      <div class="lightbox-head">
+        <span id="lightboxCaption">原卷高清图示</span>
+        <button class="btn btn-sm btn-ghost" data-close-modal="lightboxModal">✕ 关闭</button>
+      </div>
+      <div class="lightbox-body">
+        <img id="lightboxImg" src="" alt="原卷图示" />
+      </div>
+    </div>
+  </div>
+
+  <!-- 学习进度仪表盘弹窗 -->
+  <div id="statsModal" class="modal hidden">
+    <div class="modal-backdrop" data-close-modal="statsModal"></div>
+    <div class="modal-dialog modal-lg">
+      <div class="modal-head">
+        <h3>📊 学习进度与章节掌握热力图</h3>
+        <button class="btn btn-sm btn-ghost" data-close-modal="statsModal">✕</button>
+      </div>
+      <div class="modal-body" id="statsModalBody"></div>
+    </div>
+  </div>
+
+  <!-- 备份与恢复弹窗 -->
+  <div id="backupModal" class="modal hidden">
+    <div class="modal-backdrop" data-close-modal="backupModal"></div>
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h3>💾 学习数据备份与恢复</h3>
+        <button class="btn btn-sm btn-ghost" data-close-modal="backupModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="muted-text" style="margin-bottom:12px;">
+          所有已掌握标记、错题本、复盘笔记与组卷勾选记忆均保存在本地。可随时导出 JSON 在电脑与手机之间同步迁移。
+        </p>
+        <div class="backup-actions">
+          <button class="btn btn-primary" id="btnExportData">⬇ 导出学习进度 JSON</button>
+          <label class="btn btn-outline" style="cursor:pointer;">
+            ⬆ 导入备份 JSON
+            <input type="file" id="inputImportData" accept=".json" style="display:none;" />
+          </label>
+        </div>
+        <div id="backupMsg" class="backup-msg"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast 轻提示 -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- 脚本加载 -->
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script src="data/subjects.js"></script>
+  <script src="data/auto_control.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

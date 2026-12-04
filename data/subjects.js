@@ -1,0 +1,52 @@
+window.APP_CONFIG = {
+  appName: "HIT 工科刷题宝",
+  version: "1.0.0",
+  githubOwner: "backspace37564-oss",
+  githubRepo: "HIT-StudyHub",
+  author: "backspace37564-oss"
+};
+window.SUBJECT_REGISTRY = [
+  {
+    "id": "auto_control",
+    "name": "自动控制原理",
+    "code": "HIT 801 / AUTO3001A",
+    "icon": "🎛️",
+    "status": "ready",
+    "dataFile": "data/auto_control.js",
+    "desc": "哈工大 801 考研真题、本部/深圳本科期末真题与精选作业（9章 274 题）",
+    "defaultExcludedChapters": [
+      "ch7",
+      "ch9"
+    ]
+  },
+  {
+    "id": "signals_systems",
+    "name": "信号与系统",
+    "code": "预留科目槽位 #1",
+    "icon": "📡",
+    "status": "planned",
+    "dataFile": "data/signals_systems.js",
+    "desc": "后续扩充预留：连续/离散时间系统、傅里叶/拉普拉斯/Z变换（放入 data/signals_systems.js 即可自动激活）",
+    "defaultExcludedChapters": []
+  },
+  {
+    "id": "circuits_electronics",
+    "name": "电路与电子技术",
+    "code": "预留科目槽位 #2",
+    "icon": "⚡",
+    "status": "planned",
+    "dataFile": "data/circuits_electronics.js",
+    "desc": "后续扩充预留：电路分析、模电与数电真题题库（支持直接导入同格式 JS/JSON）",
+    "defaultExcludedChapters": []
+  },
+  {
+    "id": "eng_math",
+    "name": "工程数学 / 复变与线代",
+    "code": "预留科目槽位 #3",
+    "icon": "📐",
+    "status": "planned",
+    "dataFile": "data/eng_math.js",
+    "desc": "后续扩充预留：微积分、线性代数、复变函数与积分变换",
+    "defaultExcludedChapters": []
+  }
+];
