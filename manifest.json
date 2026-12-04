@@ -1,11 +1,11 @@
 {
-  "name": "HIT 工科刷题宝 · 自动控制原理",
-  "short_name": "HIT刷题宝",
-  "description": "哈尔滨工业大学自动控制原理(801/本科A·C)及多科目离线智能刷题系统",
+  "name": "墨枢题研 · MOSHU DOSSIER",
+  "short_name": "墨枢题研",
+  "description": "面向工科考研与本科备考的离线多科目真题与考纲研习系统（首期：哈工大自动控制原理 372 题）",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#F4F6F9",
-  "theme_color": "#13294B",
+  "background_color": "#F7F6F2",
+  "theme_color": "#0E0F12",
   "icons": [
     {
       "src": "assets/icon-192.png",

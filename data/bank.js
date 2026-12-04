@@ -1,12 +1,13 @@
 window.HIT_BANK = {
   "meta": {
-    "version": "1.1.0",
+    "version": "1.2.0",
     "subjectId": "auto_control",
     "subjectName": "自动控制原理",
     "generatedAt": "2026-12-04",
     "totalQuestions": 372,
     "totalChapters": 9,
-    "renderedFigurePages": 47
+    "renderedFigurePages": 47,
+    "appName": "墨枢题研"
   },
   "chapters": [
     {
@@ -673,7 +674,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "\\(\\dfrac{H(s)}{Q_i(s)}=\\dfrac{R}{ARs+1}\\)。",
       "solution": "【AI参考解析（本课作业原卷未附答案）】\n1. 由质量守恒，水箱蓄液量的变化率等于输入流量与输出流量之差：\\(A\\dfrac{\\mathrm{d}h}{\\mathrm{d}t}=q_i-q_o\\)。\n2. 代入线性化出流关系 \\(q_o=h/R\\)，得 \\(A\\dfrac{\\mathrm{d}h}{\\mathrm{d}t}+\\dfrac{h}{R}=q_i\\)。\n3. 在零初始条件下取拉普拉斯变换：\\((ARs+1)H(s)=RQ_i(s)\\)。\n4. 因而 \\(\\dfrac{H(s)}{Q_i(s)}=\\dfrac{R}{ARs+1}\\)。系统为一阶惯性环节，时间常数为 \\(AR\\)，静态增益为 \\(R\\)。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（原作业未附答案）"
     },
     {
       "id": "Q002",
@@ -698,7 +701,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "\\(\\dfrac{\\Theta(s)}{P(s)}=\\dfrac{R_\\theta}{R_\\theta C_\\theta s+1}\\)。",
       "solution": "【AI参考解析（本课作业原卷未附答案）】\n1. 根据能量守恒，炉体蓄热功率等于加热功率减去散热功率：\\(C_\\theta\\dfrac{\\mathrm{d}T}{\\mathrm{d}t}=p-\\dfrac{T-T_a}{R_\\theta}\\)。\n2. 令温升 \\(\\theta=T-T_a\\)。环境温度视为常数，故 \\(\\dfrac{\\mathrm{d}\\theta}{\\mathrm{d}t}=\\dfrac{\\mathrm{d}T}{\\mathrm{d}t}\\)，从而 \\(C_\\theta\\dfrac{\\mathrm{d}\\theta}{\\mathrm{d}t}+\\dfrac{\\theta}{R_\\theta}=p\\)。\n3. 零初始条件下取拉普拉斯变换：\\((R_\\theta C_\\theta s+1)\\Theta(s)=R_\\theta P(s)\\)。\n4. 所以 \\(\\dfrac{\\Theta(s)}{P(s)}=\\dfrac{R_\\theta}{R_\\theta C_\\theta s+1}\\)。若执行器输入为电压，还应先在工作点附近将功率—电压关系线性化，再与本环节串联。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（原作业未附答案）"
     },
     {
       "id": "Q003",
@@ -724,7 +729,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "\\(\\dfrac{U_2(s)}{U_1(s)}=\\dfrac{1}{R_1R_2C_1C_2s^2+(R_1C_1+R_2C_2+R_1C_2)s+1}\\)。",
       "solution": "【AI参考解析（本课作业原卷未附答案）】\n1. 设中间节点电压为 \\(v\\)，输出电压为 \\(u_2\\)。输出端空载，流经 \\(R_2\\) 的电流为 \\(C_2\\dfrac{\\mathrm{d}u_2}{\\mathrm{d}t}\\)，故 \\(\\dfrac{v-u_2}{R_2}=C_2\\dfrac{\\mathrm{d}u_2}{\\mathrm{d}t}\\)。\n2. 中间节点的电流方程为 \\(\\dfrac{u_1-v}{R_1}=C_1\\dfrac{\\mathrm{d}v}{\\mathrm{d}t}+C_2\\dfrac{\\mathrm{d}u_2}{\\mathrm{d}t}\\)。\n3. 零初始条件下取拉普拉斯变换，由第一式得 \\(V=(R_2C_2s+1)U_2\\)。\n4. 代入第二式并整理：\\(U_1=[R_1R_2C_1C_2s^2+(R_1C_1+R_2C_2+R_1C_2)s+1]U_2\\)。\n5. 因而得到上述传递函数。交叉项 \\(R_1C_2s\\) 体现了后级对前级的负载效应，不能简单地把两个孤立的一阶传递函数相乘。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（原作业未附答案）"
     },
     {
       "id": "Q004",
@@ -750,7 +757,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "\\(\\dfrac{C}{R}=\\dfrac{G_1G_2}{1+G_1G_2H}\\)，\\(\\dfrac{C}{N}=\\dfrac{G_2}{1+G_1G_2H}\\)。",
       "solution": "【AI参考解析（本课作业原卷未附答案）】\n1. 第一个比较点实现 \\(E=R-HC\\)：\\(R\\) 为正输入，反馈信号 \\(HC\\) 为负输入。\n2. 控制通道由 \\(G_1\\) 与 \\(G_2\\) 串联形成 \\(G_1G_2E\\)；扰动 \\(N\\) 经 \\(G_2\\) 后在输出比较点与控制通道信号相加，得到 \\(C\\)。输出 \\(C\\) 再经 \\(H\\) 反馈至第一个比较点。\n3. 将两式联立：\\(C=G_1G_2(R-HC)+G_2N\\)，整理得 \\((1+G_1G_2H)C=G_1G_2R+G_2N\\)。\n4. 求 \\(C/R\\) 时令 \\(N=0\\)；求 \\(C/N\\) 时令 \\(R=0\\)，即得答案。两个传递函数分母相同，但扰动通道分子不含 \\(G_1\\)。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（原作业未附答案）"
     },
     {
       "id": "Q005",
@@ -776,7 +785,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "\\(\\dfrac{x_7}{x_0}=\\dfrac{acegi}{1-(ab+cd+ef+gh+ij+acek)+(abef+abgh+abij+cdgh+cdij+efij)-abefij}\\)。",
       "solution": "【AI参考解析（本课作业原卷未附答案）】\n1. 只有一条前向通路，其增益为 \\(P_1=acegi\\)。\n2. 单回路共有六个：\\(ab,cd,ef,gh,ij,acek\\)。所有回路均与前向通路接触，故 \\(\\Delta_1=1\\)。\n3. 两两互不接触回路共有六组：\\(ab\\) 与 \\(ef,gh,ij\\)；\\(cd\\) 与 \\(gh,ij\\)；\\(ef\\) 与 \\(ij\\)。\n4. 三个互不接触回路只有 \\(ab,ef,ij\\) 这一组，其增益乘积为 \\(abefij\\)。\n5. 梅逊公式为 \\(\\Delta=1-\\sum L_i+\\sum L_iL_j-\\sum L_iL_jL_k+\\cdots\\)，总传输为 \\(P_1\\Delta_1/\\Delta\\)，代入即得答案。计算时不要把跨级回路 \\(acek\\) 误当作互不接触回路。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（原作业未附答案）"
     },
     {
       "id": "Q006",
@@ -802,7 +813,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "\\(g(t)=2(e^{-t}-e^{-2t})\\)；\\(y_{step}(t)=1-2e^{-t}+e^{-2t}\\)；\\(y_{ramp}(t)=t-\\dfrac{3}{2}+2e^{-t}-\\dfrac{1}{2}e^{-2t}\\)，均为 \\(t\\ge0\\)。",
       "solution": "【AI参考解析（本课作业原卷未附答案）】\n1. 单位脉冲输入的拉普拉斯变换为 \\(1\\)，故 \\(G(s)=\\dfrac{2}{s+1}-\\dfrac{2}{s+2}\\)，反变换得 \\(g(t)=2(e^{-t}-e^{-2t})\\)。\n2. 单位阶跃输入为 \\(1/s\\)，所以 \\(Y(s)=\\dfrac{2}{s(s+1)(s+2)}=\\dfrac{1}{s}-\\dfrac{2}{s+1}+\\dfrac{1}{s+2}\\)，从而 \\(y_{step}(t)=1-2e^{-t}+e^{-2t}\\)。\n3. 单位斜坡输入为 \\(1/s^2\\)，部分分式展开为 \\(Y(s)=\\dfrac{1}{s^2}-\\dfrac{3}{2s}+\\dfrac{2}{s+1}-\\dfrac{1}{2(s+2)}\\)。\n4. 反变换得 \\(y_{ramp}(t)=t-\\dfrac{3}{2}+2e^{-t}-\\dfrac{1}{2}e^{-2t}\\)。也可用阶跃响应积分并令积分常数满足零初始条件来校验。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（原作业未附答案）"
     },
     {
       "id": "Q007",
@@ -828,7 +841,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "（1）\\(M_p\\approx44.43\\%\\)，\\(t_{s,2\\%}=8\\,\\mathrm{s}\\)，极点 \\(-0.5\\pm j1.936\\)；（2）\\(M_p\\approx16.30\\%\\)，\\(t_{s,2\\%}=8\\,\\mathrm{s}\\)，极点 \\(-0.5\\pm j0.866\\)；（3）\\(M_p\\approx16.30\\%\\)，\\(t_{s,2\\%}=4\\,\\mathrm{s}\\)，极点 \\(-1\\pm j1.732\\)。",
       "solution": "【AI参考解析（本课作业原卷未附答案）】\n1. 闭环传递函数为 \\(T(s)=\\dfrac{K}{\\tau s^2+s+K}\\)，故 \\(\\omega_n=\\sqrt{K/\\tau}\\)，\\(\\zeta=\\dfrac{1}{2\\sqrt{K\\tau}}\\)，极点实部为 \\(-\\zeta\\omega_n=-\\dfrac{1}{2\\tau}\\)。\n2. 欠阻尼时，\\(M_p=e^{-\\pi\\zeta/\\sqrt{1-\\zeta^2}}\\)，\\(t_{s,2\\%}\\approx\\dfrac{4}{\\zeta\\omega_n}=8\\tau\\)，\\(t_{s,5\\%}\\approx\\dfrac{3}{\\zeta\\omega_n}=6\\tau\\)。\n3. 三组参数分别得到：\\((\\omega_n,\\zeta)=(2,0.25),(1,0.5),(2,0.5)\\)。代入公式即得答案；对应的 \\(5\\%\\) 调整时间依次为 \\(6,6,3\\,\\mathrm{s}\\)。\n4. \\(K\\tau\\) 决定阻尼比和超调量：增大 \\(K\\) 会降低阻尼、增大超调；\\(\\tau\\) 决定极点实部和调整时间，\\(\\tau\\) 越小，衰减越快。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（原作业未附答案）"
     },
     {
       "id": "Q008",
@@ -854,7 +869,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "\\(\\zeta\\approx0.5979\\)，\\(\\omega_n\\approx19.5967\\,\\mathrm{rad}\\cdot\\mathrm{s}^{-1}\\)，\\(G(s)\\approx\\dfrac{384.03}{s(s+23.434)}\\)。",
       "solution": "【AI参考解析（本课作业原卷未附答案）】\n1. 由 \\(\\sigma_P=e^{-\\pi\\zeta/\\sqrt{1-\\zeta^2}}\\)，令 \\(L=-\\ln\\sigma_P=-\\ln0.096\\)，可得 \\(\\zeta=\\dfrac{L}{\\sqrt{\\pi^2+L^2}}\\approx0.5979\\)。\n2. 峰值时间满足 \\(t_P=\\dfrac{\\pi}{\\omega_n\\sqrt{1-\\zeta^2}}\\)，故 \\(\\omega_n=\\dfrac{\\pi}{0.2\\sqrt{1-\\zeta^2}}\\approx19.5967\\,\\mathrm{rad}\\cdot\\mathrm{s}^{-1}\\)。\n3. 计算 \\(2\\zeta\\omega_n\\approx23.4341\\)，\\(\\omega_n^2\\approx384.029\\)。\n4. 因而开环传递函数为 \\(G(s)\\approx\\dfrac{384.03}{s(s+23.434)}\\)。计算中应把 \\(0.096\\) 作为小数而不是 \\(9.6\\) 代入对数。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（原作业未附答案）"
     },
     {
       "id": "Q009",
@@ -880,7 +897,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "0型系统；\\(K_p=50,K_v=0,K_a=0\\)；三种输入的稳态误差依次为 \\(\\dfrac{1}{51}\\)、\\(+\\infty\\)、\\(+\\infty\\)。",
       "solution": "【AI参考解析（本课作业原卷未附答案）】\n1. 开环传递函数没有积分环节，故为0型系统。闭环特征方程 \\(0.2s^2+2.1s+51=0\\) 的系数均为正，闭环稳定，可以使用静态误差系数。\n2. \\(K_p=\\lim_{s\\to0}G(s)=50\\)，\\(K_v=\\lim_{s\\to0}sG(s)=0\\)，\\(K_a=\\lim_{s\\to0}s^2G(s)=0\\)。\n3. 单位阶跃误差为 \\(\\dfrac{1}{1+K_p}=\\dfrac{1}{51}\\)。\n4. 单位斜坡输入的误差为 \\(1/K_v\\)，单位加速度输入的误差为 \\(2/K_a\\)（若采用 \\(r=t^2/2\\) 的定义则为 \\(1/K_a\\)）；由于相应误差系数为零，两种误差均发散，不存在有限稳态误差。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（原作业未附答案）"
     },
     {
       "id": "Q010",
@@ -906,7 +925,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "I型系统；\\(K_p=+\\infty,K_v=K,K_a=0\\)。闭环稳定时，阶跃误差为0，斜坡误差为 \\(1/K\\)，加速度误差为 \\(+\\infty\\)；稳定范围为 \\(0<K<12\\)。",
       "solution": "【AI参考解析（本课作业原卷未附答案）】\n1. 开环含一个积分环节，故为I型系统，\\(K_p=\\lim_{s\\to0}G(s)=+\\infty\\)，\\(K_v=\\lim_{s\\to0}sG(s)=K\\)，\\(K_a=\\lim_{s\\to0}s^2G(s)=0\\)。\n2. 闭环特征方程为 \\(0.05s^3+0.6s^2+s+K=0\\)。劳斯条件给出 \\(K>0\\) 且 \\(0.6>0.05K\\)，即 \\(0<K<12\\)。只有在此范围内讨论有限稳态误差才有意义。\n3. 稳定时，单位阶跃误差为0，单位斜坡误差为 \\(\\dfrac{1}{K_v}=\\dfrac{1}{K}\\)。\n4. 由于 \\(K_a=0\\)，加速度输入的误差随时间发散；若 \\(K\\) 不在稳定范围内，则不能直接套用上述静态误差公式。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（原作业未附答案）"
     },
     {
       "id": "Q011",
@@ -931,7 +952,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "（1）\\(G(s)=\\dfrac{10}{s+1}\\)，\\(\\Phi_e(s)=\\dfrac{s+1}{s+11}\\)，\\(e_{ss}=\\dfrac{1}{11}\\)；（2）\\(G(s)=\\dfrac{10}{s(s+2)}\\)，\\(\\Phi_e(s)=\\dfrac{s(s+2)}{s^2+2s+10}\\)，\\(e_{ss}=0\\)。",
       "solution": "【AI参考解析（本课作业原卷未附答案）】\n1. 单位负反馈下有 \\(T=\\dfrac{G}{1+G}\\)，因此 \\(G=\\dfrac{T}{1-T}\\)，而 \\(\\Phi_e=1-T\\)。\n2. 对第（1）式，\\(1-T=\\dfrac{s+1}{s+11}\\)，故 \\(G=\\dfrac{10}{s+1}\\)。单位阶跃误差 \\(e_{ss}=\\lim_{s\\to0}s\\dfrac{1}{s}\\Phi_e(s)=\\Phi_e(0)=\\dfrac{1}{11}\\)。\n3. 对第（2）式，\\(1-T=\\dfrac{s^2+2s}{s^2+2s+10}=\\dfrac{s(s+2)}{s^2+2s+10}\\)，故 \\(G=\\dfrac{10}{s(s+2)}\\)。\n4. 第二系统含积分环节且闭环稳定，\\(\\Phi_e(0)=0\\)，所以单位阶跃稳态误差为0。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（原作业未附答案）"
     },
     {
       "id": "Q012",
@@ -957,7 +980,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "\\(T=\\dfrac{60}{\\ln50}\\,\\mathrm{s}\\approx15.342\\,\\mathrm{s}\\)；升温输入下示值比实际水温低约 \\(2.557\\,^{\\circ}\\mathrm{C}\\)。",
       "solution": "【AI参考解析（本课作业原卷未附答案）】\n1. 一阶系统对阶跃水温的响应为 \\(\\theta_m(t)=\\theta_w(1-e^{-t/T})\\)。由 \\(1-e^{-60/T}=0.98\\)，得 \\(e^{-60/T}=0.02\\)。\n2. 因而 \\(T=\\dfrac{60}{\\ln50}\\,\\mathrm{s}\\approx15.342\\,\\mathrm{s}\\)，即以分钟计时 \\(T=\\dfrac{1}{\\ln50}\\,\\mathrm{min}\\)。\n3. 实际水温为斜坡输入 \\(r(t)=10t\\,^{\\circ}\\mathrm{C}\\)，其中 \\(t\\) 以分钟计。一阶惯性环节跟踪斜坡时，稳态示值为 \\(\\theta_m(t)=10(t-T)\\)。\n4. 实际温度与示值之差为 \\(10T=\\dfrac{10}{\\ln50}\\approx2.557\\,^{\\circ}\\mathrm{C}\\)，温度计示值偏低。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（原作业未附答案）"
     },
     {
       "id": "Q013",
@@ -982,7 +1007,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "系统不稳定，有2个右半平面极点。",
       "solution": "【AI参考解析（本课作业原卷未附答案）】\n1. 劳斯表前两行为：\\(s^5:1,3,16\\)；\\(s^4:2,9,10\\)。\n2. 第三行首两项为 \\(\\dfrac{2\\times3-9}{2}=-1.5\\) 和 \\(\\dfrac{2\\times16-10}{2}=11\\)。\n3. 第四行首两项为 \\(\\dfrac{(-1.5)\\times9-2\\times11}{-1.5}=\\dfrac{71}{3}\\approx23.6667\\) 和 \\(10\\)。\n4. 第五行首项为 \\(\\dfrac{(71/3)\\times11-(-1.5)\\times10}{71/3}\\approx11.6338\\)，第六行首项为10。\n5. 第一列符号依次为 \\(+,+,-,+,+,+\\)，共有2次变号，因此有2个右半平面极点，系统不稳定。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（原作业未附答案）"
     },
     {
       "id": "Q014",
@@ -1008,7 +1035,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "（1）\\(0<K<14\\)；（2）\\(K=14\\)，\\(\\omega=\\sqrt{40}\\approx6.325\\,\\mathrm{rad}\\cdot\\mathrm{s}^{-1}\\)；（3）\\(0.675<K<4.8\\)。",
       "solution": "【AI参考解析（本课作业原卷未附答案）】\n1. 闭环特征方程为 \\(0.025s^3+0.35s^2+s+K=0\\)。三阶劳斯条件为 \\(K>0\\) 且 \\(0.35\\times1>0.025K\\)，故 \\(0<K<14\\)。\n2. 临界时 \\(K=14\\)，辅助多项式为 \\(0.35s^2+14=0\\)，所以 \\(s=\\pm j\\sqrt{40}\\)，振荡频率为 \\(\\sqrt{40}\\approx6.325\\,\\mathrm{rad}\\cdot\\mathrm{s}^{-1}\\)。\n3. 要求极点在 \\(-1\\) 左侧，令 \\(q=s+1\\)，将 \\(s=q-1\\) 代入，得到 \\(0.025q^3+0.275q^2+0.375q+K-0.675=0\\)。\n4. 对 \\(q\\) 多项式应用劳斯条件：\\(K-0.675>0\\)，且 \\(0.275\\times0.375>0.025(K-0.675)\\)。联立得 \\(0.675<K<4.8\\)。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（原作业未附答案）"
     },
     {
       "id": "Q015",
@@ -1033,7 +1062,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "\\(a=0.75\\)，\\(K=2\\)。",
       "solution": "【AI参考解析（本课作业原卷未附答案）】\n1. 闭环特征方程为 \\(s^3+as^2+(K+2)s+(K+1)=0\\)。\n2. 三阶系统临界稳定时，劳斯条件取等号：\\(a(K+2)=K+1\\)，辅助多项式为 \\(as^2+(K+1)=0\\)。\n3. 将 \\(s=j2\\) 代入辅助方程，得 \\(-4a+K+1=0\\)，即 \\(K=4a-1\\)。\n4. 代回 \\(a(K+2)=K+1\\)：\\(a(4a+1)=4a\\)，故 \\(4a^2-3a=0\\)。舍去不满足正参数要求的 \\(a=0\\)，得 \\(a=0.75\\)，进而 \\(K=2\\)。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（原作业未附答案）"
     },
     {
       "id": "Q016",
@@ -1059,7 +1090,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "实轴区段为 \\((-\\infty,-3)\\) 与 \\((-1,0)\\)；渐近线重心 \\(-\\dfrac{4}{3}\\)，角度 \\(60^\\circ,180^\\circ,300^\\circ\\)；分离点 \\(-0.4514\\)，\\(K_1\\approx0.6311\\)；虚轴交点 \\(\\pm j\\sqrt3\\)，\\(K_1=12\\)；稳定范围 \\(0<K_1<12\\)。",
       "solution": "【AI参考解析（本课作业原卷未附答案）】\n1. 开环极点为 \\(0,-1,-3\\)，无零点，三条分支均趋向无穷远。按实轴奇偶规则，根轨迹位于 \\((-\\infty,-3)\\) 和 \\((-1,0)\\)。\n2. 渐近线重心为 \\(\\dfrac{0-1-3}{3}=-\\dfrac43\\)，方向角为 \\(\\dfrac{(2q+1)180^\\circ}{3}\\)。\n3. 在 \\((-1,0)\\) 上，\\(K_1=-s(s+1)(s+3)\\)。令导数为零，得 \\(3s^2+8s+3=0\\)，有效根为 \\(s=\\dfrac{-4+\\sqrt7}{3}\\approx-0.4514\\)，对应 \\(K_1\\approx0.6311\\)。\n4. 闭环特征方程为 \\(s^3+4s^2+3s+K_1=0\\)。劳斯临界条件为 \\(K_1=12\\)，辅助方程 \\(4s^2+12=0\\) 给出 \\(\\omega=\\sqrt3\\)。据此即可完成根轨迹草图。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（原作业未附答案）"
     },
     {
       "id": "Q017",
@@ -1084,7 +1117,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "实轴根轨迹为 \\([-3,-2]\\) 与 \\([-1,0]\\)；\\(s\\approx-0.6340\\) 为分离点，\\(K_1\\approx0.0718\\)；\\(s\\approx-2.3660\\) 为会合点，\\(K_1\\approx13.9282\\)。",
       "solution": "【AI参考解析（本课作业原卷未附答案）】\n1. 开环极点为 \\(0,-1\\)，零点为 \\(-2,-3\\)，两条分支分别由极点出发并终止于零点，不存在无穷远渐近分支。\n2. 实轴奇偶规则给出根轨迹区段 \\([-3,-2]\\) 和 \\([-1,0]\\)。\n3. 由特征方程可得 \\(K_1=-\\dfrac{s(s+1)}{(s+2)(s+3)}\\)。对 \\(s\\) 求导并令其为零，化简得 \\(2s^2+6s+3=0\\)。\n4. 两根为 \\(s=\\dfrac{-3\\pm\\sqrt3}{2}\\)。其中 \\(-0.633975\\) 位于 \\((-1,0)\\)，为分离点；\\(-2.366025\\) 位于 \\((-3,-2)\\)，为会合点。代回分别得到 \\(K_1\\approx0.071797\\) 和 \\(13.928203\\)。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（原作业未附答案）"
     },
     {
       "id": "Q018",
@@ -1110,7 +1145,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "实轴区段为 \\((-\\infty,-2)\\)；复极点 \\(-1\\pm j\\) 的出射角分别为 \\(\\pm135^\\circ\\)；复数分支位于圆心 \\((-2,0)\\)、半径 \\(\\sqrt2\\) 的圆上；会合点 \\(s=-2-\\sqrt2\\)，\\(K_1=2+2\\sqrt2\\)；\\(K_1>0\\) 时闭环稳定。",
       "solution": "【AI参考解析（本课作业原卷未附答案）】\n1. 开环极点为 \\(-1\\pm j\\)，零点为 \\(-2\\)。一条分支终止于零点，另一条沿负实轴趋向无穷远。\n2. 在上半平面极点 \\(-1+j\\) 处，零点向量角为 \\(45^\\circ\\)，另一极点向量角为 \\(90^\\circ\\)，故出射角为 \\(180^\\circ+45^\\circ-90^\\circ=135^\\circ\\)；下半平面按共轭对称处理。\n3. 该一零二极结构的复数根轨迹为圆心 \\((-2,0)\\)、半径 \\(\\sqrt2\\) 的圆。圆与实轴的有效会合点为 \\(-2-\\sqrt2\\)。\n4. 由 \\(K_1=-\\dfrac{s^2+2s+2}{s+2}\\)，代入会合点得 \\(K_1=2+2\\sqrt2\\approx4.8284\\)。\n5. 闭环特征方程为 \\(s^2+(2+K_1)s+2+2K_1=0\\)，\\(K_1>0\\) 时各系数均为正，故闭环稳定。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（原作业未附答案）"
     },
     {
       "id": "Q019",
@@ -1136,7 +1173,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "渐近线重心 \\(-2\\)，角度 \\(45^\\circ,135^\\circ,225^\\circ,315^\\circ\\)；实轴区段 \\((-4,0)\\)，分离点 \\(-2\\)，\\(K_1=64\\)；虚轴交点 \\(\\pm j\\sqrt{10}\\)，\\(K_1=260\\)；稳定范围 \\(0<K_1<260\\)。",
       "solution": "【AI参考解析（本课作业原卷未附答案）】\n1. 开环极点为 \\(0,-4,-2\\pm j4\\)，无零点，四条分支均趋向无穷远。渐近线重心为 \\(\\dfrac{0-4-2-2}{4}=-2\\)。\n2. 实轴根轨迹仅位于 \\((-4,0)\\)。闭环特征多项式展开为 \\(s^4+8s^3+36s^2+80s+K_1\\)。\n3. 在实轴区段上，\\(K_1=-s(s+4)(s^2+4s+20)\\)。导数条件化为 \\((s+2)(s^2+4s+10)=0\\)，实数分离点为 \\(-2\\)，对应 \\(K_1=64\\)。\n4. 劳斯表中 \\(s^2\\) 行首项为26，\\(s\\) 行首项为 \\(80-\\dfrac{4K_1}{13}\\)。临界时 \\(K_1=260\\)，辅助方程 \\(26s^2+260=0\\) 给出 \\(\\omega=\\sqrt{10}\\)。\n5. 因而 \\(0<K_1<260\\) 时闭环稳定，据此可完成四条分支的草图。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（原作业未附答案）"
     },
     {
       "id": "Q020",
@@ -1162,7 +1201,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "原系统对任意 \\(K_1>0\\) 均不稳定；增加 \\(-1\\) 零点后，实轴根轨迹位于 \\((-2,-1)\\)，两条无穷远渐近线为 \\(\\sigma=-0.5\\)、角度 \\(\\pm90^\\circ\\)，且任意 \\(K_1>0\\) 时闭环稳定。",
       "solution": "【AI参考解析（本课作业原卷未附答案）】\n1. 原系统有双重极点0和极点 \\(-2\\)，实轴根轨迹为 \\((-\\infty,-2)\\)，三条渐近线重心为 \\(-\\dfrac23\\)，角度为 \\(60^\\circ,180^\\circ,300^\\circ\\)。\n2. 原闭环特征方程为 \\(s^3+2s^2+K_1=0\\)，缺少 \\(s\\) 项，不满足稳定必要条件，故 \\(K_1>0\\) 时不稳定。\n3. 增加零点后，\\(G_z(s)=\\dfrac{K_1(s+1)}{s^2(s+2)}\\)。实轴区段变为 \\((-2,-1)\\)，两条渐近线重心为 \\(\\dfrac{-2-(-1)}{2}=-0.5\\)，方向为 \\(\\pm90^\\circ\\)。\n4. 新特征方程为 \\(s^3+2s^2+K_1s+K_1=0\\)。劳斯条件为 \\(K_1>0\\) 且 \\(2K_1>K_1\\)，故所有 \\(K_1>0\\) 均稳定。附加零点使不稳定结构转变为稳定结构。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（原作业未附答案）"
     },
     {
       "id": "Q021",
@@ -1188,7 +1229,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "稳定范围为 \\(0<a<1\\)；临界值 \\(a=1\\)，振荡频率 \\(\\omega=0.5\\,\\mathrm{rad}\\cdot\\mathrm{s}^{-1}\\)；稳定且含振荡分量时 \\(\\dfrac{2}{27}<a<1\\)；稳定且无振荡分量时 \\(0<a\\le\\dfrac{2}{27}\\)。",
       "solution": "【AI参考解析（本课作业原卷未附答案）】\n1. 闭环特征方程为 \\(s^3+s^2+0.25s+0.25a=0\\)，也可写成 \\(1+\\dfrac{0.25a}{s(s+0.5)^2}=0\\)，据此绘制以 \\(a\\) 为参数的根轨迹。\n2. 劳斯条件给出 \\(a>0\\) 且 \\(1\\times0.25>0.25a\\)，故 \\(0<a<1\\)。临界时 \\(a=1\\)，辅助方程 \\(s^2+0.25=0\\)，所以 \\(\\omega=0.5\\)。\n3. 令 \\(s=q-\\dfrac13\\)，特征方程化为 \\(q^3-\\dfrac{1}{12}q+\\left(\\dfrac a4-\\dfrac{1}{108}\\right)=0\\)。三次方程出现共轭复根的判别条件给出分界值 \\(a=\\dfrac{2}{27}\\)。\n4. 当 \\(\\dfrac{2}{27}<a<1\\) 时存在一对共轭复极点，响应含振荡分量；当 \\(0<a\\le\\dfrac{2}{27}\\) 时三个极点均为实数，瞬态不含正弦振荡分量。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（原作业未附答案）"
     },
     {
       "id": "Q022",
@@ -1214,7 +1257,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "稳定范围 \\(K_g>3\\)，临界频率 \\(\\omega=\\sqrt3\\,\\mathrm{rad}\\cdot\\mathrm{s}^{-1}\\)；含振荡分量时 \\(3<K_g<9\\)；实极点、无振荡模态时 \\(K_g\\ge9\\)。",
       "solution": "【AI参考解析（本课作业原卷未附答案）】\n1. 根轨迹实轴区段为 \\((0,3)\\) 和 \\((-\\infty,-1)\\)。由 \\(K_g=\\dfrac{3s-s^2}{s+1}\\)，导数条件给出 \\(s=1,-3\\)，分别对应 \\(K_g=1,9\\)。\n2. 闭环特征方程为 \\(s^2+(K_g-3)s+K_g=0\\)。二阶稳定条件为 \\(K_g-3>0\\) 且 \\(K_g>0\\)，即 \\(K_g>3\\)。\n3. 临界时 \\(K_g=3\\)，特征方程为 \\(s^2+3=0\\)，故振荡频率为 \\(\\sqrt3\\)。\n4. 判别式为 \\((K_g-3)^2-4K_g=(K_g-1)(K_g-9)\\)。在稳定范围内，\\(3<K_g<9\\) 时为共轭复极点，响应含振荡分量；\\(K_g\\ge9\\) 时为实极点，不含振荡模态。\n5. 严格地说，实极点不必然保证含零点的闭环阶跃响应绝对单调；题目第（3）问应按“无振荡模态”理解。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（原作业未附答案）"
     },
     {
       "id": "Q023",
@@ -1240,7 +1285,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "\\(G(j\\omega)=-\\dfrac{10}{1+\\omega^2}-j\\dfrac{10}{\\omega(1+\\omega^2)}\\)；相频特性为 \\(-90^\\circ-\\arctan\\omega\\)；幅频渐近线在 \\(\\omega=1\\) 前为 \\(-20\\,\\mathrm{dB/dec}\\)，之后为 \\(-40\\,\\mathrm{dB/dec}\\)。",
       "solution": "【AI参考解析（本课作业原卷未附答案）】\n1. 代入 \\(s=j\\omega\\)：\\(G(j\\omega)=\\dfrac{10}{-\\omega^2+j\\omega}\\)，有理化即得答案中的实部和虚部。\n2. 当 \\(\\omega\\to0^+\\) 时，实部趋于 \\(-10\\)，虚部趋于 \\(-\\infty\\)；当 \\(\\omega\\to+\\infty\\) 时，曲线从负虚轴方向趋于原点。相角由 \\(-90^\\circ\\) 单调趋向 \\(-180^\\circ\\)。\n3. 对数幅频特性为 \\(L(\\omega)=20-20\\lg\\omega-10\\lg(1+\\omega^2)\\)。低频段斜率为 \\(-20\\,\\mathrm{dB/dec}\\)，在转折频率 \\(1\\,\\mathrm{rad}\\cdot\\mathrm{s}^{-1}\\) 后再减少 \\(20\\,\\mathrm{dB/dec}\\)。\n4. 相频曲线按 \\(-90^\\circ-\\arctan\\omega\\) 绘制，奈奎斯特曲线按上述起点、终点和所在第三象限绘制。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（原作业未附答案）"
     },
     {
       "id": "Q024",
@@ -1266,7 +1313,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "负实轴交点频率 \\(\\omega=\\dfrac{1}{\\sqrt2}\\)，交点为 \\(-\\dfrac{20}{3}\\approx-6.6667\\)；伯德图斜率依次为 \\(-20,-40,-60\\,\\mathrm{dB/dec}\\)，转折频率为 \\(0.5\\) 和 \\(1\\,\\mathrm{rad}\\cdot\\mathrm{s}^{-1}\\)。",
       "solution": "【AI参考解析（本课作业原卷未附答案）】\n1. 相频特性为 \\(\\phi(\\omega)=-90^\\circ-\\arctan\\omega-\\arctan2\\omega\\)，起点相角为 \\(-90^\\circ\\)，终点相角为 \\(-270^\\circ\\)，奈奎斯特曲线由无穷远趋向原点。\n2. 与负实轴相交时 \\(\\phi=-180^\\circ\\)，即 \\(\\arctan\\omega+\\arctan2\\omega=90^\\circ\\)，故 \\(2\\omega^2=1\\)，\\(\\omega=1/\\sqrt2\\)。\n3. 此时 \\(|G(j\\omega)|=\\dfrac{10}{(1/\\sqrt2)\\sqrt{3/2}\\sqrt3}=\\dfrac{20}{3}\\)，所以交点为 \\(-20/3\\)。\n4. 幅频渐近线初始斜率为 \\(-20\\,\\mathrm{dB/dec}\\)；在 \\(0.5\\) 处因极点 \\(1+2s\\) 变为 \\(-40\\)，在 \\(1\\) 处因极点 \\(1+s\\) 变为 \\(-60\\,\\mathrm{dB/dec}\\)。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（原作业未附答案）"
     },
     {
       "id": "Q025",
@@ -1292,7 +1341,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "\\(\\phi(\\omega)=-90^\\circ+\\arctan\\omega-\\arctan2\\omega\\)；在 \\(\\omega=1/\\sqrt2\\) 处达到最小相角 \\(-109.47^\\circ\\)；幅频渐近线斜率依次为 \\(-20,-40,-20\\,\\mathrm{dB/dec}\\)。",
       "solution": "【AI参考解析（本课作业原卷未附答案）】\n1. 低频时 \\(G(j\\omega)\\approx\\dfrac1{j\\omega}\\)，幅值趋于无穷、相角趋于 \\(-90^\\circ\\)；高频时 \\(G(j\\omega)\\approx\\dfrac1{2j\\omega}\\)，幅值趋于0、相角也趋于 \\(-90^\\circ\\)。\n2. 相角为 \\(-90^\\circ+\\arctan\\omega-\\arctan2\\omega\\)。令附加相位 \\(\\arctan\\omega-\\arctan2\\omega\\) 的导数为零，得 \\(2\\omega^2=1\\)。\n3. 在 \\(\\omega=1/\\sqrt2\\) 处，\\(\\phi_{min}=-90^\\circ+35.264^\\circ-54.736^\\circ=-109.47^\\circ\\)。奈奎斯特曲线因此先加深滞后，再回到 \\(-90^\\circ\\)。\n4. 伯德幅频渐近线初始为 \\(-20\\,\\mathrm{dB/dec}\\)，在 \\(0.5\\) 处受极点影响变为 \\(-40\\)，在 \\(1\\) 处受零点影响恢复为 \\(-20\\,\\mathrm{dB/dec}\\)。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（原作业未附答案）"
     },
     {
       "id": "Q026",
@@ -1318,7 +1369,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "\\(\\phi(\\omega)=-180^\\circ+\\arctan2\\omega-\\arctan\\omega\\)；在 \\(\\omega=1/\\sqrt2\\) 处相角为 \\(-160.53^\\circ\\)，相对 \\(-180^\\circ\\) 最大超前 \\(19.47^\\circ\\)。",
       "solution": "【AI参考解析（本课作业原卷未附答案）】\n1. 低频和高频段的相角均趋于 \\(-180^\\circ\\)，幅值分别趋于无穷和0，奈奎斯特曲线从负实轴方向出发并最终回到原点。\n2. 零点与极点产生的附加相位为 \\(\\arctan2\\omega-\\arctan\\omega\\)。令其导数为零，得 \\(2\\omega^2=1\\)。\n3. 在 \\(\\omega=1/\\sqrt2\\) 处，附加相位为 \\(54.736^\\circ-35.264^\\circ=19.472^\\circ\\)，故最大相角为 \\(-160.53^\\circ\\)。\n4. 幅频渐近线初始斜率为 \\(-40\\,\\mathrm{dB/dec}\\)；在 \\(0.5\\) 处因零点增加 \\(20\\)，变为 \\(-20\\)；在 \\(1\\) 处因极点减少 \\(20\\)，恢复为 \\(-40\\,\\mathrm{dB/dec}\\)。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（原作业未附答案）"
     },
     {
       "id": "Q027",
@@ -1344,7 +1397,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "\\(y_{ss}(t)=\\dfrac{1}{2\\sqrt2}\\sin\\left(2t-\\dfrac{\\pi}{4}\\right)\\)。",
       "solution": "【AI参考解析（本课作业原卷未附答案）】\n1. 闭环传递函数为 \\(T(s)=\\dfrac{G(s)}{1+G(s)}=\\dfrac{1}{s+2}\\)。\n2. 输入角频率为 \\(2\\,\\mathrm{rad}\\cdot\\mathrm{s}^{-1}\\)，故 \\(T(j2)=\\dfrac{1}{2+j2}\\)。\n3. 幅值为 \\(|T(j2)|=\\dfrac{1}{\\sqrt{2^2+2^2}}=\\dfrac{1}{2\\sqrt2}\\)，相角为 \\(-\\arctan\\dfrac22=-45^\\circ=-\\dfrac\\pi4\\)。\n4. 因此稳态输出为 \\(\\dfrac{1}{2\\sqrt2}\\sin(2t-\\pi/4)\\)，瞬态分量随时间衰减，不计入最终答案。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（原作业未附答案）"
     },
     {
       "id": "Q028",
@@ -1370,7 +1425,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "\\(0<K<\\dfrac32\\)；临界时 \\(K=\\dfrac32\\)，穿越频率为 \\(\\omega=\\dfrac1{\\sqrt2}\\)。",
       "solution": "【AI参考解析（本课作业原卷未附答案）】\n1. 开环除原点极点外无右半平面极点。相频特性为 \\(-90^\\circ-\\arctan\\omega-\\arctan2\\omega\\)。\n2. 相位穿越 \\(-180^\\circ\\) 时，\\(\\arctan\\omega+\\arctan2\\omega=90^\\circ\\)，故 \\(2\\omega^2=1\\)，即 \\(\\omega=1/\\sqrt2\\)。\n3. 此时 \\(|G(j\\omega)|=\\dfrac{K}{(1/\\sqrt2)\\sqrt{3/2}\\sqrt3}=\\dfrac{2K}{3}\\)。\n4. 为避免奈奎斯特曲线包围 \\((-1,j0)\\)，应使穿越点位于 \\(-1\\) 右侧，即 \\(\\dfrac{2K}{3}<1\\)，故 \\(K<\\dfrac32\\)。结合 \\(K>0\\)，稳定范围为 \\(0<K<\\dfrac32\\)。\n5. 可用劳斯方程 \\(2s^3+3s^2+s+K=0\\) 复核，得到同一结果。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（原作业未附答案）"
     },
     {
       "id": "Q029",
@@ -1396,7 +1453,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "\\(\\omega_c\\approx0.19629\\,\\mathrm{rad}\\cdot\\mathrm{s}^{-1}\\)，\\(\\gamma\\approx101.06^\\circ\\)，幅值裕度为 \\(+\\infty\\)。",
       "solution": "【AI参考解析（本课作业原卷未附答案）】\n1. 系统直流增益为2，即 \\(6.02\\,\\mathrm{dB}\\)。两个转折频率分别为 \\(1/8=0.125\\) 和 \\(1/2=0.5\\,\\mathrm{rad}\\cdot\\mathrm{s}^{-1}\\)，幅频斜率依次由0变为 \\(-20\\)、\\(-40\\,\\mathrm{dB/dec}\\)。\n2. 剪切频率满足 \\(2=(\\sqrt{1+4\\omega_c^2})(\\sqrt{1+64\\omega_c^2})\\)。数值求解得 \\(\\omega_c\\approx0.196288\\)。\n3. 相角裕度为 \\(\\gamma=180^\\circ-\\arctan(2\\omega_c)-\\arctan(8\\omega_c)\\approx101.056^\\circ\\)。\n4. 开环相角仅在 \\(\\omega\\to\\infty\\) 时趋近 \\(-180^\\circ\\)，此时幅值趋于0，不存在有限相位穿越频率，故幅值裕度为 \\(+\\infty\\)。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（原作业未附答案）"
     },
     {
       "id": "Q030",
@@ -1422,7 +1481,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "\\(\\omega_c\\approx2.7992\\,\\mathrm{rad}\\cdot\\mathrm{s}^{-1}\\)，\\(\\gamma\\approx19.91^\\circ\\)；\\(\\omega_{pc}=\\sqrt{20}\\approx4.4721\\)，\\(K_g=2.4\\)，即 \\(7.604\\,\\mathrm{dB}\\)。",
       "solution": "【AI参考解析（本课作业原卷未附答案）】\n1. 幅频渐近线初始斜率为 \\(-20\\,\\mathrm{dB/dec}\\)，在 \\(2\\) 和 \\(10\\,\\mathrm{rad}\\cdot\\mathrm{s}^{-1}\\) 处分别再减少 \\(20\\)，最终为 \\(-60\\,\\mathrm{dB/dec}\\)。\n2. 由 \\(\\dfrac{5}{\\omega_c\\sqrt{1+0.01\\omega_c^2}\\sqrt{1+0.25\\omega_c^2}}=1\\)，数值求得 \\(\\omega_c\\approx2.79917\\)。\n3. \\(\\gamma=90^\\circ-\\arctan(0.1\\omega_c)-\\arctan(0.5\\omega_c)\\approx19.9079^\\circ\\)。\n4. 相位穿越满足 \\(\\arctan(0.1\\omega)+\\arctan(0.5\\omega)=90^\\circ\\)，即 \\(0.05\\omega^2=1\\)，故 \\(\\omega_{pc}=\\sqrt{20}\\)。\n5. 此时 \\(|G(j\\omega_{pc})|=5/12\\)，所以幅值裕度 \\(K_g=12/5=2.4\\)，对数形式为 \\(20\\lg2.4\\approx7.604\\,\\mathrm{dB}\\)。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（原作业未附答案）"
     },
     {
       "id": "Q031",
@@ -1448,7 +1509,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "\\(\\omega_c\\approx1.9446\\,\\mathrm{rad}\\cdot\\mathrm{s}^{-1}\\)，\\(\\gamma\\approx60.10^\\circ\\)。",
       "solution": "【AI参考解析（本课作业原卷未附答案）】\n1. 典型二阶开环传递函数为 \\(G(s)=\\dfrac{\\omega_n^2}{s(s+2\\zeta\\omega_n)}\\)。令 \\(x=\\omega_c/\\omega_n\\)，由 \\(|G(j\\omega_c)|=1\\) 得 \\(x^2=\\sqrt{1+4\\zeta^4}-2\\zeta^2\\)。\n2. 代入 \\(\\zeta=0.7\\)，得 \\(x\\approx0.648184\\)，所以 \\(\\omega_c=3x\\approx1.94455\\,\\mathrm{rad}\\cdot\\mathrm{s}^{-1}\\)。\n3. 相角裕度公式为 \\(\\gamma=\\arctan\\dfrac{2\\zeta}{x}\\)。\n4. 代入数值得 \\(\\gamma=\\arctan\\dfrac{1.4}{0.648184}\\approx60.098^\\circ\\)。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（原作业未附答案）"
     },
     {
       "id": "Q032",
@@ -1474,7 +1537,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "（1）\\(\\zeta\\approx0.42045,\\omega_n\\approx5.9460\\)，\\(M_p\\approx23.32\\%\\)，\\(t_{s,2\\%}\\approx1.600\\,\\mathrm{s}\\)；（2）\\(\\zeta\\approx0.66813,\\omega_n\\approx2.9889\\)，\\(M_p\\approx5.954\\%\\)，\\(t_{s,2\\%}\\approx2.003\\,\\mathrm{s}\\)。",
       "solution": "【AI参考解析（本课作业原卷未附答案）】\n1. 令 \\(x=\\omega_c/\\omega_n\\)，典型二阶系统满足 \\(x^2=\\sqrt{1+4\\zeta^4}-2\\zeta^2\\) 和 \\(\\gamma=\\arctan(2\\zeta/x)\\)。先由第二式及 \\(\\gamma\\) 数值反求 \\(\\zeta\\)，再由 \\(\\omega_n=\\omega_c/x\\) 求自然频率。\n2. 第（1）组得 \\(\\zeta\\approx0.420448\\)、\\(\\omega_n\\approx5.94604\\)，故 \\(\\zeta\\omega_n\\approx2.5\\)。代入 \\(M_p=e^{-\\pi\\zeta/\\sqrt{1-\\zeta^2}}\\)，得 \\(M_p\\approx23.321\\%\\)；\\(t_{s,2\\%}\\approx4/(\\zeta\\omega_n)=1.600\\,\\mathrm{s}\\)，\\(5\\%\\) 判据约为 \\(1.200\\,\\mathrm{s}\\)。\n3. 第（2）组得 \\(\\zeta\\approx0.668129\\)、\\(\\omega_n\\approx2.98888\\)，故 \\(M_p\\approx5.9543\\%\\)。\n4. 第（2）组的 \\(t_{s,2\\%}\\approx4/(\\zeta\\omega_n)=2.003\\,\\mathrm{s}\\)，\\(5\\%\\) 判据约为 \\(1.502\\,\\mathrm{s}\\)。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（原作业未附答案）"
     },
     {
       "id": "Q033",
@@ -1500,7 +1565,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "两种情况下闭环均对任意 \\(K,T,\\tau>0\\) 稳定。\\(\\tau>T\\) 时相角总体呈超前特征；\\(T>\\tau\\) 时相角先出现更大滞后，随后趋于0。",
       "solution": "【AI参考解析（本课作业原卷未附答案）】\n1. 频率特性相角为 \\(\\phi(\\omega)=-90^\\circ+2\\arctan(\\tau\\omega)-\\arctan(T\\omega)\\)。低频时 \\(G(j\\omega)\\sim K/(j\\omega)\\)，幅值趋于无穷，相角为 \\(-90^\\circ\\)。\n2. 高频时 \\(G(j\\omega)\\to K\\tau^2/T\\)，曲线终止于正实轴上的有限点。\n3. 当 \\(\\tau>T\\) 时，双重零点的相位超前作用较强，曲线由负虚轴方向向正实轴发展，整体表现为相位超前；当 \\(T>\\tau\\) 时，中段可出现比 \\(-90^\\circ\\) 更大的滞后，再回到0。作图时应保持共轭对称。\n4. 闭环特征方程为 \\((T+K\\tau^2)s^2+(1+2K\\tau)s+K=0\\)。由于 \\(K,T,\\tau>0\\)，三个系数均为正，二阶系统始终稳定，与 \\(\\tau\\) 和 \\(T\\) 的大小关系无关。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（原作业未附答案）"
     },
     {
       "id": "Q034",
@@ -1526,7 +1593,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "取 \\(K=150\\)，一种可行校正为 \\(G_c(s)=\\dfrac{(1+0.11s)(1+0.4s)}{(1+0.0146s)(1+2.4s)}\\)。校验得 \\(\\omega_c\\approx24.90\\,\\mathrm{rad}\\cdot\\mathrm{s}^{-1}\\)，\\(\\gamma\\approx53.12^\\circ\\)。",
       "solution": "【AI参考解析（本课作业原卷未附答案）】\n1. 校正装置直流增益取1，则 \\(K_v=\\lim_{s\\to0}sG_c(s)G_0(s)=K\\)。取最小允许值 \\(K=150\\)。\n2. 未校正时在 \\(\\omega=21\\) 处的相角约为 \\(-166.4^\\circ\\)，相角裕度仅约 \\(13.6^\\circ\\)，且幅值大于1，因此采用滞后段压低中频增益、超前段补充相角的组合校正。\n3. 超前段取 \\(\\dfrac{1+0.11s}{1+0.0146s}\\)，其最大超前角约 \\(50^\\circ\\)，最大超前频率约为 \\(25\\,\\mathrm{rad}\\cdot\\mathrm{s}^{-1}\\)。\n4. 滞后段取 \\(\\dfrac{1+0.4s}{1+2.4s}\\)，用于降低中频幅值并保留少量低频相位影响。两段串联即得答案中的 \\(G_c(s)\\)。\n5. 将 \\(G_cG_0\\) 的幅值方程 \\(|G_c(j\\omega)G_0(j\\omega)|=1\\) 数值求解，得 \\(\\omega_c\\approx24.901\\)。代入完整相频表达式得 \\(\\gamma\\approx53.119^\\circ\\)，同时 \\(K_v=150\\)，三项指标均满足。本题为非唯一设计。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（原作业未附答案）"
     },
     {
       "id": "Q035",
@@ -1552,7 +1621,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "一种可行设计为 \\(G_c(s)=\\dfrac{(1+1.244s)(1+3.333s)}{(1+0.08932s)(1+33.667s)}\\)，保持 \\(K=30\\)。校验得 \\(\\omega_c\\approx3.016\\,\\mathrm{rad}\\cdot\\mathrm{s}^{-1}\\)，\\(\\gamma\\approx42.13^\\circ\\)。",
       "solution": "【AI参考解析（本课作业原卷未附答案）】\n1. 取目标剪切频率 \\(\\omega_c^*=3\\)。未校正系统在该频率的相角约为 \\(-192.53^\\circ\\)，仅靠降低增益无法同时满足剪切频率和相角裕度，故采用滞后-超前校正。\n2. 超前段按约 \\(60^\\circ\\) 最大超前角设计，取 \\(\\alpha\\approx0.07180\\)，\\(T=\\dfrac1{3\\sqrt\\alpha}\\approx1.244\\)，得到 \\(\\dfrac{1+1.244s}{1+0.08932s}\\)。\n3. 滞后段零点放在约 \\(0.3\\,\\mathrm{rad}\\cdot\\mathrm{s}^{-1}\\)，取时间常数 \\(3.333\\,\\mathrm{s}\\)。根据目标频率处所需幅值衰减，滞后段取 \\(\\dfrac{1+3.333s}{1+33.667s}\\)。\n4. 两段串联得到答案中的校正装置，且 \\(G_c(0)=1\\)，不会改变规定的开环增益30。\n5. 对校正后开环传递函数求 \\(|G_cG_0|=1\\)，得 \\(\\omega_c\\approx3.01584\\)；计算完整相角得 \\(\\gamma\\approx42.131^\\circ\\)，满足 \\(\\omega_c\\ge3\\) 和 \\(\\gamma\\ge40^\\circ\\)。本设计不唯一。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（原作业未附答案）"
     },
     {
       "id": "Q036",
@@ -1578,7 +1649,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "采用PI校正 \\(G_c(s)=K_p\\dfrac{T_is+1}{T_is}\\)，取 \\(T_i>0.1\\)、\\(K_p=\\dfrac{2T_i}{K}\\)。例如 \\(T_i=1\\)、\\(K_p=2/K\\)，即 \\(G_c(s)=\\dfrac{2(s+1)}{Ks}\\)。",
       "solution": "【AI参考解析（本课作业原卷未附答案）】\n1. 为把I型系统提升为II型系统，串联PI控制器 \\(G_c(s)=K_p\\left(1+\\dfrac1{T_is}\\right)=K_p\\dfrac{T_is+1}{T_is}\\)，增加一个积分环节。\n2. 校正后开环传递函数为 \\(G(s)=\\dfrac{KK_p(T_is+1)}{T_is^2(0.1s+1)}\\)。因此 \\(K_a=\\lim_{s\\to0}s^2G(s)=\\dfrac{KK_p}{T_i}\\)。令 \\(K_a=2\\)，得 \\(K_p=\\dfrac{2T_i}{K}\\)。\n3. 闭环特征方程为 \\(0.1T_is^3+T_is^2+KK_pT_is+KK_p=0\\)。代入 \\(KK_p=2T_i\\)，劳斯稳定条件化为 \\(T_i>0.1\\)，并要求所有增益为正。\n4. 取 \\(T_i=1\\)，则 \\(K_p=2/K\\)，对应 \\(G_c(s)=\\dfrac{2(s+1)}{Ks}\\)。此时开环为 \\(\\dfrac{2(s+1)}{s^2(0.1s+1)}\\)，既满足II型和 \\(K_a=2\\)，又满足稳定条件。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（原作业未附答案）"
     },
     {
       "id": "Q037",
@@ -1604,7 +1677,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "临界增益为 \\(K=3\\)，对应负实轴交点频率 \\(\\omega=\\sqrt2\\,\\mathrm{rad}\\cdot\\mathrm{s}^{-1}\\)。",
       "solution": "【AI参考解析（本课作业原卷未附答案）】\n1. 当 \\(A\\ge a\\) 时，死区描述函数为 \\(N(A)=k\\left[1-\\dfrac2\\pi\\left(\\arcsin\\dfrac aA+\\dfrac aA\\sqrt{1-(a/A)^2}\\right)\\right]\\)。随着 \\(A\\) 增大，\\(N(A)\\) 由0增至 \\(k=2\\)，故 \\(-1/N(A)\\) 位于负实轴并向 \\(-1/2\\) 靠近。\n2. 线性部分的频率特性在负实轴上的交点满足虚部为0。由 \\(j\\omega(j\\omega+1)(j\\omega+2)\\) 的虚部为0，得 \\(\\omega=\\sqrt2\\)。\n3. 在该频率处，\\(G(j\\sqrt2)=-\\dfrac K6\\)。\n4. 临界状态对应 \\(-K/6=-1/k=-1/2\\)，所以 \\(K=3\\)。\\(K>3\\) 时存在有限振幅的谐波平衡交点。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（原作业未附答案）"
     },
     {
       "id": "Q038",
@@ -1630,7 +1705,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "临界增益为 \\(K=6\\)，对应频率 \\(\\omega=\\sqrt2\\,\\mathrm{rad}\\cdot\\mathrm{s}^{-1}\\)。",
       "solution": "【AI参考解析（本课作业原卷未附答案）】\n1. 对 \\(A\\ge a\\)，饱和特性的描述函数为 \\(N(A)=\\dfrac{2k}{\\pi}\\left[\\arcsin\\dfrac aA+\\dfrac aA\\sqrt{1-(a/A)^2}\\right]\\)；当 \\(A\\le a\\) 时 \\(N(A)=k=1\\)。\n2. 因此 \\(-1/N(A)\\) 从 \\(-1\\) 出发，随振幅增大沿负实轴趋向 \\(-\\infty\\)。\n3. 线性部分在 \\(\\omega=\\sqrt2\\) 处与负实轴相交，且 \\(G(j\\sqrt2)=-K/6\\)。\n4. 临界交点为 \\(-K/6=-1\\)，所以 \\(K=6\\)。当 \\(K>6\\) 时，\\(G(j\\sqrt2)<-1\\)，与饱和非线性的负倒描述函数轨迹存在交点。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（原作业未附答案）"
     },
     {
       "id": "Q039",
@@ -1656,7 +1733,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "\\(N(A)=\\dfrac{4b}{\\pi A}\\sqrt{1-\\left(\\dfrac aA\\right)^2}\\)，\\(A>a\\)；\\(-1/N(A)\\) 在 \\(A=\\sqrt2a\\) 处取得最右端点 \\(-\\dfrac{\\pi a}{2b}\\)。",
       "solution": "【AI参考解析（本课作业原卷未附答案）】\n1. 设 \\(x(t)=A\\sin\\omega t\\)，且 \\(A>a\\)。每个半周中，只有 \\(|x|>a\\) 的区间产生幅值为 \\(b\\) 的方波输出。\n2. 输出基波与输入同相，其正弦分量为0；余弦分量按傅里叶系数计算，得基波幅值 \\(\\dfrac{4b}{\\pi}\\sqrt{1-(a/A)^2}\\)。除以输入振幅 \\(A\\)，即得 \\(N(A)=\\dfrac{4b}{\\pi A}\\sqrt{1-(a/A)^2}\\)。\n3. 因而 \\(-\\dfrac1{N(A)}=-\\dfrac{\\pi A}{4b\\sqrt{1-(a/A)^2}}\\)，轨迹位于负实轴；当 \\(A\\to a^+\\) 或 \\(A\\to\\infty\\) 时均趋向 \\(-\\infty\\)。\n4. 对 \\(N(A)\\) 求极大值，得 \\(A=\\sqrt2a\\)，此时 \\(N_{max}=\\dfrac{2b}{\\pi a}\\)，所以负倒轨迹最右端点为 \\(-\\dfrac{\\pi a}{2b}\\)。作图时应画成往返折返的负实轴轨迹。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（原作业未附答案）"
     },
     {
       "id": "Q040",
@@ -1682,7 +1761,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "在 \\(\\omega=\\sqrt2\\) 处有两个谐波平衡点：\\(A_1\\approx1.1115\\) 为不稳定交点，\\(A_2\\approx2.2911\\) 为稳定自持振荡。消振条件为 \\(\\dfrac ab>\\dfrac4{3\\pi}\\)；固定 \\(b=3\\) 时可取 \\(a>4/\\pi\\)，固定 \\(a=1\\) 时可取 \\(b<3\\pi/4\\)。",
       "solution": "【AI参考解析（本课作业原卷未附答案）】\n1. 线性部分在 \\(\\omega=\\sqrt2\\) 处与负实轴相交，且 \\(G(j\\sqrt2)=-\\dfrac46=-\\dfrac23\\)。谐波平衡要求 \\(-1/N(A)=-2/3\\)，即 \\(N(A)=3/2\\)。\n2. 代入 \\(a=1,b=3\\)：\\(\\dfrac{12}{\\pi A}\\sqrt{1-1/A^2}=\\dfrac32\\)。令 \\(x=A^2\\)，整理得 \\(\\pi^2x^2-64x+64=0\\)。\n3. 解得 \\(A_1\\approx1.11146\\)、\\(A_2\\approx2.29112\\)。小振幅交点位于负倒轨迹向最右端运动的分支，为不稳定交点；大振幅交点位于折返分支，为稳定自持振荡，频率均为 \\(\\sqrt2\\)。\n4. 负倒轨迹最右端点为 \\(-\\pi a/(2b)\\)。要使两轨迹不相交，应满足 \\(-\\dfrac23>-\\dfrac{\\pi a}{2b}\\)，即 \\(\\dfrac ab>\\dfrac4{3\\pi}\\)。因此可增大死区参数 \\(a\\) 或减小继电输出幅值 \\(b\\)。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（原作业未附答案）"
     },
     {
       "id": "Q041",
@@ -1708,7 +1789,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "谐波平衡点为 \\(\\omega=\\sqrt2\\,\\mathrm{rad}\\cdot\\mathrm{s}^{-1}\\)、\\(A=1\\)；该点为不稳定极限环，不能作为持续稳定的自持振荡长期维持。",
       "solution": "【AI参考解析（本课作业原卷未附答案）】\n1. 线性部分在 \\(\\omega=\\sqrt2\\) 处与负实轴相交，且 \\(G(j\\sqrt2)=-\\dfrac86=-\\dfrac43\\)。\n2. 谐波平衡条件为 \\(N(A)G(j\\omega)=-1\\)。代入得 \\(\\dfrac{3A^2}{4}\\left(-\\dfrac43\\right)=-1\\)，即 \\(-A^2=-1\\)，所以正振幅为 \\(A=1\\)。\n3. 当 \\(A\\) 较小时，\\(N(A)\\) 很小，系统等效回路增益较低，小信号运动趋于稳定；当 \\(A\\) 较大时，\\(N(A)\\) 按 \\(A^2\\) 增大，等效增益升高，运动会进入不稳定区域。\n4. 因而 \\(A=1\\) 是稳定与不稳定运动之间的临界边界：振幅减小会继续衰减，振幅增大会继续发散，故为不稳定极限环，不能长期维持为稳定自振。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（原作业未附答案）"
     },
     {
       "id": "Q042",
@@ -1734,7 +1817,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "\\(G(s)=-\\frac{R_2Cs+1}{R_1Cs}=-\\frac{R_2}{R_1}-\\frac{1}{R_1Cs}\\)，为反相比例积分（PI）环节。",
       "solution": "（1）输入支路复阻抗为\\(Z_1(s)=R_1\\)，反馈支路复阻抗为\\(Z_2(s)=R_2+\\frac{1}{Cs}=\\frac{R_2Cs+1}{Cs}\\)。（2）理想运放满足虚短、虚断，输入电流等于反馈电流，因此\\(\\frac{U_i(s)}{Z_1(s)}=\\frac{0-U_o(s)}{Z_2(s)}\\)。（3）整理得\\(G(s)=\\frac{U_o(s)}{U_i(s)}=-\\frac{Z_2(s)}{Z_1(s)}=-\\frac{R_2Cs+1}{R_1Cs}\\)。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原课件例题解答"
     },
     {
       "id": "Q043",
@@ -1760,7 +1845,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "令\\(T_m=\\frac{RJ_m}{Rf_m+c_mc_e}\\)，\\(K_m=\\frac{c_m}{Rf_m+c_mc_e}\\)，则\\(T_m\\dot{\\omega}_m+\\omega_m=K_mu_r\\)，\\(T_m\\ddot{\\theta}_m+\\dot{\\theta}_m=K_mu_r\\)；\\(\\frac{\\Omega_m(s)}{U_r(s)}=\\frac{K_m}{T_ms+1}\\)，\\(\\frac{\\Theta_m(s)}{U_r(s)}=\\frac{K_m}{s(T_ms+1)}\\)。",
       "solution": "（1）列写四个物理方程：\\(u_r=Ri+E_b\\)，\\(E_b=c_e\\omega_m\\)，\\(M_m=c_mi\\)，\\(J_m\\dot{\\omega}_m+f_m\\omega_m=M_m\\)。（2）由电枢方程得\\(i=\\frac{u_r-c_e\\omega_m}{R}\\)，代入转动方程并整理，得\\(RJ_m\\dot{\\omega}_m+(Rf_m+c_mc_e)\\omega_m=c_mu_r\\)。（3）定义\\(T_m=\\frac{RJ_m}{Rf_m+c_mc_e}\\)、\\(K_m=\\frac{c_m}{Rf_m+c_mc_e}\\)，得到\\(T_m\\dot{\\omega}_m+\\omega_m=K_mu_r\\)。（4）零初始条件下取拉氏变换，得\\(\\frac{\\Omega_m(s)}{U_r(s)}=\\frac{K_m}{T_ms+1}\\)。又因\\(\\omega_m=\\dot{\\theta}_m\\)，故\\(T_m\\ddot{\\theta}_m+\\dot{\\theta}_m=K_mu_r\\)，且\\(\\frac{\\Theta_m(s)}{U_r(s)}=\\frac{K_m}{s(T_ms+1)}\\)。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原课件例题解答"
     },
     {
       "id": "Q044",
@@ -1785,7 +1872,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "\\(\\Delta y=-E_0\\sin x_0\\,\\Delta x\\)，其中\\(\\Delta x=x-x_0\\)，\\(\\Delta y=y-y_0\\)，且\\(y_0=E_0\\cos x_0\\)。",
       "solution": "在工作点附近作泰勒展开并略去二阶及以上小量：\\(y(x)\\approx y(x_0)+y'(x_0)(x-x_0)\\)。由于\\(y'(x)=-E_0\\sin x\\)，所以\\(y'(x_0)=-E_0\\sin x_0\\)。令\\(\\Delta x=x-x_0\\)、\\(\\Delta y=y-y_0\\)，即得\\(\\Delta y=-E_0\\sin x_0\\,\\Delta x\\)。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原课件例题解答"
     },
     {
       "id": "Q045",
@@ -1811,7 +1900,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "\\(G(s)=\\frac{2(s+2)}{(s+1)(s+4)}\\)。",
       "solution": "对阶跃响应取拉氏变换：\\(C(s)=\\frac{1}{s}-\\frac{2}{3(s+1)}-\\frac{1}{3(s+4)}\\)。通分整理得\\(C(s)=\\frac{3(s+1)(s+4)-2s(s+4)-s(s+1)}{3s(s+1)(s+4)}=\\frac{2(s+2)}{s(s+1)(s+4)}\\)。单位阶跃输入满足\\(R(s)=\\frac{1}{s}\\)，故\\(G(s)=\\frac{C(s)}{R(s)}=sC(s)=\\frac{2(s+2)}{(s+1)(s+4)}\\)。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原课件例题解答"
     },
     {
       "id": "Q046",
@@ -1836,7 +1927,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "\\(G(s)=\\frac{1+0.5s}{(s+1)(0.25s+1)}\\)，系统增益\\(K=1\\)。",
       "solution": "将分子、分母各因子分别化为常数项为1的形式：\\(2(s+2)=4(1+0.5s)\\)，\\((s+1)(s+4)=4(s+1)(0.25s+1)\\)。因此\\(G(s)=\\frac{4(1+0.5s)}{4(s+1)(0.25s+1)}=\\frac{1+0.5s}{(s+1)(0.25s+1)}\\)。尾1标准型前的常数即系统增益，所以\\(K=1\\)。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原课件例题解答"
     },
     {
       "id": "Q047",
@@ -1861,7 +1954,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "特征根为\\(\\lambda_1=-1\\)、\\(\\lambda_2=-4\\)，相应模态分别为\\(e^{-t}\\)和\\(e^{-4t}\\)。",
       "solution": "令传递函数分母等于零，得到特征方程\\((s+1)(s+4)=0\\)，所以\\(\\lambda_1=-1\\)、\\(\\lambda_2=-4\\)。每个实特征根\\(\\lambda_i\\)对应一个指数自由运动模态\\(e^{\\lambda_it}\\)，故相应模态为\\(e^{-t}\\)和\\(e^{-4t}\\)。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原课件例题解答"
     },
     {
       "id": "Q048",
@@ -1886,7 +1981,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "零点为\\(z_1=-2\\)，极点为\\(p_1=-1\\)、\\(p_2=-4\\)。在\\(s\\)平面负实轴的\\(-2\\)处画“○”，在\\(-1\\)、\\(-4\\)处分别画“×”。",
       "solution": "令分子\\(2(s+2)=0\\)，得到有限零点\\(z_1=-2\\)；令分母\\((s+1)(s+4)=0\\)，得到极点\\(p_1=-1\\)、\\(p_2=-4\\)。三者均位于负实轴，按零点用圆圈、极点用叉号的约定作图即可。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原课件例题解答"
     },
     {
       "id": "Q049",
@@ -1912,7 +2009,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "\\(k(t)=\\frac{2}{3}e^{-t}+\\frac{4}{3}e^{-4t}\\)（\\(t\\geq0\\)）。",
       "solution": "方法一：单位脉冲响应是单位阶跃响应的导数，因此\\(k(t)=\\frac{\\mathrm{d}c(t)}{\\mathrm{d}t}=\\frac{2}{3}e^{-t}+\\frac{4}{3}e^{-4t}\\)。方法二：由\\(G(s)=\\frac{2(s+2)}{(s+1)(s+4)}\\)，部分分式展开得\\(G(s)=\\frac{2}{3(s+1)}+\\frac{4}{3(s+4)}\\)，反拉氏变换得到相同结果。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原课件例题解答"
     },
     {
       "id": "Q050",
@@ -1938,7 +2037,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "\\(\\ddot{c}(t)+5\\dot{c}(t)+4c(t)=2\\dot{r}(t)+4r(t)\\)。",
       "solution": "由传递函数交叉相乘得\\((s^2+5s+4)C(s)=(2s+4)R(s)\\)。在零初始条件下，利用微分定理\\(sC(s)\\leftrightarrow\\dot{c}(t)\\)、\\(s^2C(s)\\leftrightarrow\\ddot{c}(t)\\)，反变换即得\\(\\ddot{c}(t)+5\\dot{c}(t)+4c(t)=2\\dot{r}(t)+4r(t)\\)。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原课件例题解答"
     },
     {
       "id": "Q051",
@@ -1964,7 +2065,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "\\(\\Phi(s)=\\frac{G_1G_2G_3G_4G_5G_6}{1+G_2G_3H_2+G_4G_5H_3+G_3G_4H_4+G_1G_2G_3G_4G_5G_6H_1+G_2G_3G_4G_5H_2H_3}\\)。",
       "solution": "（1）四个单独回路增益为\\(L_1=-G_2G_3H_2\\)、\\(L_2=-G_4G_5H_3\\)、\\(L_3=-G_3G_4H_4\\)、\\(L_4=-G_1G_2G_3G_4G_5G_6H_1\\)。（2）只有\\(L_1\\)与\\(L_2\\)互不接触，故\\(L_1L_2=G_2G_3G_4G_5H_2H_3\\)，流图特征式为\\(\\Delta=1-(L_1+L_2+L_3+L_4)+L_1L_2\\)。（3）唯一前向通路为\\(P_1=G_1G_2G_3G_4G_5G_6\\)，它与全部回路接触，所以\\(\\Delta_1=1\\)。（4）代入梅逊公式\\(\\Phi(s)=\\frac{P_1\\Delta_1}{\\Delta}\\)，即得答案。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原课件例题解答"
     },
     {
       "id": "Q052",
@@ -1990,7 +2093,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "\\(G(s)=\\frac{adgh+fh(1-b-cd)}{1-b-cd-ge+bge}\\)。",
       "solution": "（1）三个单独回路增益为\\(L_1=b\\)、\\(L_2=cd\\)、\\(L_3=ge\\)，其中\\(L_1\\)与\\(L_3\\)互不接触，因此\\(\\Delta=1-(b+cd+ge)+bge\\)。（2）第一条前向通路\\(P_1=adgh\\)与全部回路接触，故\\(\\Delta_1=1\\)。（3）第二条前向通路\\(P_2=fh\\)不接触\\(L_1\\)与\\(L_2\\)，故\\(\\Delta_2=1-b-cd\\)。（4）由梅逊公式\\(G(s)=\\frac{P_1\\Delta_1+P_2\\Delta_2}{\\Delta}\\)，得到\\(G(s)=\\frac{adgh+fh(1-b-cd)}{1-b-cd-ge+bge}\\)。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原课件例题解答"
     },
     {
       "id": "Q053",
@@ -2016,7 +2121,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "\\(K_H=0.9\\)，\\(K_O=10\\)。",
       "solution": "加入反馈后的闭环传递函数为\\(\\Phi(s)=\\frac{10K_O}{0.2s+1+10K_H}=\\frac{\\frac{10K_O}{1+10K_H}}{\\frac{0.2}{1+10K_H}s+1}\\)。因此新时间常数\\(T'=\\frac{0.2}{1+10K_H}\\)，新闭环增益为\\(\\frac{10K_O}{1+10K_H}\\)。一阶系统调节时间与时间常数成正比，故\\(\\frac{0.2}{1+10K_H}=0.1\\times0.2=0.02\\)，解得\\(1+10K_H=10\\)，即\\(K_H=0.9\\)。再由\\(\\frac{10K_O}{1+10K_H}=10\\)，得\\(K_O=10\\)。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原课件例题解答"
     },
     {
       "id": "Q054",
@@ -2042,7 +2149,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "\\(K_1=2\\)，\\(K_2\\approx27.85\\)，\\(a\\approx6.42\\)；相应\\(\\zeta\\approx0.608\\)，\\(\\omega_n\\approx5.278\\,\\mathrm{rad\\cdot s^{-1}}\\)。",
       "solution": "（1）由终值定理，\\(h(\\infty)=\\lim_{s\\to0}s\\Phi(s)\\frac{1}{s}=K_1=2\\)。（2）超调量为\\(\\sigma\\%=\\frac{2.18-2}{2}\\times100\\%=9\\%\\)，故\\(e^{-\\frac{\\pi\\zeta}{\\sqrt{1-\\zeta^2}}}=0.09\\)，两边取对数解得\\(\\zeta\\approx0.608\\)。（3）由峰值时间\\(t_p=\\frac{\\pi}{\\omega_n\\sqrt{1-\\zeta^2}}=0.75\\)，得\\(\\omega_n\\approx5.278\\)。（4）与标准二阶分母\\(s^2+2\\zeta\\omega_ns+\\omega_n^2\\)比较，得\\(K_2=\\omega_n^2\\approx27.85\\)，\\(a=2\\zeta\\omega_n\\approx6.42\\)。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原课件例题解答"
     },
     {
       "id": "Q055",
@@ -2068,7 +2177,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "\\(0.5<\\zeta\\leq0.707\\)。以负实轴为基准、满足\\(\\cos\\theta=\\zeta\\)的极点辐角范围为\\(45^\\circ\\leq\\theta<60^\\circ\\)，且极点模长满足\\(2<\\omega_n<5\\)，即位于左半平面的相应扇环区域。",
       "solution": "二阶欠阻尼系统的超调量随阻尼比增大而减小。\\(\\zeta=0.5\\)时\\(\\sigma\\%=16.3\\%\\)，\\(\\zeta=0.707\\)时\\(\\sigma\\%=4.3\\%\\)，因此给定不等式对应\\(0.5<\\zeta\\leq0.707\\)。极点与负实轴的夹角满足\\(\\cos\\theta=\\zeta\\)，故\\(45^\\circ\\leq\\theta<60^\\circ\\)。又因极点到原点距离为\\(\\omega_n\\)，所以还应满足\\(2<\\omega_n<5\\)。在左半平面画出半径介于2和5之间、辐角满足上述条件的共轭扇环区域即可。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原课件例题解答"
     },
     {
       "id": "Q056",
@@ -2094,7 +2205,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "系统不稳定，右半平面有2个极点。",
       "solution": "劳斯表\\(s^3\\)行为\\((1,-3)\\)，\\(s^2\\)行首元素为0，用小的正数\\(\\varepsilon\\)代替，写成\\((\\varepsilon,2)\\)。则\\(s^1\\)行首元素为\\(\\frac{-3\\varepsilon-2}{\\varepsilon}=-3-\\frac{2}{\\varepsilon}\\)，\\(s^0\\)行为\\(2\\)。当\\(\\varepsilon\\to0^+\\)时，第一列符号依次为\\(+,+,-,+\\)，共发生2次变号，因此右半平面有2个极点。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原课件例题解答"
     },
     {
       "id": "Q057",
@@ -2120,7 +2233,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "劳斯表第一列不变号，无右半平面极点；辅助方程给出\\(s=\\pm j\\sqrt{5}\\)，故系统临界稳定而非渐近稳定。",
       "solution": "劳斯表前三行分别为：\\(s^5:(1,12,35)\\)，\\(s^4:(3,20,25)\\)，\\(s^3:(\\frac{16}{3},\\frac{80}{3})\\)；继续计算得\\(s^2:(5,25)\\)，而\\(s^1\\)行为全零行。利用上一行构造辅助方程\\(A(s)=5s^2+25=0\\)，求导得\\(A'(s)=10s\\)，用\\((10,0)\\)替代全零行，最后\\(s^0\\)行为25。第一列\\(1,3,\\frac{16}{3},5,10,25\\)全正，无右半平面根。由\\(5s^2+25=0\\)得\\(s=\\pm j\\sqrt{5}\\)，存在一对虚轴根，因此系统仅为临界稳定。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原课件例题解答"
     },
     {
       "id": "Q058",
@@ -2146,7 +2261,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "闭环可以稳定，稳定范围为\\(\\frac{2}{3}<K<1\\)。",
       "solution": "闭环特征方程为\\(D(s)=(s-3)^2+9K(s-1)=s^2+(9K-6)s+9(1-K)=0\\)。二阶系统渐近稳定的充要条件是各系数同号且非零，因此\\(9K-6>0\\)且\\(9(1-K)>0\\)。分别得到\\(K>\\frac{2}{3}\\)与\\(K<1\\)，联立即得\\(\\frac{2}{3}<K<1\\)。这说明开环不稳定并不必然导致闭环不稳定。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原课件例题解答"
     },
     {
       "id": "Q059",
@@ -2171,7 +2288,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "\\(\\zeta>0\\)，且\\(0<K<20\\zeta\\)。",
       "solution": "对于三阶特征方程\\(a_3s^3+a_2s^2+a_1s+a_0=0\\)，稳定要求各系数为正且\\(a_2a_1>a_3a_0\\)。本题首先要求\\(\\zeta>0\\)、\\(K>0\\)，再由\\(20\\zeta\\times100>100K\\)，得到\\(K<20\\zeta\\)。故稳定参数域为\\(\\zeta>0\\)、\\(0<K<20\\zeta\\)。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原课件例题解答"
     },
     {
       "id": "Q060",
@@ -2197,7 +2316,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "\\(0.61<K<9.12\\)。",
       "solution": "将虚轴向左平移1个单位，令\\(s=\\hat{s}-1\\)。代入并展开得\\((\\hat{s}-1)^3+40(\\hat{s}-1)^2+100(\\hat{s}-1)+100K=\\hat{s}^3+37\\hat{s}^2+23\\hat{s}+100K-61=0\\)。要求平移后的三阶多项式稳定，首先有\\(100K-61>0\\)，即\\(K>0.61\\)；其次由内项积大于外项积，得\\(37\\times23>100K-61\\)，即\\(K<9.12\\)。故\\(0.61<K<9.12\\)。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原课件例题解答"
     },
     {
       "id": "Q061",
@@ -2223,7 +2344,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "在\\(T>0\\)、\\(K>0\\)、\\(T_n>0\\)的稳定条件下，\\(e_{ss}=\\frac{1-K_n}{K}\\)。",
       "solution": "斜坡输入和扰动的拉氏变换均为\\(\\frac{1}{s^2}\\)。给定输入产生的稳态误差为\\(e_{ssr}=\\lim_{s\\to0}s\\Phi_{er}(s)\\frac{1}{s^2}=\\frac{1}{K}\\)。扰动产生的稳态误差为\\(e_{ssn}=\\lim_{s\\to0}s\\Phi_{en}(s)\\frac{1}{s^2}=-\\frac{K_n}{K}\\)。线性系统可叠加，故\\(e_{ss}=e_{ssr}+e_{ssn}=\\frac{1-K_n}{K}\\)。终值定理的使用前提是闭环稳定，相应条件为\\(T>0\\)、\\(K>0\\)、\\(T_n>0\\)。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原课件例题解答"
     },
     {
       "id": "Q062",
@@ -2249,7 +2372,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "稳定条件为\\(a>0\\)、\\(K_1>0\\)、\\(aT>1\\)；稳定时\\(e_{ss}=\\frac{8a}{K_1}\\)。",
       "solution": "闭环特征方程为\\(s^2(s+a)+K_1(Ts+1)=s^3+as^2+K_1Ts+K_1=0\\)。由三阶劳斯条件得\\(a>0\\)、\\(K_1>0\\)，且\\(aK_1T>K_1\\)，即\\(aT>1\\)。该系统为Ⅱ型系统，尾1形式的开环增益为\\(K=\\frac{K_1}{a}\\)。将输入拆为\\(r_1(t)=2t\\)和\\(r_2(t)=4t^2=8\\cdot\\frac{t^2}{2}\\)：Ⅱ型系统跟踪斜坡输入的稳态误差为0；加速度输入\\(8\\cdot\\frac{t^2}{2}\\)产生误差\\(\\frac{8}{K}=\\frac{8a}{K_1}\\)。故总稳态误差为\\(\\frac{8a}{K_1}\\)。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原课件例题解答"
     },
     {
       "id": "Q063",
@@ -2275,7 +2400,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "\\(10<K<15\\)。",
       "solution": "（1）系统为Ⅰ型系统，速度误差系数\\(K_v=K\\)，所以斜坡输入下\\(e_{ss}=\\frac{1}{K}\\)。由\\(\\frac{1}{K}<0.1\\)得\\(K>10\\)。（2）闭环特征方程为\\(D(s)=s(s+1)(2s+1)+K(0.6s+1)=2s^3+3s^2+(1+0.6K)s+K=0\\)。稳定要求\\(K>0\\)且\\(3(1+0.6K)>2K\\)，化简得\\(3>0.2K\\)，即\\(K<15\\)。（3）联立精度与稳定条件，得到\\(10<K<15\\)。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原课件例题解答"
     },
     {
       "id": "Q064",
@@ -2301,7 +2428,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "\\(e_{ssr}=\\frac{A}{K_1K_2K_3}\\)，扰动引起的稳态输出为\\(c_{ssn}=\\frac{A}{K_1K_3}\\)。增大扰动作用点之前的\\(K_1\\)、\\(K_3\\)可减小扰动影响。",
       "solution": "系统为Ⅱ型系统，加速度误差系数为\\(K_a=K_1K_2K_3\\)，因此\\(e_{ssr}=\\frac{A}{K_a}=\\frac{A}{K_1K_2K_3}\\)。扰动到输出的低频传递关系为\\(C_n(s)\\approx\\frac{K_2s}{s^2+K_1K_2K_3(Ts+1)}N(s)\\)。代入\\(N(s)=\\frac{A}{s^3}\\)，利用终值定理得\\(c_{ssn}=\\lim_{s\\to0}sC_n(s)=\\lim_{s\\to0}\\frac{AK_2s}{s^2+K_1K_2K_3(Ts+1)}=\\frac{A}{K_1K_3}\\)。可见扰动点之前的增益越大，扰动稳态影响越小。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原课件例题解答"
     },
     {
       "id": "Q065",
@@ -2327,7 +2456,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "闭环极点为\\(s=\\pm j10\\)，系统临界稳定，单位阶跃响应为\\(c(t)=1-\\cos10t\\)，呈等幅振荡，不存在衰减意义下的调节时间。",
       "solution": "当\\(K_t=0\\)时，闭环特征方程为\\(D(s)=s^2+100=0\\)，故闭环极点为\\(s=\\pm j10\\)。极点位于虚轴上，系统不是渐近稳定，而是临界稳定。单位阶跃输入下，\\(C(s)=\\frac{100}{s(s^2+100)}=\\frac{1}{s}-\\frac{s}{s^2+100}\\)，所以\\(c(t)=1-\\cos10t\\)，响应持续等幅振荡。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原课件例题解答"
     },
     {
       "id": "Q066",
@@ -2353,7 +2484,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "\\(e_{ss}=\\frac{K_t}{10}\\)，因此\\(K_t\\)越大，斜坡稳态误差越大；当\\(\\zeta=0.707\\)时，\\(K_t\\approx1.414\\)，\\(e_{ss}\\approx0.1414\\)。",
       "solution": "该系统为Ⅰ型系统，速度误差系数为\\(K_v=\\lim_{s\\to0}sG(s)=\\lim_{s\\to0}\\frac{100}{s+10K_t}=\\frac{10}{K_t}\\)。单位斜坡输入下\\(e_{ss}=\\frac{1}{K_v}=\\frac{K_t}{10}\\)，故测速反馈增强虽然提高阻尼，却会增大斜坡稳态误差。当\\(\\zeta=0.707\\)时，由\\(\\zeta=\\frac{K_t}{2}\\)得\\(K_t\\approx1.414\\)，所以\\(e_{ss}\\approx0.1414\\)。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原课件例题解答"
     },
     {
       "id": "Q067",
@@ -2379,7 +2512,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "\\(K_1=50\\)，\\(K_2=0.18\\)。",
       "solution": "闭环特征方程为\\(D(s)=s(s+1)+K_1(K_2s+1)=s^2+(1+K_1K_2)s+K_1=0\\)。期望极点对应的特征多项式为\\((s+5-j5)(s+5+j5)=(s+5)^2+25=s^2+10s+50\\)。比较常数项得\\(K_1=50\\)；比较一次项得\\(1+K_1K_2=10\\)，所以\\(K_2=\\frac{9}{50}=0.18\\)。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原课件例题解答"
     },
     {
       "id": "Q068",
@@ -2405,7 +2540,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "\\(G_2(s)=s\\)。",
       "solution": "扰动经原通道到达输出的分子为1，经前馈补偿通道到达输出的分子为\\(-\\frac{G_2(s)}{s}\\)。因此扰动到输出的总分子正比于\\(1-\\frac{G_2(s)}{s}\\)。全补偿要求该分子恒等于零，即\\(1-\\frac{G_2(s)}{s}=0\\)，解得\\(G_2(s)=s\\)。此时两条扰动通道的传递函数完全抵消，且前馈支路不构成新的闭环回路，不改变原系统特征方程。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原课件例题解答"
     },
     {
       "id": "Q069",
@@ -2431,7 +2568,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "实轴根轨迹为\\((-\\infty,-2]\\)与\\([-1,0]\\)；渐近线中心\\(\\sigma_a=-1\\)，角度为\\(60^\\circ\\)、\\(180^\\circ\\)、\\(300^\\circ\\)；有效分离点\\(d\\approx-0.423\\)，对应\\(K^*\\approx0.385\\)；非零虚轴交点为\\(s=\\pm j\\sqrt{2}\\)，对应\\(K^*=6\\)。闭环稳定范围为\\(0<K^*<6\\)，即\\(0<K<3\\)。",
       "solution": "（1）开环极点为\\(0,-1,-2\\)，无有限零点，\\(n-m=3\\)。按实轴右侧零极点总数为奇数的规则，实轴根轨迹为\\((-\\infty,-2]\\)和\\([-1,0]\\)。（2）渐近线中心为\\(\\sigma_a=\\frac{0-1-2}{3}=-1\\)，角度为\\(\\frac{(2q+1)180^\\circ}{3}\\)，即\\(60^\\circ\\)、\\(180^\\circ\\)、\\(300^\\circ\\)。（3）分离点满足\\(\\frac{1}{d}+\\frac{1}{d+1}+\\frac{1}{d+2}=0\\)，化简为\\(3d^2+6d+2=0\\)，得\\(d_1\\approx-0.423\\)、\\(d_2\\approx-1.577\\)。只有\\(d_1\\)位于实轴根轨迹段内，对应\\(K^*=-d_1(d_1+1)(d_1+2)\\approx0.385\\)。（4）特征方程为\\(D(s)=s^3+3s^2+2s+K^*=0\\)。令\\(s=j\\omega\\)，分离实虚部得\\(K^*-3\\omega^2=0\\)、\\(2\\omega-\\omega^3=0\\)，非零解为\\(\\omega=\\sqrt{2}\\)、\\(K^*=6\\)。因此稳定范围为\\(0<K^*<6\\)，换算为尾1型开环增益即\\(0<K<3\\)。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原课件例题解答"
     },
     {
       "id": "Q070",
@@ -2457,7 +2596,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "实轴根轨迹为\\((-\\infty,-1]\\)和\\([0,1]\\)；渐近线中心\\(\\sigma_a=-\\frac{2}{3}\\)，角度为\\(60^\\circ\\)、\\(180^\\circ\\)、\\(300^\\circ\\)；复极点\\(-2+j2\\sqrt{3}\\)的出射角为\\(-54.8^\\circ\\)。两对非零虚轴交点为\\(s\\approx\\pm j1.56\\)和\\(s\\approx\\pm j2.56\\)，对应\\(K^*\\approx23.3\\)和\\(K^*\\approx35.7\\)。稳定范围为\\(23.3<K^*<35.7\\)，即约\\(1.456<K<2.23\\)。",
       "solution": "（1）开环极点为\\(0,1,-2\\pm j2\\sqrt{3}\\)，有限零点为\\(-1\\)。实轴根轨迹段为\\((-\\infty,-1]\\)和\\([0,1]\\)。（2）\\(n-m=3\\)，渐近线中心为\\(\\sigma_a=\\frac{0+1-2-2-(-1)}{3}=-\\frac{2}{3}\\)，角度为\\(60^\\circ\\)、\\(180^\\circ\\)、\\(300^\\circ\\)。（3）对复极点\\(p_3=-2+j2\\sqrt{3}\\)，零点对其辐角为\\(106.1^\\circ\\)，其余三个极点对其辐角分别为\\(120^\\circ\\)、\\(130.9^\\circ\\)、\\(90^\\circ\\)，故出射角\\(\\theta_{p_3}=180^\\circ+106.1^\\circ-(120^\\circ+130.9^\\circ+90^\\circ)=-54.8^\\circ\\)。（4）闭环特征方程为\\(D(s)=s^4+3s^3+12s^2+(K^*-16)s+K^*=0\\)。令\\(s=j\\omega\\)，虚部方程为\\(-3\\omega^3+(K^*-16)\\omega=0\\)，非零虚轴交点满足\\(K^*=3\\omega^2+16\\)；实部方程为\\(\\omega^4-12\\omega^2+K^*=0\\)，联立得\\(\\omega^4-9\\omega^2+16=0\\)。解得\\(\\omega_1\\approx1.56\\)、\\(K_1^*\\approx23.3\\)以及\\(\\omega_2\\approx2.56\\)、\\(K_2^*\\approx35.7\\)。结合根轨迹从右半平面极点出发、两次穿越虚轴的方向，闭环仅在\\(23.3<K^*<35.7\\)时稳定；由\\(K=\\frac{K^*}{16}\\)，得\\(1.456<K<2.23\\)。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原课件例题解答"
     },
     {
       "id": "Q071",
@@ -2483,7 +2624,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$c_s(t)=\\frac{3}{\\sqrt{5}}\\sin(2t-33.4^\\circ)$，$e_s(t)=\\frac{6}{\\sqrt{5}}\\sin(2t+56.6^\\circ)$。",
       "solution": "① 闭环传递函数和误差传递函数分别为 $\\Phi(s)=\\frac{G(s)}{1+G(s)}=\\frac{1}{s+1}$，$\\Phi_e(s)=\\frac{1}{1+G(s)}=\\frac{s}{s+1}$。② 在 $\\omega=2$ 处，$\\Phi(j2)=\\frac{1}{1+j2}=\\frac{1}{\\sqrt{5}}\\angle(-63.4^\\circ)$。输入初相为 $30^\\circ$，故 $c_s(t)=3\\times\\frac{1}{\\sqrt{5}}\\sin(2t+30^\\circ-63.4^\\circ)=\\frac{3}{\\sqrt{5}}\\sin(2t-33.4^\\circ)$。③ 又有 $\\Phi_e(j2)=\\frac{j2}{1+j2}=\\frac{2}{\\sqrt{5}}\\angle(90^\\circ-63.4^\\circ)=\\frac{2}{\\sqrt{5}}\\angle26.6^\\circ$，因此 $e_s(t)=3\\times\\frac{2}{\\sqrt{5}}\\sin(2t+30^\\circ+26.6^\\circ)=\\frac{6}{\\sqrt{5}}\\sin(2t+56.6^\\circ)$。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原课件例题解答"
     },
     {
       "id": "Q072",
@@ -2509,7 +2652,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$G(s)=\\frac{10}{0.5s+1}=\\frac{20}{s+2}$。",
       "solution": "① 由零频率起点可得 $G(j0)=K=10$。② 惯性环节的相角为 $\\varphi(\\omega)=-\\arctan(\\omega T)$。由 $-\\arctan(2T)=-45^\\circ$，得 $2T=1$，即 $T=0.5$。③ 代入得 $G(s)=\\frac{10}{0.5s+1}=\\frac{20}{s+2}$。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原课件例题解答"
     },
     {
       "id": "Q073",
@@ -2535,7 +2680,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$G(s)=\\frac{200}{s^2+6.67s+100}$，其中 $\\omega_n=10$，$\\zeta=\\frac{1}{3}$。",
       "solution": "① 由 $G(j0)=K=2$ 得增益 $K=2$。② 二阶振荡环节在 $\\omega=\\omega_n$ 时相角为 $-90^\\circ$，曲线与负虚轴相交，因此 $\\omega_n=\\omega_0=10$。③ 此时 $|G(j\\omega_n)|=\\frac{K}{2\\zeta}=3$，故 $\\zeta=\\frac{K}{6}=\\frac{1}{3}$。④ 代入 $K\\omega_n^2=200$、$2\\zeta\\omega_n=6.67$，得到 $G(s)=\\frac{200}{s^2+6.67s+100}$。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原课件例题解答"
     },
     {
       "id": "Q074",
@@ -2561,7 +2708,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$G(s)=\\frac{150}{s^2+5s+100}$，其中 $\\omega_n=10\\,\\mathrm{rad\\cdot s^{-1}}$，$\\zeta=0.25$。",
       "solution": "① 输入角频率为 $\\omega=2\\pi f=10\\,\\mathrm{rad\\cdot s^{-1}}$。② 输出滞后 $90^\\circ$，对应振荡环节的 $\\omega=\\omega_n$ 特征点，故 $\\omega_n=10$。③ 幅值比为 $\\frac{3}{1}=3$，而 $|G(j\\omega_n)|=\\frac{K}{2\\zeta}$，所以 $\\frac{1.5}{2\\zeta}=3$，解得 $\\zeta=0.25$。④ 代入 $K\\omega_n^2=150$、$2\\zeta\\omega_n=5$，得 $G(s)=\\frac{150}{s^2+5s+100}$。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原课件例题解答"
     },
     {
       "id": "Q075",
@@ -2587,7 +2736,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "起点为 $\\infty\\angle(-90^\\circ)$，终点为 $0\\angle(-270^\\circ)$；低频渐近线为 $\\operatorname{Re}G_1=-15$；负实轴交点频率 $\\omega_g=\\frac{1}{\\sqrt{2}}$，交点为 $(-\\frac{10}{3},j0)$。",
       "solution": "① 系统为Ⅰ型且 $n-m=3$，故 $G_1(j0^+)=\\infty\\angle(-90^\\circ)$，$G_1(j\\infty)=0\\angle(-270^\\circ)$。② 将频率特性分母实数化，得 $G_1(j\\omega)=-\\frac{15}{(1+\\omega^2)(1+4\\omega^2)}-j\\frac{5(1-2\\omega^2)}{\\omega(1+\\omega^2)(1+4\\omega^2)}$。③ 当 $\\omega\\to0^+$ 时，实部趋于 $-15$，虚部趋于 $-\\infty$，故曲线沿直线 $x=-15$ 从负虚轴无穷远处上升。④ 令虚部为零，得 $1-2\\omega^2=0$，即 $\\omega_g=\\frac{1}{\\sqrt{2}}\\approx0.707$。代入实部得 $\\operatorname{Re}G_1(j\\omega_g)=-\\frac{10}{3}$，所以负实轴交点为 $(-\\frac{10}{3},j0)$。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原课件例题解答"
     },
     {
       "id": "Q076",
@@ -2613,7 +2764,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$G_2(s)=\\frac{100(2s+1)}{s(5s+1)(s^2+s+1)}$；基准线过 $(1,40\\,\\mathrm{dB})$、斜率 $-20\\,\\mathrm{dB/dec}$；在 $0.2$、$0.5$、$1$ 处依次变为 $-40$、$-20$、$-60\\,\\mathrm{dB/dec}$，高频相角为 $-270^\\circ$。",
       "solution": "① 化为尾一型：$G_2(s)=\\frac{100(2s+1)}{s(5s+1)(s^2+s+1)}$，故 $v=1$、$K=100$。② 低频基准线过 $\\omega=1$、$L=20\\lg100=40\\,\\mathrm{dB}$，斜率为 $-20v=-20\\,\\mathrm{dB/dec}$。③ 转折频率从小到大排列：$\\omega_1=0.2$ 为惯性环节，斜率由 $-20$ 变为 $-40$；$\\omega_2=0.5$ 为一阶微分环节，斜率由 $-40$ 变为 $-20$；$\\omega_3=1$ 为振荡环节，斜率由 $-20$ 变为 $-60\\,\\mathrm{dB/dec}$。④ 校验：最终斜率为 $-20(4-1)=-60\\,\\mathrm{dB/dec}$，共有三个转折点，且 $\\varphi(\\infty)=-90^\\circ(4-1)=-270^\\circ$。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原课件例题解答"
     },
     {
       "id": "Q077",
@@ -2639,7 +2792,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$G(s)=\\frac{9000}{s^2+12.18s+900}$，其中 $K=10$、$\\zeta\\approx0.203$、$\\omega_n\\approx30$。",
       "solution": "① 由低频幅值得 $20\\lg K=20$，故 $K=10$。② 谐振峰相对低频值为 $28-20=8\\,\\mathrm{dB}$，故 $M_r=10^{8/20}=2.512$。利用 $M_r=\\frac{1}{2\\zeta\\sqrt{1-\\zeta^2}}$，解得 $\\zeta\\approx0.203$，舍去大于 $0.707$ 的无谐振根。③ 由 $\\omega_r=\\omega_n\\sqrt{1-2\\zeta^2}$，得 $\\omega_n=\\frac{28.77}{\\sqrt{1-2\\zeta^2}}\\approx30$。④ 因而 $K\\omega_n^2=9000$、$2\\zeta\\omega_n\\approx12.18$，所以 $G(s)=\\frac{9000}{s^2+12.18s+900}$。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原课件例题解答"
     },
     {
       "id": "Q078",
@@ -2665,7 +2820,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$G(s)=\\frac{K(\\frac{s}{\\omega_1}+1)}{s^2(\\frac{s^2}{\\omega_2^2}+\\frac{2\\zeta s}{\\omega_2}+1)}$，其中 $K=\\omega_1\\omega_c$。",
       "solution": "① 低频斜率为 $-40\\,\\mathrm{dB/dec}$，说明含两个积分环节；在 $\\omega_1$ 处斜率增加 $20$，对应一阶零点；在 $\\omega_2$ 处斜率减小 $40$，对应二阶振荡极点。因此 $G(s)=\\frac{K(\\frac{s}{\\omega_1}+1)}{s^2(\\frac{s^2}{\\omega_2^2}+\\frac{2\\zeta s}{\\omega_2}+1)}$。② 因 $\\omega_1<\\omega_c<\\omega_2$，在 $\\omega_c$ 处近似有 $|\\frac{j\\omega_c}{\\omega_1}+1|\\approx\\frac{\\omega_c}{\\omega_1}$，高频振荡项近似为 $1$。③ 令 $|G(j\\omega_c)|\\approx\\frac{K(\\omega_c/\\omega_1)}{\\omega_c^2}=1$，即得 $K=\\omega_1\\omega_c$。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原课件例题解答"
     },
     {
       "id": "Q079",
@@ -2691,7 +2848,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$G(s)=\\frac{K(\\frac{s}{\\omega_1}+1)}{s(\\frac{s}{\\omega_2}+1)}$，其中 $K=\\frac{\\omega_1\\omega_c}{\\omega_2}$。",
       "solution": "① 低频斜率为 $-20\\,\\mathrm{dB/dec}$，故含一个积分环节；两个斜率变化分别对应 $\\omega_1$ 处的一阶零点和 $\\omega_2$ 处的一阶极点，所以 $G(s)=\\frac{K(\\frac{s}{\\omega_1}+1)}{s(\\frac{s}{\\omega_2}+1)}$。② 因 $\\omega_c$ 已超过两个转折频率，在 $\\omega_c$ 处有 $|\\frac{j\\omega_c}{\\omega_1}+1|\\approx\\frac{\\omega_c}{\\omega_1}$，$|\\frac{j\\omega_c}{\\omega_2}+1|\\approx\\frac{\\omega_c}{\\omega_2}$。③ 令 $|G(j\\omega_c)|\\approx\\frac{K(\\omega_c/\\omega_1)}{\\omega_c(\\omega_c/\\omega_2)}=1$，整理得 $K=\\frac{\\omega_1\\omega_c}{\\omega_2}$。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原课件例题解答"
     },
     {
       "id": "Q080",
@@ -2717,7 +2876,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "若相频曲线仅在 $-90^\\circ$ 下方凹落后重新回到 $-90^\\circ$，则为最小相位系统，$G(s)=\\frac{K(\\frac{s}{\\omega_2}+1)}{s(\\frac{s}{\\omega_1}+1)}$，$K=\\frac{\\omega_c\\omega_2}{\\omega_1}$；若相角由 $-90^\\circ$ 降至 $-270^\\circ$，则存在右半平面零点或极点，相应环节应取负号。",
       "solution": "① 根据斜率变化写出结构 $G(s)=\\frac{K(\\frac{s}{\\omega_2}\\pm1)}{s(\\frac{s}{\\omega_1}\\pm1)}$。② 对最小相位系统，所有零极点均在左半平面，故各环节均取正号，即 $G(s)=\\frac{K(\\frac{s}{\\omega_2}+1)}{s(\\frac{s}{\\omega_1}+1)}$。其相角可在中频段低于 $-90^\\circ$，但最终回到 $-90^\\circ$。③ 若相角最终变为 $-270^\\circ$，说明分子或分母含右半平面零点或极点，应根据相频曲线选择相应负号。④ 因 $\\omega_c>\\omega_2>\\omega_1$，保本法给出 $|G(j\\omega_c)|\\approx\\frac{K(\\omega_c/\\omega_2)}{\\omega_c(\\omega_c/\\omega_1)}=1$，故 $K=\\frac{\\omega_c\\omega_2}{\\omega_1}$。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原课件例题解答"
     },
     {
       "id": "Q081",
@@ -2743,7 +2904,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$K<1$ 时闭环不稳定；$K>1$ 时闭环稳定；$K=1$ 时出现原点极点，为临界情形。",
       "solution": "① 开环有一个右半平面极点，故 $P=1$。频率特性为 $G_1(j\\omega)=\\frac{K(-1-j\\omega T)}{1+\\omega^2T^2}$，起点为 $(-K,j0)$，终点为 $0\\angle(-90^\\circ)$。② 当 $K<1$ 时，正频率曲线不包围 $(-1,j0)$，$N'=0$，所以 $Z=P-2N'=1$，闭环不稳定。③ 当 $K>1$ 时，起点位于 $-1$ 左侧，正频率曲线对 $(-1,j0)$ 形成半次逆时针包围，$N'=\\frac{1}{2}$，故 $Z=1-2\\times\\frac{1}{2}=0$，闭环稳定。④ 也可由闭环特征方程 $Ts-1+K=0$ 得 $s=\\frac{1-K}{T}$，验证上述结论。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原课件例题解答"
     },
     {
       "id": "Q082",
@@ -2769,7 +2932,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$K$ 很小时 $Z=1$，闭环不稳定；$K$ 适中时 $Z=0$，闭环稳定；$K$ 很大时 $Z=2$，闭环不稳定。",
       "solution": "① 开环含一个右半平面极点，故 $P=1$，且 $\\varphi(0^+)=-180^\\circ$。只在 $L(\\omega)>0$ 的频段内统计相频曲线对 $-180^\\circ$ 的正、负穿越。② 当 $K<K_1$ 很小时，全频段 $L(\\omega)<0$，没有有效穿越，$N'=0$，故 $Z=1-0=1$，闭环不稳定。③ 当 $K$ 适中时，在 $L(\\omega)>0$ 的频段内，$\\omega=0^+$ 处向上离开 $-180^\\circ$，形成半次正穿越，即 $N_+=\\frac{1}{2}$、$N_-=0$，故 $Z=1-2\\times\\frac{1}{2}=0$，闭环稳定。④ 当 $K$ 很大时，除上述半次正穿越外，高频还出现一次自上而下的负穿越，故 $N'=\\frac{1}{2}-1=-\\frac{1}{2}$，从而 $Z=1-2(-\\frac{1}{2})=2$，闭环不稳定。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原课件例题解答"
     },
     {
       "id": "Q083",
@@ -2795,7 +2960,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$\\omega_c\\approx2.9\\,\\mathrm{rad\\cdot s^{-1}}$，$\\gamma\\approx18.5^\\circ$；$\\omega_g=\\sqrt{20}\\approx4.47\\,\\mathrm{rad\\cdot s^{-1}}$，$K_g\\approx2.4$，即约 $7.6\\,\\mathrm{dB}$。",
       "solution": "① 求截止频率：令 $|G(j\\omega_c)|=\\frac{100}{\\omega_c\\sqrt{\\omega_c^2+4}\\sqrt{\\omega_c^2+100}}=1$，数值解得 $\\omega_c\\approx2.9$。于是 $\\gamma=180^\\circ-90^\\circ-\\arctan\\frac{2.9}{2}-\\arctan\\frac{2.9}{10}\\approx18.5^\\circ$。若用Bode渐近线估算，$\\omega_c\\approx\\sqrt{10}=3.16$，会得到较保守的 $\\gamma\\approx14.8^\\circ$。② 求相位穿越频率：令 $\\angle G(j\\omega_g)=-180^\\circ$，即 $\\arctan\\frac{\\omega_g}{2}+\\arctan\\frac{\\omega_g}{10}=90^\\circ$，故 $\\frac{\\omega_g}{2}\\cdot\\frac{\\omega_g}{10}=1$，解得 $\\omega_g=\\sqrt{20}\\approx4.47$。③ 代入得 $|G(j4.47)|\\approx0.417$，所以 $K_g=\\frac{1}{|G(j4.47)|}\\approx2.4$，对应 $20\\lg K_g\\approx7.6\\,\\mathrm{dB}$。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原课件例题解答"
     },
     {
       "id": "Q084",
@@ -2821,7 +2988,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$G'(s)=\\frac{100}{s(s+1)(\\frac{s}{200}+1)}$，$\\omega_c'=10\\,\\mathrm{rad\\cdot s^{-1}}$，$\\gamma'=2.8^\\circ$；超调量基本不变，调节时间缩为原来的 $\\frac{1}{10}$，$K_v$ 由 $10$ 增至 $100$。",
       "solution": "① 幅频曲线右移 $10$ 倍频，相当于将原频率特性中的 $s$ 替换为 $\\frac{s}{10}$，故 $G'(s)=G(\\frac{s}{10})=\\frac{100}{s(s+1)(\\frac{s}{200}+1)}$。② 所有特征频率均扩大 $10$ 倍，因此 $\\omega_c'=10\\omega_c=10$，而曲线形状不变，故 $\\gamma'=\\gamma=2.8^\\circ$，系统仍稳定。③ 相角裕度不变意味着阻尼及超调量基本不变；截止频率和带宽扩大 $10$ 倍，响应加快，调节时间约缩为原来的 $\\frac{1}{10}$。④ 原系统 $K_v=\\lim_{s\\to0}sG(s)=10$，新系统 $K_v'=100$，速度稳态误差系数提高 $10$ 倍，相应速度稳态误差降为原来的 $\\frac{1}{10}$。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原课件例题解答"
     },
     {
       "id": "Q085",
@@ -2847,7 +3016,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$M_r\\approx1.413$，$\\zeta\\approx0.4$，$\\sigma\\%\\approx25\\%$，$t_s\\approx2.6\\,\\mathrm{s}$。",
       "solution": "① 由分贝值换算得 $M_r=10^{3/20}\\approx1.413$。② 对二阶系统，$M_r=\\frac{1}{2\\zeta\\sqrt{1-\\zeta^2}}$，代入 $M_r=1.413$ 解得 $\\zeta\\approx0.4$。③ 由二阶系统经验关系，$\\zeta\\approx0.4$ 对应 $\\sigma\\%\\approx25\\%$。④ 采用课件给出的带宽估算式 $t_s\\omega_b\\approx13$，得 $t_s\\approx\\frac{13}{5}=2.6\\,\\mathrm{s}$。需要时也可结合 $\\omega_b=\\omega_n\\sqrt{1-2\\zeta^2+\\sqrt{2-4\\zeta^2+4\\zeta^4}}$ 反求自然频率。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原课件例题解答"
     },
     {
       "id": "Q086",
@@ -2873,7 +3044,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "取 $K=10$，$G_c(s)=\\frac{1+0.23s}{1+0.055s}=\\frac{1+\\frac{s}{4.35}}{1+\\frac{s}{18.27}}$，校正后 $\\omega_c'\\approx9.0\\,\\mathrm{rad\\cdot s^{-1}}$、$\\gamma'\\approx50.5^\\circ$。",
       "solution": "① 由 $K_v=2K\\geq20$ 取 $K=10$，则 $G_0(s)=\\frac{20}{s(0.5s+1)}$。② 未校正系统满足 $\\frac{20}{\\omega_{c0}(0.5\\omega_{c0})}\\approx1$，故 $\\omega_{c0}=\\sqrt{40}=6.32$，$\\gamma_0=180^\\circ-90^\\circ-\\arctan(0.5\\times6.32)\\approx18^\\circ$，需采用超前校正。③ 取附加补偿量 $6^\\circ$，则 $\\varphi_m=50^\\circ-18^\\circ+6^\\circ=38^\\circ$，$\\alpha=\\frac{1-\\sin38^\\circ}{1+\\sin38^\\circ}=0.238$，$10\\lg\\frac{1}{\\alpha}=6.2\\,\\mathrm{dB}$。④ 在原系统 $-40\\,\\mathrm{dB/dec}$ 段令 $40\\lg\\frac{\\omega_c'}{6.32}=6.2$，得 $\\omega_c'\\approx9.0\\geq8$。⑤ 由 $T=\\frac{1}{\\omega_c'\\sqrt{\\alpha}}\\approx0.23$，得 $G_c(s)=\\frac{1+0.23s}{1+0.055s}$。⑥ 验算 $\\gamma'=90^\\circ-\\arctan(0.5\\times9)+\\arctan(0.23\\times9)-\\arctan(0.055\\times9)\\approx50.5^\\circ$，满足要求。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原课件例题解答"
     },
     {
       "id": "Q087",
@@ -2899,7 +3072,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "取 $K=10$、$\\omega_c'=10$，$G_c(s)=\\frac{1+0.254s}{1+0.0394s}=\\frac{1+\\frac{s}{3.94}}{1+\\frac{s}{25.4}}$，其中 $\\alpha=0.155$，$\\varphi_m\\approx47^\\circ$，校正后相角裕度满足 $\\gamma'\\geq50^\\circ$。",
       "solution": "① 同取 $K=10$，未校正系统 $\\omega_{c0}=6.32$、$\\gamma_0\\approx18^\\circ$。若沿用标准流程得到 $\\omega_c'\\approx9.0<10$，故转入指定截止频率的修正设计。② 强行令 $\\omega_c'=10$，原系统此处幅值约为 $L_0(10)=-40\\lg\\frac{10}{6.32}=-8.0\\,\\mathrm{dB}$，精确计算约为 $-8.1\\,\\mathrm{dB}$。③ 令超前网络在 $\\omega_m=10$ 处提供 $8.1\\,\\mathrm{dB}$ 幅值抬高，即 $10\\lg\\frac{1}{\\alpha}=8.1$，得 $\\alpha=0.155$。相应最大超前角为 $\\varphi_m=\\arcsin\\frac{1-\\alpha}{1+\\alpha}\\approx47^\\circ$。④ 由 $T=\\frac{1}{10\\sqrt{0.155}}\\approx0.254$，得 $G_c(s)=\\frac{1+0.254s}{1+0.0394s}$。⑤ 将该网络与 $G_0(s)$ 串联，在 $\\omega_c'=10$ 处验算幅值为 $0\\,\\mathrm{dB}$、相角裕度不低于 $50^\\circ$。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原课件例题解答"
     },
     {
       "id": "Q088",
@@ -2925,7 +3100,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "取 $K=30$，$G_c(s)=\\frac{1+\\frac{s}{0.27}}{1+\\frac{s}{0.024}}$，校正后 $\\omega_c'\\approx2.7\\,\\mathrm{rad\\cdot s^{-1}}$、$\\gamma'\\approx41.3^\\circ$。",
       "solution": "① 对单位斜坡输入，$e_s=\\frac{1}{K_v}=\\frac{1}{K}$，故取 $K=30$。此时原系统 $\\omega_{c0}\\approx11.45$、$\\gamma_0\\approx-25.13^\\circ$，不宜单用超前校正，选用滞后校正。② 预留约 $6^\\circ$ 滞后相角，令原系统在新截止频率处具有 $46^\\circ$ 相角裕度：$90^\\circ-\\arctan(0.1\\omega_c')-\\arctan(0.2\\omega_c')=46^\\circ$，解得 $\\omega_c'\\approx2.7\\geq2.3$。③ 取滞后网络较高的转折频率 $\\omega_2=\\frac{\\omega_c'}{10}=0.27$。原系统在 $2.7$ 处幅值约为 $L_0(2.7)=20\\lg\\frac{30}{2.7}=20.9\\,\\mathrm{dB}$，故衰减比 $\\beta=10^{20.9/20}\\approx11.1$。④ 另一转折频率为 $\\omega_1=\\frac{\\omega_2}{\\beta}=\\frac{0.27}{11.1}\\approx0.024$，所以 $G_c(s)=\\frac{1+\\frac{s}{0.27}}{1+\\frac{s}{0.024}}$。⑤ 验算 $\\gamma'(2.7)\\approx41.3^\\circ\\geq40^\\circ$。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原课件例题解答"
     },
     {
       "id": "Q089",
@@ -2951,7 +3128,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$G_c(s)=\\frac{10(10s+1)}{100s+1}$，转折频率为 $0.1$ 和 $0.01\\,\\mathrm{rad\\cdot s^{-1}}$；校正后 $K_v=10$，单位斜坡稳态误差为 $0.1$。",
       "solution": "① 原系统 $K_v=1$，单位斜坡输入的稳态误差为 $1$。要降为原来的 $10\\%$，需将低频速度误差系数提高 $10$ 倍。② 取低频提升量为 $20\\,\\mathrm{dB}$，并将滞后网络的两个转折频率放在原截止频率以下：$\\omega_2=0.1\\omega_c=0.1$，$\\omega_1=0.01$。③ 由此得 $G_c(s)=\\frac{10(1+\\frac{s}{0.1})}{1+\\frac{s}{0.01}}=\\frac{10(10s+1)}{100s+1}$。④ 该网络低频增益为 $10$、中高频增益约为 $1$，因此 $K_v$ 提高至 $10$，稳态误差降为 $0.1$，而原中频段和动态特性基本不变。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原课件例题解答"
     },
     {
       "id": "Q090",
@@ -2977,7 +3156,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "采用PI控制器 $G_c(s)=1+\\frac{0.1}{s}=\\frac{s+0.1}{s}$，将系统由Ⅰ型提高为Ⅱ型，单位斜坡稳态误差为零。",
       "solution": "① 原系统只有一个积分环节，为Ⅰ型系统，对单位斜坡输入只能得到有限的非零稳态误差。② 要使斜坡稳态误差为零，必须再增加一个积分环节，将系统提高为Ⅱ型，单纯调整增益或采用普通滞后网络不能实现。③ 取PI控制器 $G_c(s)=1+\\frac{0.1}{s}=\\frac{s+0.1}{s}$，其零点位于 $-0.1$，积分环节使开环系统型别增加一阶。④ 校正后系统为Ⅱ型，故单位斜坡输入下 $e_s=0$。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原课件例题解答"
     },
     {
       "id": "Q091",
@@ -3003,7 +3184,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "取 $K=126$，$G_c(s)=\\frac{(\\frac{s}{2}+1)(\\frac{s}{37}+1)}{(\\frac{s}{0.343}+1)(\\frac{s}{10.8}+1)}$，校正后 $\\omega_c'=20\\,\\mathrm{rad\\cdot s^{-1}}$、$\\gamma'\\approx36.6^\\circ$。",
       "solution": "① 由 $K_v=K\\geq126$ 取 $K=126$。原系统 $\\omega_{c0}\\approx\\sqrt{10\\times126}=35.5$、$\\gamma_0\\approx-14.9^\\circ$。单用超前校正需补偿约 $60^\\circ$，而在 $\\omega=20$ 处原系统仅有 $\\gamma_0(20)\\approx8.2^\\circ$，单用滞后也不够，故采用滞后超前校正。② 令 $\\omega_c'=20$，超前段需补 $\\varphi_m=35^\\circ-8.2^\\circ+6^\\circ=32.8^\\circ$，故 $\\alpha=\\frac{1-\\sin32.8^\\circ}{1+\\sin32.8^\\circ}=0.294$。超前段两个转折频率取 $\\omega_C=20\\sqrt{0.294}=10.8$、$\\omega_D=\\frac{20}{\\sqrt{0.294}}=37$。③ 滞后段取 $\\omega_B=\\frac{\\omega_c'}{10}=2$。在 $\\omega_c'=20$ 处还需衰减 $15.3\\,\\mathrm{dB}$，故 $\\frac{\\omega_B}{\\omega_A}=10^{15.3/20}=5.82$，得 $\\omega_A=0.343$。④ 合成得 $G_c(s)=\\frac{(\\frac{s}{2}+1)(\\frac{s}{37}+1)}{(\\frac{s}{0.343}+1)(\\frac{s}{10.8}+1)}$，验算 $\\gamma'(20)\\approx36.6^\\circ\\geq35^\\circ$。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原课件例题解答"
     },
     {
       "id": "Q092",
@@ -3029,7 +3212,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "取 $K=180$、$\\omega_c'=3.5$，$G_c(s)=\\frac{(\\frac{s}{0.7}+1)(\\frac{s}{2}+1)}{(\\frac{s}{0.014}+1)(\\frac{s}{50}+1)}$，验算 $\\gamma'(3.5)\\approx46.6^\\circ>40^\\circ$。",
       "solution": "① 由 $K_v=K\\geq180$ 取 $K=180$，则 $G_0(s)=\\frac{180}{s(\\frac{s}{2}+1)(\\frac{s}{6}+1)}$。在指定区间选 $\\omega_c'=3.5$。② 过 $(3.5,0\\,\\mathrm{dB})$ 绘制 $-20\\,\\mathrm{dB/dec}$ 的期望中频段，左端取 $\\omega_2=\\frac{\\omega_c'}{5}=0.7$。③ 从 $\\omega_2$ 向左以 $-40\\,\\mathrm{dB/dec}$ 连接原低频渐近线。由 $20\\lg\\frac{0.7}{\\omega_1}=L_0(0.7)-20\\lg\\frac{3.5}{0.7}=48.2-14.0=34.2\\,\\mathrm{dB}$，得 $\\omega_1\\approx0.014$。④ 高频段与原系统贴合，并用零点抵消原系统在 $\\omega=2$ 处的惯性极点，在 $\\omega_4=50$ 处增加高频极点。⑤ 由 $L_c(\\omega)=L(\\omega)-L_0(\\omega)$ 读出 $G_c(s)=\\frac{(\\frac{s}{0.7}+1)(\\frac{s}{2}+1)}{(\\frac{s}{0.014}+1)(\\frac{s}{50}+1)}$，验算 $\\gamma'(3.5)\\approx46.6^\\circ$。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原课件例题解答"
     },
     {
       "id": "Q093",
@@ -3055,7 +3240,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$\\dot{x}^2+\\omega_n^2x^2=\\omega_n^2A^2$，即 $\\frac{x^2}{A^2}+\\frac{\\dot{x}^2}{(\\omega_nA)^2}=1$；相轨迹为椭圆族，原点为中心点。",
       "solution": "① 利用 $\\ddot{x}=\\dot{x}\\frac{d\\dot{x}}{dx}$，原方程化为 $\\dot{x}\\frac{d\\dot{x}}{dx}=-\\omega_n^2x$。② 分离变量得 $\\dot{x}\\,d\\dot{x}=-\\omega_n^2x\\,dx$。③ 两边积分，$\\frac{1}{2}\\dot{x}^2+\\frac{1}{2}\\omega_n^2x^2=C$。令积分常量 $C=\\frac{1}{2}\\omega_n^2A^2$，得到 $\\dot{x}^2+\\omega_n^2x^2=\\omega_n^2A^2$，即 $\\frac{x^2}{A^2}+\\frac{\\dot{x}^2}{(\\omega_nA)^2}=1$。④ 系统特征根为 $\\lambda_{1,2}=\\pm j\\omega_n$，因此原点为中心点，相轨迹为围绕原点的闭合椭圆族。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原课件例题解答"
     },
     {
       "id": "Q094",
@@ -3081,7 +3268,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "存在稳定自持振荡，$\\omega=\\sqrt{2}\\approx1.414\\,\\mathrm{rad\\cdot s^{-1}}$，$A=\\frac{40}{6\\pi}\\approx2.122$。",
       "solution": "① 理想继电的描述函数为 $N(A)=\\frac{4M}{\\pi A}=\\frac{4}{\\pi A}$，故 $-\\frac{1}{N(A)}=-\\frac{\\pi A}{4}$，随 $A$ 增大沿负实轴由 $0$ 趋向 $-\\infty$。② 谐波平衡条件为 $N(A)G(j\\omega)=-1$，代入得 $\\frac{40}{\\pi A}=3\\omega^2-j\\omega(2-\\omega^2)$。③ 令虚部为零，$\\omega(2-\\omega^2)=0$，非零解为 $\\omega=\\sqrt{2}$。④ 令实部相等，$\\frac{40}{\\pi A}=3\\omega^2=6$，所以 $A=\\frac{40}{6\\pi}\\approx2.122$。⑤ 随 $A$ 增大，$-\\frac{1}{N(A)}$ 在交点处由被Nyquist曲线包围的不稳定区穿入未包围的稳定区，因此该交点对应稳定自持振荡。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原课件例题解答"
     },
     {
       "id": "Q095",
@@ -3107,7 +3296,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$K=\\pi\\sqrt{10}\\approx9.93$，$\\tau=\\arctan\\frac{1}{3}\\approx0.322\\,\\mathrm{s}$。",
       "solution": "① 理想继电描述函数为 $N(A)=\\frac{4}{\\pi A}$。由 $N(A)G(j\\omega)=-1$ 整理得 $\\frac{4MK}{\\pi A}e^{-j\\omega\\tau}=3\\omega^2-j\\omega(2-\\omega^2)$。② 代入 $M=1$、$A=4$、$\\omega=1$，得 $\\frac{K}{\\pi}e^{-j\\tau}=3-j1$。③ 比较模值：$\\frac{K}{\\pi}=|3-j1|=\\sqrt{10}$，所以 $K=\\pi\\sqrt{10}\\approx9.93$。④ 比较相角：$-\\tau=\\angle(3-j1)=-\\arctan\\frac{1}{3}$，故 $\\tau=\\arctan\\frac{1}{3}\\approx0.322\\,\\mathrm{s}$。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原课件例题解答"
     },
     {
       "id": "Q096",
@@ -3133,7 +3324,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$\\omega=1\\,\\mathrm{rad\\cdot s^{-1}}$，$K=\\frac{\\pi}{8}\\approx0.3927$，$A=\\sqrt{2}$，$A_c=\\frac{8\\sqrt{2}}{\\pi}\\approx3.6$；$K$ 增大时，自振振幅和频率均趋于增大。",
       "solution": "① 对描述函数取负倒数：$-\\frac{1}{N(A)}=-\\frac{\\pi}{8}\\sqrt{A^2-1}-j\\frac{\\pi}{8}$。② 由 $\\angle G(j\\omega)=-90^\\circ-\\arctan\\omega=-135^\\circ$，得 $\\omega=1$。此时 $G(j1)=\\frac{2K}{j(j+1)}=-K-jK$，实部与虚部相等。③ 比较虚部得 $-K=-\\frac{\\pi}{8}$，所以 $K=\\frac{\\pi}{8}\\approx0.3927$。④ 比较实部得 $-\\frac{\\pi}{8}\\sqrt{A^2-1}=-\\frac{\\pi}{8}$，故 $\\sqrt{A^2-1}=1$，解得 $A=\\sqrt{2}$。⑤ 因 $x=Kc$，输出振幅 $A_c=\\frac{A}{K}=\\frac{8\\sqrt{2}}{\\pi}\\approx3.6$。⑥ 当 $K$ 增大时，$G(j\\omega)$ 曲线外扩，交点移动使自振振幅 $A$ 和频率 $\\omega$ 均呈增大趋势。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原课件例题解答"
     },
     {
       "id": "Q097",
@@ -3159,7 +3352,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$K=10$ 时存在稳定自持振荡；临界增益为 $K=3$，当 $K<3$ 时可消除自振。",
       "solution": "① 饱和特性的 $-\\frac{1}{N(A)}$ 位于负实轴区间 $(-\\infty,-\\frac{1}{k}]$，即 $(-\\infty,-0.5]$，最右端为 $-0.5$。② 对 $G(j\\omega)=\\frac{K}{j\\omega(1+j\\omega)(2+j\\omega)}$，令虚部为零，得相位穿越频率 $\\omega=\\sqrt{2}$，此时 $\\operatorname{Re}G(j\\sqrt{2})=-\\frac{K}{6}$。③ 当 $K=10$ 时，交点横坐标为 $-\\frac{10}{6}=-1.667<-0.5$，落在饱和特性的 $-\\frac{1}{N(A)}$ 轨迹上，因此存在交点，并对应稳定自持振荡。④ 临界状态为交点恰好位于最右端：$-\\frac{K}{6}=-0.5$，解得 $K=3$。因此 $K<3$ 时两曲线无交点，可消除自振。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原课件例题解答"
     },
     {
       "id": "Q098",
@@ -3185,7 +3380,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "两个数学交点对应 $A_1\\approx1.11$ 和 $A_2\\approx2.30$；其中 $A_1$ 为不稳定交点，真正的稳定自持振荡为 $A_2\\approx2.30$、$\\omega=\\sqrt{6}\\approx2.45\\,\\mathrm{rad\\cdot s^{-1}}$。取 $K<5\\pi\\approx15.7$，或增大死区 $a$、减小继电幅值 $M$，可消除自振。",
       "solution": "① 负倒数描述函数为 $-\\frac{1}{N(A)}=-\\frac{\\pi A}{12\\sqrt{1-1/A^2}}$。当 $A\\to1^+$ 或 $A\\to\\infty$ 时均趋于 $-\\infty$；在 $A=\\sqrt{2}a=\\sqrt{2}$ 处达到最右端 $-\\frac{\\pi a}{2M}=-\\frac{\\pi}{6}\\approx-0.524$。② 对线性部分，令 $G(j\\omega)$ 的虚部为零得 $\\omega=\\sqrt{6}$，此时 $\\operatorname{Re}G(j\\sqrt{6})=-\\frac{K}{30}$。代入 $K=20$ 得 $-\\frac{2}{3}\\approx-0.667<-0.524$，故与折返的负倒数轨迹有两个交点。③ 由 $\\frac{\\pi A^2}{12\\sqrt{A^2-1}}=\\frac{20}{30}$，整理为 $\\pi A^2=8\\sqrt{A^2-1}$。令 $y=A^2$，得 $\\pi^2y^2-64y+64=0$，解得 $A_1\\approx1.11$、$A_2\\approx2.30$。④ 在 $A_1$ 处，随 $A$ 增大，$-\\frac{1}{N(A)}$ 从 $-\\infty$ 向右穿入被Nyquist曲线包围的不稳定区，故为不稳定交点，不是可持续自振；在 $A_2$ 处则折返向左穿入稳定区，故为稳定自持振荡，频率为 $\\sqrt{6}$。⑤ 消振条件是 $G(j\\sqrt{6})$ 的交点位于最右端点右侧，即 $-\\frac{K}{30}>-\\frac{\\pi a}{2M}$，等价于 $K<\\frac{15\\pi a}{M}$。代入 $a=1$、$M=3$ 得 $K<5\\pi\\approx15.7$；也可通过增大 $a$ 或减小 $M$ 实现。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原课件例题解答"
     },
     {
       "id": "Q099",
@@ -3211,7 +3408,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "开环系统结构简单、成本低，但抗扰动能力弱；闭环系统能利用反馈修正偏差，精度和抗扰性较高，但结构复杂，并可能产生稳定性问题。",
       "solution": "【AI参考解析（作业原题未附文本答案）】开环例子：普通定时电饭煲按预设时间加热，不检测实际温度，输入定时信号直接决定加热过程。闭环例子：空调利用温度传感器检测室温，并与设定值比较，自动调节压缩机或风机。开环控制不需要测量输出，结构简单、响应直接、成本较低，但模型误差和外部扰动会直接影响输出。闭环控制能够自动减小偏差，对参数变化和扰动不敏感，但传感器、控制器和执行机构增加了成本，设计不当还可能出现振荡甚至失稳。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析"
     },
     {
       "id": "Q100",
@@ -3236,7 +3435,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "由拉普拉斯积分的线性性即可证明；组合变换的收敛域至少包含两个原收敛域的交集。",
       "solution": "【AI参考解析（作业原题未附文本答案）】由定义，$\\mathcal{L}[af_1+bf_2]=\\int_0^{\\infty}[af_1(t)+bf_2(t)]e^{-st}\\,dt$。利用积分线性性，将其拆为 $a\\int_0^{\\infty}f_1(t)e^{-st}\\,dt+b\\int_0^{\\infty}f_2(t)e^{-st}\\,dt=aF_1(s)+bF_2(s)$。若原变换分别在 $\\Re(s)>\\alpha$、$\\Re(s)>\\beta$ 内收敛，则两积分在 $\\Re(s)>\\max(\\alpha,\\beta)$ 内同时收敛；线性组合可能因抵消而扩大收敛域，但题设一般结论取两收敛域的交集。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析"
     },
     {
       "id": "Q101",
@@ -3261,7 +3462,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$F(s)=\\dfrac{1}{s+2}-\\dfrac{10}{s^2+4}$，公共收敛域为 $\\Re(s)>0$。",
       "solution": "【AI参考解析（作业原题未附文本答案）】利用基本变换 $\\mathcal{L}[e^{-at}]=\\frac{1}{s+a}$ 和 $\\mathcal{L}[\\sin\\omega t]=\\frac{\\omega}{s^2+\\omega^2}$，得到 $F(s)=\\frac{1}{s+2}-5\\frac{2}{s^2+4}=\\frac{1}{s+2}-\\frac{10}{s^2+4}$。第一项在 $\\Re(s)>-2$ 收敛，第二项在 $\\Re(s)>0$ 收敛，因此公共收敛域为 $\\Re(s)>0$。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析"
     },
     {
       "id": "Q102",
@@ -3287,7 +3490,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$f(t)=e^{-t}\\left[\\cos 2t+\\dfrac{1}{2}\\sin 2t\\right]u(t)$。",
       "solution": "【AI参考解析（作业原题未附文本答案）】先配方：$s^2+2s+5=(s+1)^2+2^2$，并将分子写成 $s+2=(s+1)+1$。于是 $F(s)=\\frac{s+1}{(s+1)^2+4}+\\frac{1}{2}\\frac{2}{(s+1)^2+4}$。利用复频域平移性质，得到 $f(t)=e^{-t}\\cos2t\\,u(t)+\\frac{1}{2}e^{-t}\\sin2t\\,u(t)$。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析"
     },
     {
       "id": "Q103",
@@ -3313,7 +3518,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$G(s)=\\dfrac{s^2+4s+2}{s^2+3s+2}$。",
       "solution": "【AI参考解析（作业原题未附文本答案）】单位阶跃输入的变换为 $R(s)=\\frac1s$，输出为 $Y(s)=\\frac1s+\\frac1{s+1}-\\frac1{s+2}$。因此 $G(s)=sY(s)=1+\\frac{s}{s+1}-\\frac{s}{s+2}=1+\\frac{s}{(s+1)(s+2)}$。通分后得到 $G(s)=\\frac{(s+1)(s+2)+s}{(s+1)(s+2)}=\\frac{s^2+4s+2}{s^2+3s+2}$。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析"
     },
     {
       "id": "Q104",
@@ -3339,7 +3546,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$a=0.4$ 时，闭环极点为 $-0.45\\pm j0.8933$，闭环零点为 $-2.5$，$\\zeta=0.45$、$\\omega_n=1$；$\\sigma\\%\\approx22.56\\%$，$T_r\\approx1.825\\,\\mathrm{s}$，$T_p\\approx3.059\\,\\mathrm{s}$，$T_{s,5\\%}\\approx6.418\\,\\mathrm{s}$，$T_{s,2\\%}\\approx8.640\\,\\mathrm{s}$。$a=0$ 时 $\\sigma\\%\\approx20.53\\%$，$T_r\\approx2.282\\,\\mathrm{s}$，$T_p\\approx3.518\\,\\mathrm{s}$，$T_{s,5\\%}\\approx6.667\\,\\mathrm{s}$，$T_{s,2\\%}\\approx8.889\\,\\mathrm{s}$。",
       "solution": "【AI参考解析（作业原题未附文本答案）】①开环极点为 $0,-0.5$，开环零点为 $-1/a=-2.5$。闭环传递函数为 $T(s)=\\frac{0.4s+1}{s^2+0.9s+1}$，故闭环零点仍为 $-2.5$，闭环极点为 $-0.45\\pm j0.893303$。与标准二阶分母比较得 $\\omega_n=1$、$2\\zeta\\omega_n=0.9$，所以 $\\zeta=0.45$。②令 $z=2.5$、$\\omega_d=\\sqrt{1-\\zeta^2}=0.893303$，$l=\\sqrt{(z-\\zeta\\omega_n)^2+\\omega_d^2}=2.234860$，$\\beta=\\arctan\\frac{\\omega_d}{\\zeta\\omega_n}=1.102664$，$\\varphi=\\arctan\\frac{\\omega_d}{z-\\zeta\\omega_n}=0.409592$。带零点二阶系统可用 $T_r=\\frac{\\pi-\\beta-\\varphi}{\\omega_d}$、$T_p=\\frac{\\pi-\\varphi}{\\omega_d}$、$\\sigma=\\frac{l}{z}e^{-\\zeta\\omega_nT_p}$ 计算，得到题列数值。调节时间近似为 $T_{s,5\\%}=\\frac{3+\\ln(l/z)}{\\zeta\\omega_n}$、$T_{s,2\\%}=\\frac{4+\\ln(l/z)}{\\zeta\\omega_n}$。③当 $a=0$ 时零点消失，采用标准二阶公式 $\\sigma=e^{-\\pi\\zeta/\\sqrt{1-\\zeta^2}}$、$T_r=\\frac{\\pi-\\arccos\\zeta}{\\omega_d}$、$T_p=\\frac{\\pi}{\\omega_d}$，调节时间分别近似为 $\\frac{3}{\\zeta\\omega_n}$ 和 $\\frac{4}{\\zeta\\omega_n}$。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析"
     },
     {
       "id": "Q105",
@@ -3365,7 +3574,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "两者稳态值均为 $1$；增加右半平面零点后 $y_z(t)=1-e^{-0.7t}[\\cos(\\sqrt{0.51}\\,t)+2.38048\\sin(\\sqrt{0.51}\\,t)]$，响应初段向负方向运动，出现非最小相位欠冲。",
       "solution": "【AI参考解析（作业原题未附文本答案）】原系统阶跃响应为 $y_0(t)=1-e^{-0.7t}[\\cos\\omega_dt+\\frac{0.7}{\\sqrt{0.51}}\\sin\\omega_dt]$，其中 $\\omega_d=\\sqrt{0.51}$。由于 $G_z(s)=(1-s)G_0(s)$，有 $Y_z(s)=Y_0(s)-G_0(s)$，因此 $y_z(t)=y_0(t)-g_0(t)$，其中 $g_0(t)=\\frac{1}{\\omega_d}e^{-0.7t}\\sin\\omega_dt$ 为原系统单位脉冲响应。代入得 $y_z(t)=1-e^{-0.7t}[\\cos\\omega_dt+(\\frac{0.7}{\\sqrt{0.51}}+\\frac{1}{\\omega_d})\\sin\\omega_dt]$，系数和约为 $2.38048$。因为 $\\dot y_z(0^+)=-1$，响应一开始偏离最终值向负方向变化，这就是右半平面零点引起的反向欠冲。两系统直流增益均为 $1$，故阶跃稳态误差均为零，但增加零点后瞬态响应明显恶化。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析"
     },
     {
       "id": "Q106",
@@ -3391,7 +3602,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "稳定范围为 $0<K<\\dfrac43$；$K=\\dfrac43$ 为临界增益，临界振荡频率为 $\\omega=\\dfrac1{\\sqrt3}\\,\\mathrm{rad\\cdot s^{-1}}$。",
       "solution": "【AI参考解析（作业原题未附文本答案）】闭环特征方程为 $s(1+s)(1+3s)+K=0$，即 $3s^3+4s^2+s+K=0$。劳斯表第一列依次为 $3$、$4$、$\\frac{4-3K}{4}$、$K$。稳定要求所有首列元素同号，因此 $K>0$ 且 $4-3K>0$，即 $0<K<\\frac43$。当 $K=\\frac43$ 时，$s$ 行全零，由 $s^2$ 行构造辅助多项式 $4s^2+K=0$，代入临界增益得 $4s^2+\\frac43=0$，所以 $s=\\pm j\\frac1{\\sqrt3}$。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（回忆卷未附答案）"
     },
     {
       "id": "Q107",
@@ -3417,7 +3630,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "① $k_1\\approx3.30699$，$k_2\\approx0.91629$；② $k_1=20$。",
       "solution": "【AI参考解析（作业原题未附文本答案）】①闭环特征式为 $s^2+2k_2s+k_1$，故 $\\omega_n=\\sqrt{k_1}$、$k_2=\\zeta\\omega_n$。由 $\\sigma=0.16=e^{-\\pi\\zeta/\\sqrt{1-\\zeta^2}}$ 得 $\\zeta=\\frac{-\\ln0.16}{\\sqrt{\\pi^2+\\ln^20.16}}=0.503868$。再由 $T_p=\\frac{\\pi}{\\omega_n\\sqrt{1-\\zeta^2}}=2$ 得 $\\omega_n=1.818513\\,\\mathrm{rad\\cdot s^{-1}}$，所以 $k_1=\\omega_n^2=3.306990$、$k_2=\\zeta\\omega_n=0.916291$。②系统为Ⅰ型，$K_v=\\lim_{s\\to0}sG(s)=\\frac{k_1}{2k_2}$，单位斜坡稳态误差 $e_{ss}=\\frac1{K_v}=\\frac{2k_2}{k_1}$。代入 $e_{ss}=0.5$、$k_2=5$，得到 $k_1=20$。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析"
     },
     {
       "id": "Q108",
@@ -3443,7 +3658,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "单位阶跃误差为 $0$，单位斜坡误差为 $\\dfrac1K$，单位加速度误差为 $\\infty$；在稳定范围内单位斜坡误差满足 $e_{ss}>\\dfrac34$。",
       "solution": "【AI参考解析（作业原题未附文本答案）】开环含一个积分环节，是Ⅰ型系统。位置误差系数 $K_p=\\lim_{s\\to0}G(s)H(s)=\\infty$，所以单位阶跃误差 $e_{ss}=\\frac1{1+K_p}=0$。速度误差系数 $K_v=\\lim_{s\\to0}sG(s)H(s)=K$，所以单位斜坡误差为 $\\frac1K$。加速度误差系数 $K_a=\\lim_{s\\to0}s^2G(s)H(s)=0$，单位加速度输入误差为 $\\frac1{K_a}=\\infty$。由于稳定要求 $0<K<\\frac43$，有 $\\frac1K>\\frac34$，因此不能仅靠增大稳定增益把单位斜坡误差降到 $\\frac34$ 或以下。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（回忆卷未附答案）"
     },
     {
       "id": "Q109",
@@ -3469,7 +3686,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "实轴根轨迹位于 $(-\\infty,-1)$ 和 $(-\\frac13,0)$；渐近线形心为 $-\\frac49$，角度为 $60^\\circ,180^\\circ,300^\\circ$；分离点为 $s=\\frac{-4+\\sqrt7}{9}\\approx-0.15047$，对应 $K\\approx0.070126$；虚轴交点为 $\\pm j\\frac1{\\sqrt3}$，$K=\\frac43$；稳定范围为 $0<K<\\frac43$。",
       "solution": "【AI参考解析（作业原题未附文本答案）】将开环写成 $\\frac{K/3}{s(s+1)(s+1/3)}$，开环极点为 $0,-1,-\\frac13$，无有限零点。按实轴右侧零极点个数为奇数的规则确定两段实轴根轨迹。三条渐近线形心 $\\sigma_a=\\frac{0-1-1/3}{3}=-\\frac49$，角度为 $\\frac{(2q+1)180^\\circ}{3}$。特征方程为 $K=-s(1+s)(1+3s)$，分离点满足 $\\frac{dK}{ds}=-(9s^2+8s+1)=0$，根为 $s=\\frac{-4\\pm\\sqrt7}{9}$，只有 $-0.15047$ 位于实轴根轨迹区段，代入得 $K\\approx0.070126$。由劳斯辅助方程或令 $s=j\\omega$，可得 $K=\\frac43$、$\\omega=\\frac1{\\sqrt3}$，从而确定稳定范围。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（回忆卷未附答案）"
     },
     {
       "id": "Q110",
@@ -3495,7 +3714,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "等效根轨迹方程为 $1+\\tau\\dfrac{s}{s^2+1}=0$；根轨迹从 $\\pm j$ 出发，在单位圆左半圆上移动，于 $\\tau=2$ 时在 $s=-1$ 会合，随后一支趋向原点，另一支沿负实轴趋向 $-\\infty$。",
       "solution": "【AI参考解析（作业原题未附文本答案）】闭环特征方程为 $s^2+\\tau s+1=0$，改写成 $1+\\tau\\frac{s}{(s-j)(s+j)}=0$。等效开环极点为 $\\pm j$，零点为 $0$，渐近线只有一条，角度为 $180^\\circ$。当 $0<\\tau<2$ 时，$s=-\\frac\\tau2\\pm j\\sqrt{1-\\frac{\\tau^2}{4}}$，两极点模均为 $1$，位于左半单位圆。会合点满足 $\\frac{d\\tau}{ds}=0$，其中 $\\tau=-\\frac{s^2+1}{s}$，得到 $s^2=1$；根轨迹上的有效会合点为 $s=-1$，对应 $\\tau=2$。当 $\\tau>2$ 时，两个极点均为不同负实数，一支向原点移动，另一支趋向 $-\\infty$。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（回忆卷未附答案）"
     },
     {
       "id": "Q111",
@@ -3521,7 +3742,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "实轴区段为 $(-\\infty,-2.5)$ 与 $(-0.5,0)$；分离点为 $-2.5+\\sqrt5\\approx-0.26393$，$K\\approx0.06966$；会合点为 $-2.5-\\sqrt5\\approx-4.73607$，$K\\approx22.43034$；$K>0$ 时闭环均稳定。",
       "solution": "【AI参考解析（作业原题未附文本答案）】开环极点为 $0,-0.5$，有限零点为 $-2.5$。由实轴根轨迹规则得到 $(-\\infty,-2.5)$ 和 $(-0.5,0)$。闭环特征方程为 $s(s+0.5)+K(0.4s+1)=0$，所以 $K=-\\frac{s^2+0.5s}{0.4s+1}$。令 $\\frac{dK}{ds}=0$，得到 $0.4s^2+2s+0.5=0$，即 $s=-2.5\\pm\\sqrt5$。两点分别位于两段实轴根轨迹上，代入即得对应增益。闭环特征式展开为 $s^2+(0.5+0.4K)s+K=0$，当 $K>0$ 时各系数均为正，二阶系统两个闭环极点均具有负实部。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析"
     },
     {
       "id": "Q112",
@@ -3547,7 +3770,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "根轨迹实轴区段为 $(-2k_2,0)$，在 $s=-k_2$ 分离；之后形成经过 $-k_2$、平行于虚轴的两条分支。$0<k_1<k_2^2$ 时过阻尼，$k_1=k_2^2$ 时临界阻尼，$k_1>k_2^2$ 时欠阻尼。",
       "solution": "【AI参考解析（作业原题未附文本答案）】闭环特征方程为 $s^2+2k_2s+k_1=0$，开环极点为 $0,-2k_2$，无有限零点。两条渐近线的形心为 $-k_2$，角度为 $\\pm90^\\circ$。分离点满足 $k_1=-s(s+2k_2)$ 的导数条件 $2s+2k_2=0$，故 $s=-k_2$，对应 $k_1=k_2^2$。闭环极点为 $s=-k_2\\pm\\sqrt{k_2^2-k_1}$。当 $k_1>k_2^2$ 时写成 $s=-k_2\\pm j\\sqrt{k_1-k_2^2}$，因此虚部增大而实部保持 $-k_2$。所有 $k_1>0$ 的闭环极点均在左半平面。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析"
     },
     {
       "id": "Q113",
@@ -3573,7 +3798,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "精确 $|G(j\\omega_c)|=1$ 给出 $\\omega_c\\approx7.736\\,\\mathrm{rad\\cdot s^{-1}}$，渐近线估计为 $10\\,\\mathrm{rad\\cdot s^{-1}}$；相角裕度约为 $16.92^\\circ$，闭环稳定。",
       "solution": "【AI参考解析（作业原题未附文本答案）】①精确剪切频率由 $\\frac{50\\sqrt{1+(0.4\\omega_c)^2}}{\\omega_c\\sqrt{1+(2\\omega_c)^2}\\sqrt{1+(0.1\\omega_c)^2}\\sqrt{1+(0.05\\omega_c)^2}}=1$ 数值求得 $\\omega_c\\approx7.736$。②转折频率依次为极点 $0.5,10,20$ 和零点 $2.5\\,\\mathrm{rad\\cdot s^{-1}}$。从低频到高频，幅频渐近线斜率依次为 $-20,-40,-20,-40,-60\\,\\mathrm{dB/dec}$。在 $2.5<\\omega<10$ 区间内近似 $|G|\\approx\\frac{10}{\\omega}$，故渐近线给出 $\\omega_c\\approx10$。③相频特性为 $\\varphi(\\omega)=-90^\\circ+\\arctan0.4\\omega-\\arctan2\\omega-\\arctan0.1\\omega-\\arctan0.05\\omega$。④在精确剪切频率处 $\\varphi(\\omega_c)\\approx-163.084^\\circ$，故 $\\gamma=180^\\circ+\\varphi(\\omega_c)\\approx16.916^\\circ>0$。系统开环无右半平面极点，依对数稳定判据闭环稳定。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（回忆卷未附答案）"
     },
     {
       "id": "Q114",
@@ -3599,7 +3826,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "相角裕度衡量系统在增益交叉频率处距离 $-180^\\circ$ 的相角余量；幅值裕度衡量系统在相位交叉频率处允许增益增加的倍数。",
       "solution": "【AI参考解析（作业原题未附文本答案）】设增益交叉频率 $\\omega_c$ 满足 $|G(j\\omega_c)H(j\\omega_c)|=1$，则相角裕度 $\\gamma=180^\\circ+\\angle G(j\\omega_c)H(j\\omega_c)$。设相位交叉频率 $\\omega_g$ 满足 $\\angle G(j\\omega_g)H(j\\omega_g)=-180^\\circ$，则幅值裕度 $h=\\frac1{|G(j\\omega_g)H(j\\omega_g)|}$，用分贝表示为 $h_{dB}=-20\\lg|G(j\\omega_g)H(j\\omega_g)|$。相角裕度反映系统还能容忍多少附加相位滞后，幅值裕度反映系统在失稳前还能提高多少增益；裕度过小通常意味着响应振荡强、对参数变化及时滞更敏感。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（回忆卷未附答案）"
     },
     {
       "id": "Q115",
@@ -3625,7 +3854,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$K=5\\sqrt{1.25}\\sqrt{26}\\approx28.5044$。",
       "solution": "【AI参考解析（作业原题未附文本答案）】纯时滞环节的幅值恒为 $|e^{-j0.1\\omega}|=1$，不影响剪切频率处的幅值条件。由 $|G(j\\omega_c)H(j\\omega_c)|=1$，得到 $\\frac{K}{\\omega_c\\sqrt{1+(0.1\\omega_c)^2}\\sqrt{1+\\omega_c^2}}=1$。因此 $K=\\omega_c\\sqrt{1+(0.1\\omega_c)^2}\\sqrt{1+\\omega_c^2}$。代入 $\\omega_c=5$ 得 $K=5\\sqrt{1+0.5^2}\\sqrt{1+5^2}\\approx28.5044$。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（回忆卷未附答案）"
     },
     {
       "id": "Q116",
@@ -3651,7 +3882,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "相位交叉频率 $\\omega_g=\\dfrac1{\\sqrt3}\\,\\mathrm{rad\\cdot s^{-1}}$，临界增益 $K_{cr}=\\dfrac43$；$0<K<\\dfrac43$ 时闭环稳定。",
       "solution": "【AI参考解析（作业原题未附文本答案）】开环相角为 $\\varphi(\\omega)=-90^\\circ-\\arctan\\omega-\\arctan3\\omega$。临界稳定时相位交叉频率满足 $\\varphi(\\omega_g)=-180^\\circ$，即 $\\arctan\\omega_g+\\arctan3\\omega_g=90^\\circ$。利用两角正切乘积条件得 $\\omega_g(3\\omega_g)=1$，所以 $\\omega_g=\\frac1{\\sqrt3}$。临界增益使该频率处幅值为 $1$，故 $K_{cr}=\\omega_g\\sqrt{1+\\omega_g^2}\\sqrt{1+9\\omega_g^2}=\\frac1{\\sqrt3}\\sqrt{\\frac43}\\sqrt4=\\frac43$。$K<K_{cr}$ 时增益交叉处具有正相角裕度，系统稳定。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（回忆卷未附答案）"
     },
     {
       "id": "Q117",
@@ -3677,7 +3910,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$\\zeta\\approx0.51693$，相角裕度 $\\gamma\\approx53.17^\\circ$。",
       "solution": "【AI参考解析（作业原题未附文本答案）】由 $\\sigma=0.15=e^{-\\pi\\zeta/\\sqrt{1-\\zeta^2}}$，得 $\\zeta=\\frac{-\\ln0.15}{\\sqrt{\\pi^2+\\ln^20.15}}=0.516931$。典型二阶开环等效模型为 $G(s)=\\frac{\\omega_n^2}{s(s+2\\zeta\\omega_n)}$，其相角裕度公式为 $\\gamma=\\arctan\\frac{2\\zeta}{\\sqrt{\\sqrt{1+4\\zeta^4}-2\\zeta^2}}$。代入得 $\\gamma=53.1718^\\circ$。若 $t_s$ 按 $2\\%$ 误差带计算，还可得 $\\omega_n\\approx\\frac4{\\zeta t_s}=2.5793\\,\\mathrm{rad\\cdot s^{-1}}$，但自然频率不改变该二阶系统的相角裕度。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（回忆卷未附答案）"
     },
     {
       "id": "Q118",
@@ -3703,7 +3938,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$\\tau=2^{-1/4}\\approx0.840896$，对应 $\\omega_c=2^{1/4}\\approx1.18921\\,\\mathrm{rad\\cdot s^{-1}}$。",
       "solution": "【AI参考解析（作业原题未附文本答案）】频率响应为 $G(j\\omega)=\\frac{1+j\\tau\\omega}{-\\omega^2}$，相角为 $-180^\\circ+\\arctan(\\tau\\omega)$。因此相角裕度 $\\gamma=\\arctan(\\tau\\omega_c)$。要求 $\\gamma=45^\\circ$，得到 $\\tau\\omega_c=1$。又因增益交叉频率处 $|G(j\\omega_c)|=\\frac{\\sqrt{1+(\\tau\\omega_c)^2}}{\\omega_c^2}=1$，代入 $\\tau\\omega_c=1$ 得 $\\omega_c^2=\\sqrt2$。所以 $\\omega_c=2^{1/4}$，$\\tau=\\frac1{\\omega_c}=2^{-1/4}$。零点提供了 $45^\\circ$ 超前相角，使原本相角裕度为零的双积分系统获得正稳定裕度。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（回忆卷未附答案）"
     },
     {
       "id": "Q119",
@@ -3729,7 +3966,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$\\omega_c=\\dfrac{\\sqrt7-2}{3}\\approx0.215250\\,\\mathrm{rad\\cdot s^{-1}}$，$K\\approx0.262098$。",
       "solution": "【AI参考解析（作业原题未附文本答案）】相角裕度为 $\\gamma=90^\\circ-\\arctan\\omega_c-\\arctan3\\omega_c$。令 $\\gamma=45^\\circ$，则 $\\arctan\\omega_c+\\arctan3\\omega_c=45^\\circ$。由正切加法公式 $\\frac{4\\omega_c}{1-3\\omega_c^2}=1$，并取满足 $1-3\\omega_c^2>0$ 的正根，得到 $3\\omega_c^2+4\\omega_c-1=0$，所以 $\\omega_c=\\frac{-2+\\sqrt7}{3}$。再由幅值条件 $K=\\omega_c\\sqrt{1+\\omega_c^2}\\sqrt{1+9\\omega_c^2}$，代入得 $K\\approx0.262098$。该值小于临界增益 $\\frac43$，与正相角裕度一致。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（回忆卷未附答案）"
     },
     {
       "id": "Q120",
@@ -3755,7 +3994,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$G_1$ 的 $\\omega_c\\approx7.736$、$\\gamma\\approx16.92^\\circ$；$G_0$ 的 $\\omega_c\\approx4.682$、$\\gamma\\approx-32.17^\\circ$。超前零点显著提高相角裕度并使闭环由不稳定变为稳定。",
       "solution": "【AI参考解析（作业原题未附文本答案）】分别令两开环频率响应的幅值等于 $1$，数值求解得到 $\\omega_{c1}=7.73624$、$\\omega_{c0}=4.68195\\,\\mathrm{rad\\cdot s^{-1}}$。对 $G_1$，相角为 $-90^\\circ+\\arctan0.4\\omega-\\arctan2\\omega-\\arctan0.1\\omega-\\arctan0.05\\omega$，代入其剪切频率得 $\\gamma_1=16.916^\\circ$。对 $G_0$，删去零点相角项后在 $\\omega_{c0}$ 处相角为 $-212.169^\\circ$，故 $\\gamma_0=-32.169^\\circ$。零点在 $2.5\\,\\mathrm{rad\\cdot s^{-1}}$ 开始提供超前相角，不仅改善相位，还使增益交叉频率向高频移动；在本例中其稳定作用十分显著，但校正后的相角裕度仍不算充裕。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（回忆卷未附答案）"
     },
     {
       "id": "Q121",
@@ -3781,7 +4022,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "拉普拉斯变换适用于连续时间复频域分析，Z 变换适用于离散时间复频域分析；傅里叶变换分别是它们在虚轴和单位圆上的特例。",
       "solution": "【AI参考解析（作业原题未附文本答案）】连续时间因果信号的拉普拉斯变换为 $X(s)=\\int_0^{\\infty}x(t)e^{-st}dt$，$s=\\sigma+j\\omega$，可同时描述幅值衰减和振荡。傅里叶变换为 $X(j\\omega)=\\int_{-\\infty}^{\\infty}x(t)e^{-j\\omega t}dt$；若拉普拉斯收敛域包含虚轴，则令 $s=j\\omega$ 即得傅里叶变换。序列的 Z 变换为 $X(z)=\\sum_{k=-\\infty}^{\\infty}x[k]z^{-k}$；若收敛域包含单位圆，令 $z=e^{j\\Omega}$ 即得离散时间傅里叶变换。对连续信号以周期 $T$ 理想采样时，可用 $z=e^{sT}$ 建立采样复频域与 Z 平面的联系，其中左半 $s$ 平面对应 $z$ 平面单位圆内部，虚轴对应单位圆。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析"
     },
     {
       "id": "Q122",
@@ -3807,7 +4050,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "采样频率不足时，不同连续频率在采样后产生相同离散序列，高频成分被误认为低频成分，这就是混叠。",
       "solution": "【AI参考解析（作业原题未附文本答案）】采样会使连续信号频谱以采样频率 $f_s$ 为间隔周期延拓。若信号最高频率超过 $f_s/2$，相邻频谱发生重叠，采样后便无法唯一恢复原连续信号。避免混叠应使 $f_s>2f_{\\max}$，并在采样前使用抗混叠低通滤波器。典型现象是视频中车轮或风扇叶片看似反转或缓慢转动：摄像机按帧采样快速周期运动，当实际转动频率与采样频率关系不合适时，高频运动被折叠为低频视觉运动。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析"
     },
     {
       "id": "Q123",
@@ -3833,7 +4078,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$X(z)=\\dfrac{z}{z-\\frac12}=\\dfrac1{1-\\frac12z^{-1}}$，收敛域为 $|z|>\\dfrac12$。",
       "solution": "【AI参考解析（作业原题未附文本答案）】由定义 $X(z)=\\sum_{n=0}^{\\infty}(\\frac12)^nz^{-n}=\\sum_{n=0}^{\\infty}(\\frac12z^{-1})^n$。当 $|\\frac12z^{-1}|<1$，即 $|z|>\\frac12$ 时，几何级数收敛，故 $X(z)=\\frac1{1-\\frac12z^{-1}}=\\frac{z}{z-\\frac12}$。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析"
     },
     {
       "id": "Q124",
@@ -3859,7 +4106,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$X(z)=\\dfrac{Tz}{(z-1)^2}=\\dfrac{Tz^{-1}}{(1-z^{-1})^2}$，收敛域为 $|z|>1$。",
       "solution": "【AI参考解析（作业原题未附文本答案）】采样序列为 $x(kT)=kT$，$k\\geq0$。由 $X(z)=\\sum_{k=0}^{\\infty}kTz^{-k}$，利用 $\\sum_{k=0}^{\\infty}kq^k=\\frac{q}{(1-q)^2}$，令 $q=z^{-1}$，得到 $X(z)=T\\frac{z^{-1}}{(1-z^{-1})^2}=\\frac{Tz}{(z-1)^2}$。级数收敛条件为 $|z^{-1}|<1$，即 $|z|>1$。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析"
     },
     {
       "id": "Q125",
@@ -3885,7 +4134,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "通过求和指标平移，并利用负时刻采样值均为零，即可得到 $\\mathcal{Z}[x(t-nT)]=z^{-n}X(z)$。",
       "solution": "【AI参考解析（作业原题未附文本答案）】延迟序列在 $kT$ 处为 $x(kT-nT)$，故 $\\mathcal{Z}[x(t-nT)]=\\sum_{k=0}^{\\infty}x((k-n)T)z^{-k}$。由于 $x(t)=0\\;(t<0)$，$k<n$ 的项均为零，因此可从 $k=n$ 开始求和。令 $m=k-n$，则原式化为 $\\sum_{m=0}^{\\infty}x(mT)z^{-(m+n)}=z^{-n}\\sum_{m=0}^{\\infty}x(mT)z^{-m}=z^{-n}X(z)$。因果性保证延迟不会引入额外的初始值项。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析"
     },
     {
       "id": "Q126",
@@ -3911,7 +4162,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$x(kT)=1-e^{-akT}\\;(k\\geq0)$，$x^*(t)=\\sum_{k=0}^{\\infty}(1-e^{-akT})\\delta(t-kT)$。",
       "solution": "【AI参考解析（作业原题未附文本答案）】记 $q=e^{-aT}$，则 $\\frac{X(z)}z=\\frac{1-q}{(z-1)(z-q)}=\\frac1{z-1}-\\frac1{z-q}$。所以 $X(z)=\\frac{z}{z-1}-\\frac{z}{z-q}$。利用 $\\mathcal{Z}^{-1}[\\frac{z}{z-1}]=1$ 和 $\\mathcal{Z}^{-1}[\\frac{z}{z-q}]=q^k$，得到 $x(kT)=1-q^k=1-e^{-akT}$。采样信号用理想冲激序列表示即为 $x^*(t)=\\sum_{k=0}^{\\infty}x(kT)\\delta(t-kT)$。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析"
     },
     {
       "id": "Q127",
@@ -3937,7 +4190,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "两个采样序列在时域的离散卷积，对应其 Z 变换的乘积。",
       "solution": "【AI参考解析（作业原题未附文本答案）】展开乘积 $X_1(z)X_2(z)=\\left[\\sum_{m=0}^{\\infty}x_1(mT)z^{-m}\\right]\\left[\\sum_{n=0}^{\\infty}x_2(nT)z^{-n}\\right]$。按 $z$ 的相同幂次合并，令 $k=m+n$，则 $z^{-(m+n)}=z^{-k}$，而 $m$ 可取 $0,1,\\ldots,k$。因此乘积为 $\\sum_{k=0}^{\\infty}\\left[\\sum_{m=0}^{k}x_1(mT)x_2((k-m)T)\\right]z^{-k}$。右侧方括号正是两序列的离散卷积，所以命题成立。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（回忆卷未附答案）"
     },
     {
       "id": "Q128",
@@ -3963,7 +4218,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$G(z)=\\dfrac{0.63212z}{(z-1)(z-0.36788)}$，$y(k)=1-(\\sqrt{0.36788})^k\\cos(k\\theta)$，$\\theta=\\operatorname{atan2}(0.48226,0.36788)\\approx0.91898$；$y(\\infty)=1$，最大采样值 $y(3)\\approx1.20693$，故 $\\sigma\\%\\approx20.69\\%$、$T_p=3\\,\\mathrm{s}$。",
       "solution": "【AI参考解析（作业原题未附文本答案）】①由 $\\mathcal{Z}[1-e^{-kT}]=\\frac{z}{z-1}-\\frac{z}{z-e^{-T}}$，代入 $T=1$ 得 $G(z)=\\frac{0.63212z}{(z-1)(z-0.36788)}$。闭环脉冲传递函数为 $\\Phi(z)=\\frac{G(z)}{1+G(z)}=\\frac{0.63212z}{z^2-0.73576z+0.36788}$。单位阶跃下 $Y(z)=\\Phi(z)\\frac{z}{z-1}$，其两个闭环极点为 $0.36788\\pm j0.48226$，极坐标模为 $r=\\sqrt{0.36788}=0.60663$、幅角 $\\theta=0.91898$。反变换可写成 $y(k)=1-r^k\\cos(k\\theta)$，所以 $y^*(t)=\\sum_{k=0}^{\\infty}[1-r^k\\cos(k\\theta)]\\delta(t-k)$。②因两闭环极点均在单位圆内，终值定理给出 $y(\\infty)=\\lim_{z\\to1}(1-z^{-1})Y(z)=1$。③依次计算 $y(0)=0$、$y(1)=0.63212$、$y(2)=1.09715$、$y(3)=1.20693$、$y(4)=1.11655$、$y(5)=1.00963$，可知采样峰值出现在 $k=3$，超调量为 $20.69\\%$，峰值时间为 $3\\,\\mathrm{s}$。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（回忆卷未附答案）"
     },
     {
       "id": "Q129",
@@ -3989,7 +4246,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$\\lambda_i=|p_i|=\\sqrt{a^2+b^2}$，$\\theta_i=\\arg p_i=\\operatorname{atan2}(b,a)$；若部分分式系数为 $C_i=|C_i|e^{j\\phi_i}$，则 $A_i=2|C_i|$。",
       "solution": "【AI参考解析（作业原题未附文本答案）】对 $\frac{Y(z)}z$ 作部分分式展开，共轭极点对对应项的系数也互为共轭。反变换后，该极点对的分量为 $C_ip_i^k+C_i^*(p_i^*)^k$。令 $p_i=\\lambda_ie^{j\\theta_i}$、$C_i=|C_i|e^{j\\phi_i}$，则 $p_i^k=\\lambda_i^ke^{jk\\theta_i}$，所以 $C_ip_i^k+C_i^*(p_i^*)^k=2|C_i|\\lambda_i^k\\cos(k\\theta_i+\\phi_i)$。因此 $A_i=2|C_i|$，$\\lambda_i=\\sqrt{a^2+b^2}$，$\\theta_i=\\operatorname{atan2}(b,a)$。当 $\\lambda_i<1$ 时分量衰减，$\\lambda_i>1$ 时发散，$\\theta_i$ 决定离散振荡快慢。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（回忆卷未附答案）"
     },
     {
       "id": "Q130",
@@ -4015,7 +4274,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$x(k+1)=\\begin{bmatrix}0&1\\\\-2&-3\\end{bmatrix}x(k)+\\begin{bmatrix}0\\\\1\\end{bmatrix}u(k)$，$y(k)=[1\\;0]x(k)$；$y(k)=\\dfrac16+\\dfrac12(-1)^k-\\dfrac23(-2)^k$。",
       "solution": "【AI参考解析（作业原题未附文本答案）】由状态定义，$x_1(k+1)=x_2(k)$，而 $x_2(k+1)=y(k+2)=-2x_1(k)-3x_2(k)+u(k)$，故得到题列状态方程，初始状态为 $x(0)=[0\\;1]^T$。差分方程齐次特征方程为 $r^2+3r+2=(r+1)(r+2)=0$，齐次解为 $C_1(-1)^k+C_2(-2)^k$。单位阶跃下常数特解满足 $(1+3+2)y_p=1$，所以 $y_p=\\frac16$。通解为 $y(k)=C_1(-1)^k+C_2(-2)^k+\\frac16$。代入 $y(0)=0$、$y(1)=1$，得 $C_1+C_2=-\\frac16$、$-C_1-2C_2=\\frac56$，解得 $C_1=\\frac12$、$C_2=-\\frac23$。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析"
     },
     {
       "id": "Q131",
@@ -4041,7 +4302,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "取 $x_1=y$、$x_2=\\dot y$，则 $A=\\begin{bmatrix}0&1\\\\-1&-2\\end{bmatrix}$，$B=\\begin{bmatrix}0\\\\1\\end{bmatrix}$，$C=[1\\;0]$，$D=0$。",
       "solution": "【作业原答案整理】令 $x_1=y$、$x_2=\\dot y$，则 $\\dot x_1=x_2$。由原微分方程，$\\dot x_2=\\ddot y=-y-2\\dot y+u=-x_1-2x_2+u$。输出 $y=x_1$。写成矩阵形式即 $\\dot x=\\begin{bmatrix}0&1\\\\-1&-2\\end{bmatrix}x+\\begin{bmatrix}0\\\\1\\end{bmatrix}u$，$y=[1\\;0]x$。原答案还给出串联实现 $A=\\begin{bmatrix}-1&1\\\\0&-1\\end{bmatrix}$、$B=\\begin{bmatrix}0\\\\1\\end{bmatrix}$、$C=[1\\;0]$，两种实现等价。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "student",
+      "answerSourceLabel": "原卷配套学生解答（非官方）"
     },
     {
       "id": "Q132",
@@ -4067,7 +4330,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "一种能控标准型为 $A=\\begin{bmatrix}0&1&0\\\\0&0&1\\\\0&0&-10\\end{bmatrix}$，$B=\\begin{bmatrix}0\\\\0\\\\1\\end{bmatrix}$，$C=[1\\;0\\;0]$，$D=0$。",
       "solution": "【作业原答案整理】由 $s^2(s+10)Y(s)=R(s)$，对应微分方程 $y^{(3)}+10\\ddot y=r$。令 $x_1=y$、$x_2=\\dot y$、$x_3=\\ddot y$，则 $\\dot x_1=x_2$、$\\dot x_2=x_3$、$\\dot x_3=-10x_3+r$。由此得到 $A=\\begin{bmatrix}0&1&0\\\\0&0&1\\\\0&0&-10\\end{bmatrix}$、$B=\\begin{bmatrix}0\\\\0\\\\1\\end{bmatrix}$、$C=[1\\;0\\;0]$。原答案还利用 $Y(s)=(\\frac{0.1}{s^2}-\\frac{0.01}{s}+\\frac{0.01}{s+10})R(s)$ 给出并联实现，说明状态空间表达式并不唯一。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "student",
+      "answerSourceLabel": "原卷配套学生解答（非官方）"
     },
     {
       "id": "Q133",
@@ -4093,7 +4358,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$A=\\begin{bmatrix}0&1&0\\\\0&0&1\\\\-6&-11&-6\\end{bmatrix}$，$B=\\begin{bmatrix}0\\\\0\\\\1\\end{bmatrix}$，$C=[5\\;4\\;1]$，$D=0$。",
       "solution": "【作业原答案整理】引入中间变量 $Z(s)$，令 $\\frac{Z(s)}{R(s)}=\\frac1{s^3+6s^2+11s+6}$，则 $Y(s)=(s^2+4s+5)Z(s)$。取 $x_1=z$、$x_2=\\dot z$、$x_3=\\ddot z$，有 $\\dot x_1=x_2$、$\\dot x_2=x_3$、$\\dot x_3=-6x_1-11x_2-6x_3+r$，输出 $y=5x_1+4x_2+x_3$。写成矩阵即得答案。原答案还给出对角实现：因 $Y(s)=(\\frac1{s+1}-\\frac1{s+2}+\\frac1{s+3})R(s)$，可取 $A=\\operatorname{diag}(-1,-2,-3)$、$B=[1\\;1\\;1]^T$、$C=[1\\;-1\\;1]$。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "student",
+      "answerSourceLabel": "原卷配套学生解答（非官方）"
     },
     {
       "id": "Q134",
@@ -4119,7 +4386,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "① $A=\\begin{bmatrix}0&1&0\\\\0&0&1\\\\-8&-14&-7\\end{bmatrix}$，$B=[0\\;0\\;1]^T$，$C=[8\\;0\\;0]$；② $A=\\begin{bmatrix}0&1&0\\\\0&0&1\\\\-10&-3&-2\\end{bmatrix}$，$B=[0\\;0\\;1]^T$，$C=[5\\;2\\;2]$；两题 $D=0$。",
       "solution": "【AI参考解析（作业原题未附文本答案）】对严格真有理传递函数 $G(s)=\\frac{b_2s^2+b_1s+b_0}{s^3+a_2s^2+a_1s+a_0}$，一种能控标准型为 $A=\\begin{bmatrix}0&1&0\\\\0&0&1\\\\-a_0&-a_1&-a_2\\end{bmatrix}$、$B=[0\\;0\\;1]^T$、$C=[b_0\\;b_1\\;b_2]$、$D=0$。①分母系数为 $(a_0,a_1,a_2)=(8,14,7)$，分子只有常数项 $8$，直接代入即得。②分母系数为 $(10,3,2)$，分子按升幂为 $5+2s+2s^2$，所以 $C=[5\\;2\\;2]$。可通过 $C(sI-A)^{-1}B$ 回代验证两个传递函数。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析"
     },
     {
       "id": "Q135",
@@ -4145,7 +4414,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "特征方程为 $\\lambda(\\lambda^2+\\lambda+1)=0$；特征根为 $0$、$\\frac{-1\\pm j\\sqrt3}{2}$；$J=\\operatorname{diag}\\left(0,\\frac{-1+j\\sqrt3}{2},\\frac{-1-j\\sqrt3}{2}\\right)$。",
       "solution": "【AI参考解析（作业原题未附文本答案）】计算 $\\det(\\lambda I-A)=\\begin{vmatrix}\\lambda&-1&0\\\\0&\\lambda&-1\\\\0&1&\\lambda+1\\end{vmatrix}=\\lambda[\\lambda(\\lambda+1)+1]=\\lambda(\\lambda^2+\\lambda+1)$。令其为零，得到 $\\lambda_1=0$，以及 $\\lambda_{2,3}=\\frac{-1\\pm\\sqrt{1-4}}2=\\frac{-1\\pm j\\sqrt3}{2}$。三个特征值互不相同，因此矩阵可对角化，其 Jordan 标准型就是由三个特征值组成的对角矩阵；若限定实 Jordan 型，则对应实块为 $0\\oplus\\begin{bmatrix}-\\frac12&-\\frac{\\sqrt3}{2}\\\\\\frac{\\sqrt3}{2}&-\\frac12\\end{bmatrix}$。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析"
     },
     {
       "id": "Q136",
@@ -4171,7 +4442,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "① $e^{At}=e^{-2t}\\begin{bmatrix}1&t\\\\0&1\\end{bmatrix}$；② $e^{At}=\\begin{bmatrix}\\cos2t&\\frac12\\sin2t\\\\-2\\sin2t&\\cos2t\\end{bmatrix}$。",
       "solution": "【AI参考解析（作业原题未附文本答案）】①写成 $A=-2I+N$，其中 $N=\\begin{bmatrix}0&1\\\\0&0\\end{bmatrix}$ 且 $N^2=0$。因为 $-2I$ 与 $N$ 可交换，$e^{At}=e^{-2t}e^{Nt}=e^{-2t}(I+Nt)$，得到答案。②矩阵满足 $A^2=-4I$，所以 $e^{At}=I\\cos2t+\\frac A2\\sin2t$。代入 $A$ 即得第二式。也可由特征值 $\\pm j2$ 和正余弦函数投影公式得到相同结果。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析"
     },
     {
       "id": "Q137",
@@ -4197,7 +4470,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$\\det(e^{At})=e^{(\\lambda_1+\\cdots+\\lambda_n)t}=e^{t\\operatorname{tr}A}$。",
       "solution": "【AI参考解析（作业原题未附文本答案）】由于特征值两两相异，存在可逆矩阵 $P$，使 $A=P\\Lambda P^{-1}$，其中 $\\Lambda=\\operatorname{diag}(\\lambda_1,\\ldots,\\lambda_n)$。由矩阵指数级数，$e^{At}=Pe^{\\Lambda t}P^{-1}$，而 $e^{\\Lambda t}=\\operatorname{diag}(e^{\\lambda_1t},\\ldots,e^{\\lambda_nt})$。利用行列式乘积性质，$\\det(e^{At})=\\det P\\det(e^{\\Lambda t})\\det P^{-1}=\\det(e^{\\Lambda t})=\\prod_{i=1}^{n}e^{\\lambda_it}$。进一步将指数乘积合并，得到 $e^{t\\operatorname{tr}A}$。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析"
     },
     {
       "id": "Q138",
@@ -4223,7 +4498,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$\\Phi(t)=e^{-2t}I_2$，$A=-2I_2$。",
       "solution": "【AI参考解析（作业原题未附文本答案）】构造初值矩阵 $X_0=\\begin{bmatrix}1&2\\\\-1&-1\\end{bmatrix}$ 和响应矩阵 $X(t)=\\begin{bmatrix}e^{-2t}&2e^{-2t}\\\\-e^{-2t}&-e^{-2t}\\end{bmatrix}$。显然 $X(t)=e^{-2t}X_0$，且 $\\det X_0=1\\neq0$。由 $X(t)=\\Phi(t)X_0$，右乘 $X_0^{-1}$ 得 $\\Phi(t)=e^{-2t}I_2$。因为 $\\Phi(t)=e^{At}$，所以 $A=\\dot\\Phi(0)=-2I_2$。也可直接对两组响应求导，在 $t=0$ 处验证 $\\dot x(0)=-2x(0)$。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析"
     },
     {
       "id": "Q139",
@@ -4249,7 +4526,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "系数满足 $V\\mathbf a(t)=\\boldsymbol\\eta(t)$，其中 $V_{ij}=\\lambda_i^{j-1}$、$\\eta_i=e^{\\lambda_it}$；故 $\\mathbf a(t)=V^{-1}\\boldsymbol\\eta(t)$。",
       "solution": "【AI参考解析（作业原题未附文本答案）】令 $f(A)=e^{At}$，并设多项式 $p_t(A)=a_0(t)I+a_1(t)A+\\cdots+a_{n-1}(t)A^{n-1}$。由于特征值互异，$A$ 可对角化。要使 $f(A)=p_t(A)$，只需在各个特征值上满足 $p_t(\\lambda_i)=e^{\\lambda_it}$。于是得到方程组 $a_0+a_1\\lambda_i+\\cdots+a_{n-1}\\lambda_i^{n-1}=e^{\\lambda_it}$，$i=1,\\ldots,n$。其系数矩阵 $V$ 是 Vandermonde 矩阵，且 $\\det V=\\prod_{1\\leq i<j\\leq n}(\\lambda_j-\\lambda_i)\\neq0$，所以解唯一，即 $\\mathbf a=V^{-1}[e^{\\lambda_1t}\\;\\cdots\\;e^{\\lambda_nt}]^T$。代回 $p_t(A)$ 即可得到矩阵指数。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析"
     },
     {
       "id": "Q140",
@@ -4275,7 +4554,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$A=PJ_3(\\lambda_1)\\oplus J_2(\\lambda_2)P^{-1}$，故 $e^{At}=P\\left[e^{\\lambda_1t}\\begin{bmatrix}1&t&\\frac{t^2}{2}\\\\0&1&t\\\\0&0&1\\end{bmatrix}\\oplus e^{\\lambda_2t}\\begin{bmatrix}1&t\\\\0&1\\end{bmatrix}\\right]P^{-1}$。",
       "solution": "【AI参考解析（作业原题未附文本答案）】几何重数为 $1$ 表示每个特征值只有一个 Jordan 块，因此 $\\lambda_1$ 对应一个三阶 Jordan 块，$\\lambda_2$ 对应一个二阶 Jordan 块，$J=J_3(\\lambda_1)\\oplus J_2(\\lambda_2)$。对 $J_m(\\lambda)=\\lambda I+N$，有 $N^m=0$，且 $\\lambda I$ 与 $N$ 可交换，所以 $e^{J_m(\\lambda)t}=e^{\\lambda t}e^{Nt}=e^{\\lambda t}\\sum_{r=0}^{m-1}\\frac{N^rt^r}{r!}$。分别取 $m=3,2$ 并按直和组合，再作相似变换 $e^{At}=Pe^{Jt}P^{-1}$，即得答案。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（回忆卷未附答案）"
     },
     {
       "id": "Q141",
@@ -4300,7 +4581,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "按 $H_2$ 包围 $G_2$、$H_1$ 包围 $G_1G_2$ 的嵌套结构，$\\displaystyle \\frac{C(s)}{R(s)}=\\frac{G_1G_2}{1+G_2H_2+G_1G_2H_1+G_1G_2}$。",
       "solution": "【AI参考解析（原卷未附答案）】\n1. 按原图所示的嵌套反馈关系，先化简最内层 $H_2$ 负反馈环，得到 $G_2/(1+G_2H_2)$。\n2. 再化简包围 $G_1G_2$ 的 $H_1$ 负反馈环，外环输入前的等效前向传递函数为 $G_a=G_1G_2/(1+G_2H_2+G_1G_2H_1)$。\n3. 最外层为单位负反馈，因此 $C/R=G_a/(1+G_a)$，整理得 $C/R=G_1G_2/(1+G_2H_2+G_1G_2H_1+G_1G_2)$。各式中的传递函数均为 $s$ 的函数。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（801 公开节选无附答案）"
     },
     {
       "id": "Q142",
@@ -4325,7 +4608,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$K_1=\\frac{\\pi^2+\\ln^2 4}{4}\\approx2.94785$，$K_2=\\ln4\\approx1.38629$，$G_n(s)=-1$。",
       "solution": "【AI参考解析（原卷未附答案）】\n1. 按局部测速反馈包围双重积分环节的结构，参考输入对应的闭环特征方程为 $s^2+K_2s+K_1=0$，故 $\\omega_n^2=K_1$，$2\\zeta\\omega_n=K_2$。\n2. 由 $M_p=e^{-\\pi\\zeta/\\sqrt{1-\\zeta^2}}=0.25$，得 $\\zeta=-\\ln0.25/\\sqrt{\\pi^2+\\ln^20.25}=0.403713$。\n3. 由 $t_p=\\pi/(\\omega_n\\sqrt{1-\\zeta^2})=2$，得 $\\omega_n=1.71693$，于是 $K_1=\\omega_n^2=2.94785$，$K_2=2\\zeta\\omega_n=1.38629$。\n4. 扰动直接作用通道与补偿通道在双重积分环节输入端相加，其扰动输出项正比于 $[1+G_n(s)]N(s)$。令其为零，即得全补偿条件 $G_n(s)=-1$。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（801 公开节选无附答案）"
     },
     {
       "id": "Q143",
@@ -4350,7 +4635,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$e_{ss}=8.75$。",
       "solution": "【AI参考解析（原卷未附答案）】\n1. 局部负反馈子环的等效传递函数为 $G_f(s)=\\frac{1/(s+2)}{1+5/(s+2)}=\\frac{1}{s+7}$。\n2. 由给定阶跃响应的终值为 $1$，且其暂态项在 $s=0$ 处不影响零频增益，可得 $G_0(0)=1$。若由所给表达式完整反变换，也可写成 $G_0(s)=(34-0.75s)/(s^2+6s+34)$，同样有 $G_0(0)=1$。\n3. 整个开环传递函数为 $L(s)=G_0(s)/(s+7)$，故 $L(0)=1/7$。系统为零型系统，单位阶跃稳态误差为 $1/(1+L(0))=7/8$。\n4. 输入幅值为 $10$，所以 $e_{ss}=10\\times7/8=8.75$。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（801 公开节选无附答案）"
     },
     {
       "id": "Q144",
@@ -4375,7 +4662,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "根轨迹实轴段为 $[-20,-2]$，汇合、分离点为 $s=-8$ 与 $s=-5$；按闭环极点均为负实数的无超调判据，$12.5\\le K\\le12.8$。",
       "solution": "【AI参考解析（原卷未附答案）】\n1. 写成零极点形式 $G(s)H(s)=10K(s+2)/[s^2(s+20)]$。开环极点为 $0,0,-20$，零点为 $-2$；有三条根轨迹分支，两条渐近线的倾角为 $\\pm90^\\circ$，渐近线实轴交点为 $(-20+2)/2=-9$。\n2. 由实轴右侧零极点总数为奇数，实轴根轨迹位于 $[-20,-2]$。两条起始于原点的分支先进入复平面，另一分支由 $-20$ 沿实轴趋向零点 $-2$。\n3. 闭环特征方程为 $0.05s^3+s^2+0.5Ks+K=0$，即 $K=-s^2(0.05s+1)/(0.5s+1)$。令 $dK/ds=0$，得 $s^2+13s+40=0$，所以 $s=-8,-5$。\n4. $s=-8$ 对应 $K=12.8$，$s=-5$ 对应 $K=12.5$。当 $12.5<K<12.8$ 时有三个负实闭环极点；端点分别出现二重极点 $-5$ 或 $-8$，对应临界阻尼情形。因此按根轨迹题常用的无超调判据，$12.5\\le K\\le12.8$。Routh 判据还表明 $K>0$ 时闭环均稳定。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（801 公开节选无附答案）"
     },
     {
       "id": "Q145",
@@ -4400,7 +4689,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$G(s)=K\\frac{1+s/\\omega_1}{s^2(1+s/\\omega_2)(1+s/\\omega_3)}$，$K=\\frac{\\omega_c^2\\sqrt{1+(\\omega_c/\\omega_2)^2}\\sqrt{1+(\\omega_c/\\omega_3)^2}}{\\sqrt{1+(\\omega_c/\\omega_1)^2}}\\approx\\omega_1\\omega_c$；给定参数下 $\\gamma\\approx20.28^\\circ$，闭环稳定。",
       "solution": "【AI参考解析（原卷未附答案）】\n1. 低频 $-40\\,\\mathrm{dB/dec}$ 表明有两个积分环节；在 $\\omega_1$ 处斜率增加 $20\\,\\mathrm{dB/dec}$，对应一阶零点；在 $\\omega_2,\\omega_3$ 处斜率各减少 $20\\,\\mathrm{dB/dec}$，各对应一个一阶极点。最小相位性决定了各因子的正时间常数形式。\n2. 由 $|G(j\\omega_c)|=1$ 得 $K=\\omega_c^2\\sqrt{1+(\\omega_c/\\omega_2)^2}\\sqrt{1+(\\omega_c/\\omega_3)^2}/\\sqrt{1+(\\omega_c/\\omega_1)^2}$；在 $\\omega_1\\ll\\omega_c\\ll\\omega_2,\\omega_3$ 时，$K\\approx\\omega_1\\omega_c$。\n3. 开环相角为 $-180^\\circ+\\arctan(\\omega/\\omega_1)-\\arctan(\\omega/\\omega_2)-\\arctan(\\omega/\\omega_3)$，故 $\\gamma=\\arctan(\\omega_c/\\omega_1)-\\arctan(\\omega_c/\\omega_2)-\\arctan(\\omega_c/\\omega_3)$。\n4. 代入给定比值，$\\gamma=\\arctan100-\\arctan2-\\arctan0.1\\approx20.28^\\circ>0$，且开环无右半平面极点，闭环稳定。正频率 Nyquist 曲线从负实轴方向的无远处开始，先位于第三象限附近，随后穿过负实轴，最后以 $-270^\\circ$ 方向趋于原点；其增益穿越发生在负实轴穿越之前，不形成对 $(-1,j0)$ 的不稳定包围。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（801 公开节选无附答案）"
     },
     {
       "id": "Q146",
@@ -4425,7 +4716,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$K_p\\approx0.06039$，$K_I\\approx1.38347$。",
       "solution": "【AI参考解析（原卷未附答案）】\n1. 原闭环可写为 $\\Phi_0(s)=\\omega_n^2/(s^2+2\\zeta\\omega_ns+\\omega_n^2)$。由 $M_p=0.372$ 得 $\\zeta\\approx0.300242$；由 $t_p=0.00553$ 得 $\\omega_n\\approx595.578$，故 $2\\zeta\\omega_n=a\\approx357.635$。\n2. 对应单位负反馈原开环为 $G_0(s)=\\omega_n^2/[s(s+a)]$。PI 控制器写成 $G_c(s)=K_I[1+(K_p/K_I)s]/s$。\n3. 在 $\\omega_c$ 处，总相角为 $-180^\\circ-\\arctan(\\omega_c/a)+\\arctan(K_p\\omega_c/K_I)$。令相角裕度为 $60^\\circ$，即总相角为 $-120^\\circ$，得 $K_p\\omega_c/K_I=\\tan[60^\\circ+\\arctan(\\omega_c/a)]=2.74144$。\n4. 再由 $|G_c(j\\omega_c)G_0(j\\omega_c)|=1$，有 $K_I=\\omega_c^2\\sqrt{\\omega_c^2+a^2}/[\\omega_n^2\\sqrt{1+2.74144^2}]=1.38347$，进而 $K_p=2.74144K_I/\\omega_c=0.0603936$。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（801 公开节选无附答案）"
     },
     {
       "id": "Q147",
@@ -4450,7 +4743,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$D(z)=\\frac{(1-0.25z^{-1})(1-0.00133z^{-1})}{1.015(1+0.15z^{-1})(1+0.507389z^{-1})}$，闭环在两拍后无稳态误差。",
       "solution": "【AI参考解析（原卷未附答案）】\n1. 对象有一拍延迟，并含单位圆外零点 $z=-1.03$。最少拍闭环传递函数必须保留该零点，故取 $\\Phi(z)=Cz^{-1}(1+1.03z^{-1})$。\n2. 单位阶跃稳态误差为零要求 $\\Phi(1)=1$，所以 $C=1/2.03$，即 $\\Phi(z)=z^{-1}(1+1.03z^{-1})/2.03$。\n3. 误差传递函数为 $\\Phi_e(z)=1-\\Phi(z)=(1-z^{-1})(1+0.507389z^{-1})$。因此输出第一拍为 $1/2.03\\approx0.492611$，第二拍起为 $1$。\n4. 由 $D(z)=\\Phi(z)/[G(z)\\Phi_e(z)]$，代入并约去公共因子，即得 $D(z)=(1-0.25z^{-1})(1-0.00133z^{-1})/[1.015(1+0.15z^{-1})(1+0.507389z^{-1})]$。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（801 公开节选无附答案）"
     },
     {
       "id": "Q148",
@@ -4475,7 +4770,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "存在稳定自激振荡，$\\omega=2\\,\\mathrm{rad·s^{-1}}$，$A=\\frac{3.2}{\\pi}\\approx1.01859$。",
       "solution": "【AI参考解析（原卷未附答案）】\n1. 饱和环节输出与输入同号，后接理想继电器后，整个串联非线性环节仍等价于输出 $\\pm1$ 的理想继电器，其描述函数为 $N(A)=4/(\\pi A)$。\n2. 先消去外环单位反馈，含描述函数的等效特征方程为 $s^2(s+1)+4s+3.2N(A)=0$，即 $s^3+s^2+4s+3.2N(A)=0$。\n3. 令 $s=j\\omega$，虚部给出 $-\\omega^3+4\\omega=0$，非零解为 $\\omega=2$；实部给出 $-\\omega^2+3.2N(A)=0$，故 $N(A)=4/3.2=1.25$。\n4. 由 $4/(\\pi A)=1.25$ 得 $A=4/(1.25\\pi)=3.2/\\pi\\approx1.01859$。线性化等效三次多项式的 Routh 稳定条件为 $4>3.2N(A)$。小振幅时 $N(A)$ 较大、运动不稳定，大振幅时 $N(A)$ 较小、运动稳定，因此该交点对应稳定极限环。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（801 公开节选无附答案）"
     },
     {
       "id": "Q149",
@@ -4500,7 +4797,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$A=\\begin{bmatrix}0&1&0\\\\0&0&1\\\\-6&-11&-6\\end{bmatrix},B=\\begin{bmatrix}0\\\\0\\\\1\\end{bmatrix},C=\\begin{bmatrix}9&6&1\\\\2&3&1\\end{bmatrix},D=\\begin{bmatrix}0\\\\1\\end{bmatrix}$。",
       "solution": "【AI参考解析（原卷未附答案）】\n1. 将第二项分为直通项与严格真分项：$(s+4)/(s+3)=1+1/(s+3)$。公共分母为 $d(s)=(s+1)(s+2)(s+3)=s^3+6s^2+11s+6$。\n2. 严格真分部分写成 $[\\begin{matrix}(s+3)^2&(s+1)(s+2)\\end{matrix}]^T/d(s)$，两行的分子分别为 $s^2+6s+9$ 与 $s^2+3s+2$。\n3. 采用能控伴型 $A=\\begin{bmatrix}0&1&0\\\\0&0&1\\\\-6&-11&-6\\end{bmatrix}$、$B=[0,0,1]^T$，则 $(sI-A)^{-1}B=[1,s,s^2]^T/d(s)$。\n4. 按分子常数项、一次项、二次项系数排列，得到 $C=\\begin{bmatrix}9&6&1\\\\2&3&1\\end{bmatrix}$，$D=[0,1]^T$。该实现为三维能控标准型实现，且两输出不存在可同时约去的公共因子。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（801 公开节选无附答案）"
     },
     {
       "id": "Q150",
@@ -4525,7 +4824,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$\\dot w=\\begin{bmatrix}2&-2\\\\1&0\\end{bmatrix}w+\\begin{bmatrix}3\\\\11\\end{bmatrix}y+\\begin{bmatrix}0\\\\7\\end{bmatrix}u$；$\\hat x_1=y,\\hat x_2=w_1+2y,\\hat x_3=w_2+3y$。",
       "solution": "【AI参考解析（原卷未附答案）】\n1. 因 $y=x_1$，只需估计 $z=[x_2,x_3]^T$。有 $\\dot z=A_{22}z+A_{21}y+B_2u$，其中 $A_{22}=\\begin{bmatrix}2&0\\\\1&3\\end{bmatrix}$，$A_{21}=[1,0]^T$，$B_2=[0,7]^T$，且 $\\dot y+3y=[0,1]z$。\n2. 设观测增益 $L=[l_1,l_2]^T$，误差矩阵为 $F=A_{22}-L[0,1]=\\begin{bmatrix}2&-l_1\\\\1&3-l_2\\end{bmatrix}$。期望特征多项式为 $(s+1-j)(s+1+j)=s^2+2s+2$。\n3. 比较迹与行列式，得 $l_2=3,l_1=2$，故 $L=[2,3]^T$，$F=\\begin{bmatrix}2&-2\\\\1&0\\end{bmatrix}$。\n4. 为避免直接使用 $\\dot y$，令 $w=\\hat z-Ly$，则 $\\dot w=Fw+(FL+A_{21}+3L)y+B_2u=Fw+[3,11]^Ty+[0,7]^Tu$。最后由 $\\hat z=w+Ly$ 得所列状态估计式。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（801 公开节选无附答案）"
     },
     {
       "id": "Q151",
@@ -4550,7 +4851,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$\\displaystyle \\frac{Y(s)}{U_i(s)}=\\frac{k_1k_f}{(L_1s+R_1)(Ms^2+bs+k)+k_f(k_1\\eta+k_es)}$。",
       "solution": "【AI参考解析（原卷未附答案）】\n1. 测量环节为 $H(s)=\\eta$，其输出 $\\eta y$ 与输入电压 $u_i$ 比较，误差电压经增益 $k_1$ 放大后加到线圈。\n2. 线圈电压方程为 $L_1\\frac{di}{dt}+R_1i=k_1(u_i-\\eta y)-k_e\\dot y$。机械方程为 $M\\ddot y+b\\dot y+ky=k_fi$。\n3. 零初始条件下，前两式分别变为 $(L_1s+R_1)I=k_1U_i-(k_1\\eta+k_es)Y$ 与 $(Ms^2+bs+k)Y=k_fI$。\n4. 方框图依次为比较点、增益 $k_1$、电气环节 $1/(L_1s+R_1)$、力增益 $k_f$、机械环节 $1/(Ms^2+bs+k)$；反电动势以 $k_es$ 反馈到电气求和点，位移以 $\\eta$ 反馈到输入比较点。消去 $I(s)$ 即得所列闭环传递函数。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（801 公开节选无附答案）"
     },
     {
       "id": "Q152",
@@ -4575,7 +4878,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$\\displaystyle K_d=\\frac{1-K_2}{K_1}$。",
       "solution": "【AI参考解析（原卷未附答案）】\n1. 记 $P(s)=K_1/[s(T_1s+1)]$，$F(s)=K_ds/(\\tau s+1)$，$Q(s)=K_2/(T_2s+1)$。由方框图得 $Y=PK_sE+PFR+QN$，$E=R-Y$。\n2. 整理得 $E=[(1-PF)R-QN]/(1+PK_s)$。\n3. 对斜坡输入，$R=N=B/s^2$。利用 $P(s)$ 在低频含一个积分环节，而 $P(0)F(0)$ 的乘积极限为 $K_1K_d$，有 $e_{ss}=\\lim_{s\\to0}sE(s)=B(1-K_1K_d-K_2)/(K_1K_s)$。\n4. 令分子为零，得到 $1-K_1K_d-K_2=0$，所以 $K_d=(1-K_2)/K_1$。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（801 公开节选无附答案）"
     },
     {
       "id": "Q153",
@@ -4600,7 +4905,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "临界稳定增益为 $k=52$，虚轴交点为 $s=\\pm j\\sqrt{10}$。",
       "solution": "【AI参考解析（原卷未附答案）】\n1. 开环极点为 $-4,-1\\pm j$，无零点。三条渐近线角度为 $60^\\circ,180^\\circ,300^\\circ$，实轴交点为 $(-4-1-1)/3=-2$。实轴根轨迹只有 $(-\\infty,-4]$。\n2. 上半平面复极点 $-1+j$ 的出射角为 $-108.435^\\circ$，下半平面极点出射角为其共轭。实轴分支由 $-4$ 趋向负无穷，两条复极点分支穿过虚轴后趋向另外两条渐近线。\n3. 特征方程为 $(s+4)(s^2+2s+2)+k=s^3+6s^2+10s+8+k=0$。\n4. 三阶 Routh 稳定条件为 $k>0$ 且 $6\\times10>8+k$，即 $0<k<52$。故临界值 $k=52$；辅助方程 $6s^2+60=0$ 给出 $s=\\pm j\\sqrt{10}$。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（801 公开节选无附答案）"
     },
     {
       "id": "Q154",
@@ -4625,7 +4932,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "闭环不稳定，有 $2$ 个右半平面闭环极点。",
       "solution": "【AI参考解析（原卷未附答案）】\n1. 开环极点为 $0,-1,\\pm j\\sqrt7$，没有右半平面极点，但存在虚轴极点。Nyquist 路径应在 $s=0$ 与 $s=\\pm j\\sqrt7$ 处作小半圆绕行，并计及相应的大圆弧映射。\n2. 按修正 Nyquist 判据计数，闭环右半平面极点数为 $Z=2$，即系统不稳定；该计数对应曲线对临界点 $(-1,j0)$ 的两次顺时针包围。\n3. 可用特征多项式复核：$D(s)=s(s+1)(s^2+7)+8=s^4+s^3+7s^2+7s+8$。Routh 表的 $s^2$ 行首元为零；以 $\\varepsilon$ 替代后，首列符号为 $+,+,+,-,+$，有两次符号改变，故确有两个右半平面根。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（801 公开节选无附答案）"
     },
     {
       "id": "Q155",
@@ -4650,7 +4959,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$k\\approx485.682$，$a\\approx26.5435$；$t_s\\approx0.30139\\,\\mathrm{s}$，$\\omega_b\\approx25.2403\\,\\mathrm{rad·s^{-1}}$。",
       "solution": "【AI参考解析（原卷未附答案）】\n1. 闭环传递函数为 $\\Phi(s)=k/(s^2+as+k)$，故 $\\omega_n=\\sqrt k$，$a=2\\zeta\\omega_n$。\n2. 二阶系统谐振峰值满足 $M_r=1/[2\\zeta\\sqrt{1-\\zeta^2}]$。代入 $M_r=1.04$ 并取存在谐振峰所要求的 $\\zeta<1/\\sqrt2$，得 $\\zeta=0.602217$。\n3. 由 $\\omega_r=\\omega_n\\sqrt{1-2\\zeta^2}=11.55$，得 $\\omega_n=22.0382$，故 $k=\\omega_n^2=485.682$，$a=2\\zeta\\omega_n=26.5435$。\n4. 按 $2\\%$ 误差带，$t_s\\approx4/(\\zeta\\omega_n)=0.301391\\,\\mathrm{s}$。带宽满足 $|\\Phi(j\\omega_b)|=1/\\sqrt2$，所以 $\\omega_b=\\omega_n\\sqrt{1-2\\zeta^2+\\sqrt{2-4\\zeta^2+4\\zeta^4}}=25.2403\\,\\mathrm{rad·s^{-1}}$。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（801 公开节选无附答案）"
     },
     {
       "id": "Q156",
@@ -4675,7 +4986,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "一种满足全部指标的校正为 $G_c(s)=\\frac{30(0.1s+1)(0.2s+1)}{(1+0.0178885s)^2}$，此时 $\\omega_c=25\\,\\mathrm{rad·s^{-1}}$，$\\gamma\\approx41.81^\\circ$。",
       "solution": "【AI参考解析（原卷未附答案）】\n1. 采用零极点对消并配双一阶滤波的串联校正 $G_c(s)=30(0.1s+1)(0.2s+1)/(\\tau s+1)^2$，其分子、分母同阶，物理上可实现。\n2. 校正后开环为 $L(s)=30/[s(\\tau s+1)^2]$，所以 $K_v=\\lim_{s\\to0}sL(s)=30$。\n3. 取 $\\omega_c=25$，并令 $\\tau\\omega_c=1/\\sqrt5$，则 $\\tau=1/(25\\sqrt5)=0.0178885$。此时 $|L(j25)|=30/[25(1+1/5)]=1$。\n4. 相角裕度为 $\\gamma=90^\\circ-2\\arctan(1/\\sqrt5)=41.8103^\\circ>40^\\circ$，且 $\\omega_c=25$ 满足下限要求。因此该校正满足全部给定指标。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（801 公开节选无附答案）"
     },
     {
       "id": "Q157",
@@ -4700,7 +5013,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "原设计不正确；$D(z)=\\frac{(1-0.2z^{-1})(1-0.01z^{-1})}{2.1(1+0.05z^{-1})(1+0.523810z^{-1})}$。",
       "solution": "【AI参考解析（原卷未附答案）】\n1. 对象含一拍延迟和单位圆外零点 $z=-1.1$。最少拍闭环应取 $\\Phi(z)=Cz^{-1}(1+1.1z^{-1})$，由 $\\Phi(1)=1$ 得 $C=1/2.1$。\n2. 因而 $\\Phi_e(z)=1-\\Phi(z)=(1-z^{-1})(1+0.523810z^{-1})$，两拍后误差为零。\n3. 由 $D=\\Phi/(G_d\\Phi_e)$ 得 $D(z)=(1-0.2z^{-1})(1-0.01z^{-1})/[2.1(1+0.05z^{-1})(1+0.523810z^{-1})]$。\n4. 题给差分方程对应 $D_g(z)=(1-0.21z^{-1}+0.002z^{-2})/(1+0.05z^{-2})$。虽然其分子恰为 $(1-0.2z^{-1})(1-0.01z^{-1})$，但分母和增益均不符合最少拍条件，故原设计不正确。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（801 公开节选无附答案）"
     },
     {
       "id": "Q158",
@@ -4725,7 +5040,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "存在自激振荡，$\\omega=1\\,\\mathrm{rad·s^{-1}}$，$k=\\frac{\\pi}{2}$。",
       "solution": "【AI参考解析（原卷未附答案）】\n1. $G(j\\omega)$ 的相角为 $-90^\\circ-\\arctan\\omega$。交点相角为 $-135^\\circ$，故 $\\arctan\\omega=45^\\circ$，得到 $\\omega=1$。\n2. 此时 $G(j1)=k/[j(1+j)]=-k/2-jk/2$。\n3. 由描述函数计算负倒描述函数的虚部：$\\operatorname{Im}[-1/N(A)]=-\\pi h/(4M)$。题图给出其值为 $-\\pi/4$，故 $h=M$。\n4. 交点虚部相等要求 $-k/2=-\\pi/4$，所以 $k=\\pi/2$。交点实部也一致，因此存在自激振荡。进一步可得交点振幅满足 $A=M\\sqrt{17}/4$。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（801 公开节选无附答案）"
     },
     {
       "id": "Q159",
@@ -4750,7 +5067,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "原系统不完全能观，能观性矩阵秩为 $2$；一个完全能观子系统为 $A_o=\\begin{bmatrix}0&1\\\\-2&-2\\end{bmatrix},B_o=\\begin{bmatrix}0\\\\1\\end{bmatrix},C_o=\\begin{bmatrix}1&0\\end{bmatrix}$。",
       "solution": "【AI参考解析（原卷未附答案）】\n1. 能观性矩阵为 $\\mathcal O=[C;CA;CA^2]=\\begin{bmatrix}1&1&0\\\\0&1&1\\\\-2&-4&-2\\end{bmatrix}$，其行列式为零且秩为 $2$，故原系统不完全能观。\n2. 不能观子空间由 $\\mathcal Ov=0$ 得 $v=[1,-1,1]^T$，且 $Av=-v$，对应不能观模态 $e^{-t}$。\n3. 系统特征多项式为 $(s+1)(s^2+2s+2)$，输入到输出的传递函数为 $(s+1)/[(s+1)(s^2+2s+2)]=1/(s^2+2s+2)$。\n4. 去掉不能观模态后，取上述二阶实现。其能观性矩阵 $[C_o;C_oA_o]=I_2$，秩为 $2$，故状态完全能观。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（801 公开节选无附答案）"
     },
     {
       "id": "Q160",
@@ -4775,7 +5094,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "平衡点 $(0,0,0)$ 渐近稳定。",
       "solution": "【AI参考解析（原卷未附答案）】\n1. 原点显然是平衡点。线性化特征方程为 $\\lambda(\\lambda^2+11/3)=0$，存在零特征值和一对纯虚特征值，因此不能仅凭线性化得出结论。\n2. 取正定函数 $V=2x_1^2+3x_2^2+x_3^2$。沿轨迹求导并合并交叉项，得 $\\dot V=-2x_3^4\\le0$。\n3. 在 $\\dot V=0$ 的集合上有 $x_3=0$。若该集合中的轨迹保持不变，则必须有 $-2x_1^2+3x_2=0$，即 $x_2=2x_1^2/3$；同时由 $x_3\\equiv0$ 及前两式的一致性条件可得 $x_1=0$，继而 $x_2=0$。\n4. 最大不变集仅含原点。由 Lyapunov 稳定性定理和 LaSalle 不变性原理，原点渐近稳定，但不是指数稳定。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（801 公开节选无附答案）"
     },
     {
       "id": "Q161",
@@ -4800,7 +5121,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "令 $Z_{C_k}=1/(sC_k)$，$Z_b=Z_{C_2}\\parallel(R_3+Z_{C_3})$，$Z_a=Z_{C_1}\\parallel(R_2+Z_b)$，则 $\\frac{U_1}{U_i}=\\frac{Z_a}{R_1+Z_a}$，$\\frac{U_2}{U_i}=\\frac{Z_a}{R_1+Z_a}\\frac{Z_b}{R_2+Z_b}$，$\\frac{U_3}{U_i}=\\frac{Z_a}{R_1+Z_a}\\frac{Z_b}{R_2+Z_b}\\frac{Z_{C_3}}{R_3+Z_{C_3}}$。",
       "solution": "【AI参考解析（原卷未附答案）】\n1. 按原图的三节串联电阻、节点电容接地结构，从输出端向输入端逐级合并阻抗，可避免直接展开大型节点方程。\n2. 节点 $U_2$ 后方的等效阻抗为 $Z_b=Z_{C_2}\\parallel(R_3+Z_{C_3})$；节点 $U_1$ 对地的等效阻抗为 $Z_a=Z_{C_1}\\parallel(R_2+Z_b)$。\n3. 输入电阻 $R_1$ 与 $Z_a$ 构成第一组分压，故 $U_1/U_i=Z_a/(R_1+Z_a)$。\n4. $R_2$ 与 $Z_b$ 构成第二组分压，$R_3$ 与 $Z_{C_3}$ 构成第三组分压，分别乘以 $U_2/U_1=Z_b/(R_2+Z_b)$ 和 $U_3/U_2=1/(1+sR_3C_3)$，即得三个所求传递函数。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（801 公开节选无附答案）"
     },
     {
       "id": "Q162",
@@ -4825,7 +5148,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$e_{ss,n}=-\\frac{1}{K_1K_4(K_c+1/K_3)}$；按题干所述两并联支路均由误差驱动，不存在使斜坡输入稳态误差为零的有限常数 $K_c$。",
       "solution": "【AI参考解析（原卷未附答案）】\n1. 局部负反馈环的等效传递函数为 $(K_2/s)/(1+K_2K_3/s)=K_2/(s+K_2K_3)$。\n2. 因而前向等效传递函数为 $Q(s)=K_1K_4[K_c+K_2/(s+K_2K_3)]/[s(Ts+1)]$，并定义 $K_v=\\lim_{s\\to0}sQ(s)=K_1K_4(K_c+1/K_3)$。\n3. 输出扰动满足 $C_n=N/(1+Q)$，相应误差 $E_n=-N/(1+Q)$。当 $n(t)=t$ 时 $N=1/s^2$，故 $e_{ss,n}=\\lim_{s\\to0}sE_n=-1/K_v$。\n4. 对 $r(t)=t$，同理 $e_{ss,r}=1/K_v$。由于 $Q(s)$ 对任何有限常数 $K_c$ 均只有一个积分环节，$K_v$ 有限，所以不存在使 $e_{ss,r}=0$ 的有限常数 $K_c$；只有理想极限 $K_v\\to\\infty$ 才能使误差趋零。若原图中的 $K_c$ 实际是独立输入前馈而非误差并联支路，则必须按该不同连接关系另列方程。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（801 公开节选无附答案）"
     },
     {
       "id": "Q163",
@@ -4850,7 +5175,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "稳定范围为 $0<a<1$；按闭环极点均为负实数的无超调判据，$0<a\\le\\frac{2}{27}$。",
       "solution": "【AI参考解析（原卷未附答案）】\n1. 闭环特征方程为 $s^3+s^2+0.25s+0.25a=0$，可写为 $1+a\\frac{0.25}{s(s+0.5)^2}=0$。因此参数根轨迹的等效开环极点为 $0,-0.5,-0.5$，无零点。\n2. 三条渐近线角度为 $60^\\circ,180^\\circ,300^\\circ$，实轴交点为 $-1/3$。实轴根轨迹位于 $(-\\infty,-0.5]$ 与 $[-0.5,0]$。\n3. Routh 判据给出 $a>0$ 且 $0.25>0.25a$，故稳定范围为 $0<a<1$。当 $a=1$ 时，虚轴极点为 $\\pm j0.5$。\n4. 重根条件同时要求 $3s^2+2s+0.25=0$，得 $s=-1/6,-1/2$。其中 $a=-4s(s+0.5)^2$，在 $s=-1/6$ 时 $a=2/27$。当 $0<a<2/27$ 时三个闭环极点均为不同负实数；$a=2/27$ 时为 $-1/6,-1/6,-2/3$；继续增大 $a$ 则出现共轭复极点。因此无超调范围为 $0<a\\le2/27$。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（801 公开节选无附答案）"
     },
     {
       "id": "Q164",
@@ -4875,7 +5202,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$\\sigma\\%\\approx44.434\\%$，$\\omega_b\\approx14.8451\\,\\mathrm{rad·s^{-1}}$。",
       "solution": "【AI参考解析（原卷未附答案）】\n1. 闭环传递函数为 $\\Phi(s)=K/(Ts^2+s+K)$。已知输入频率为 $10$，输出相对输入的相移为 $-90^\\circ$，所以 $K-T10^2=0$，即 $K=100T$。\n2. 此时 $\\Phi(j10)=K/(j10)=-j10T$。幅值为 $B/A=2$，故 $10T=2$，得到 $T=0.2$、$K=20$。\n3. 标准化得 $\\Phi(s)=100/(s^2+5s+100)$，所以 $\\omega_n=10$、$\\zeta=0.25$。\n4. 超调量为 $\\sigma\\%=100e^{-\\pi\\zeta/\\sqrt{1-\\zeta^2}}=44.434\\%$。由 $|\\Phi(j\\omega_b)|=1/\\sqrt2$ 得 $\\omega_b=\\omega_n\\sqrt{1-2\\zeta^2+\\sqrt{2-4\\zeta^2+4\\zeta^4}}=14.8451\\,\\mathrm{rad·s^{-1}}$。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（801 公开节选无附答案）"
     },
     {
       "id": "Q165",
@@ -4900,7 +5229,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$G_0(s)=\\frac{1.08724}{s(1+s/2)(1+s)}$，$\\omega_c=0.792287$；$K_c=0.469882$，$\\tau=3.18614$。",
       "solution": "【AI参考解析（原卷未附答案）】\n1. 最小相位性给出 $G_0(s)=K/[s(1+s/2)(1+s)]$。相角裕度为 $30^\\circ$ 时，在剪切频率处 $\\arctan(\\omega_c/2)+\\arctan\\omega_c=60^\\circ$。\n2. 利用正切加法公式，得 $\\sqrt3(1-\\omega_c^2/2)=3\\omega_c/2$，取正根得 $\\omega_c=(\\sqrt{33}-3)/(2\\sqrt3)=0.792287$。由 $|G_0(j\\omega_c)|=1$ 得 $K=\\omega_c\\sqrt{1+\\omega_c^2/4}\\sqrt{1+\\omega_c^2}=1.08724$。\n3. 原相角裕度提高 $30^\\circ$，校正环节在 $\\omega_c$ 处应提供相角 $\\arctan(\\tau\\omega_c)-\\arctan\\omega_c=30^\\circ$，故 $\\tau=\\tan[30^\\circ+\\arctan\\omega_c]/\\omega_c=3.18614$。\n4. 为不改变剪切频率，校正环节在该频率的幅值必须为 $1$，即 $K_c\\sqrt{1+(\\tau\\omega_c)^2}/\\sqrt{1+\\omega_c^2}=1$，所以 $K_c=0.469882$。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（801 公开节选无附答案）"
     },
     {
       "id": "Q166",
@@ -4925,7 +5256,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$K=10$ 时闭环稳定；$K=1$ 时闭环不稳定，有两个正实部闭环极点。",
       "solution": "【AI参考解析（原卷未附答案）】\n1. 开环有一个右半平面极点 $s=5$，另有积分环节，Nyquist 路径需绕过原点。正频率曲线可写成 $G(j\\omega)H(j\\omega)=-8K/(\\omega^2+25)+jK(15-\\omega^2)/[\\omega(\\omega^2+25)]$。\n2. 曲线从虚部 $+\\infty$、实部 $-8K/25$ 附近出发，在 $\\omega=\\sqrt{15}$ 处穿过负实轴，交点为 $-K/5$，随后从下半平面方向趋于原点。负频率曲线与其关于实轴对称。\n3. 闭环特征方程为 $s^2+(K-5)s+3K=0$。稳定充要条件为 $K>5$，这也与开环右半平面极点数 $P=1$ 所要求的一次逆时针包围相一致。\n4. 当 $K=10$ 时，负实轴交点为 $-2$，闭环稳定；当 $K=1$ 时，特征多项式为 $s^2-4s+3=(s-1)(s-3)$，故不稳定且有两个正实部极点 $1,3$。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（801 公开节选无附答案）"
     },
     {
       "id": "Q167",
@@ -4950,7 +5283,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$D(z)=\\frac{1+0.5z^{-1}}{4(1+0.92z^{-1})(1+0.75z^{-1})}$；输出两拍后达到稳态，但存在衰减的样点间波纹。",
       "solution": "【AI参考解析（原卷未附答案）】\n1. 写成 $z^{-1}$ 形式：$G_d(z)=z^{-1}(1+0.92z^{-1})(1+3z^{-1})/[(1-z^{-1})(1+0.5z^{-1})]$。对象有一拍延迟，非最小相位零点为 $-3$。\n2. 最少拍闭环取 $\\Phi(z)=Cz^{-1}(1+3z^{-1})$。由 $\\Phi(1)=1$ 得 $C=1/4$，故 $\\Phi_e(z)=1-\\Phi(z)=(1-z^{-1})(1+0.75z^{-1})$。\n3. 由 $D=\\Phi/(G_d\\Phi_e)$ 得 $D(z)=(1+0.5z^{-1})/[4(1+0.92z^{-1})(1+0.75z^{-1})]$。输出序列为 $y(0)=0,y(1)=0.25,y(k)=1\\ (k\\ge2)$。\n4. 单位阶跃下控制量为 $U(z)=(1+0.5z^{-1})/[4(1+0.92z^{-1})]$，不是有限项多项式，含衰减交变模态 $(-0.92)^k$。因此采样点输出虽有限拍稳定，仍存在衰减的样点间波纹。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（801 公开节选无附答案）"
     },
     {
       "id": "Q168",
@@ -4975,7 +5310,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "系统无极限环，稳态误差的最小值为 $|e_{ss}|_{\\min}=1$。",
       "solution": "【AI参考解析（原卷未附答案）】\n1. 令饱和输出为 $u=\\operatorname{sat}(e)$，线性对象满足 $\\ddot c+\\dot c=5u$。由 $e=r-c$、$\\dot r=5$、$\\ddot r=0$，得误差方程 $\\ddot e+\\dot e+5\\operatorname{sat}(e)=5$。\n2. 在线性区 $|e|<1$，方程为 $\\ddot e+\\dot e+5e=5$，平衡点是 $e=1$，特征根为 $(-1\\pm j\\sqrt{19})/2$，呈稳定焦点特性。\n3. 在正饱和区 $e\\ge1$，方程为 $\\ddot e+\\dot e=0$，轨迹满足 $e+\\dot e=\\text{常数}$；在负饱和区 $e\\le-1$，方程为 $\\ddot e+\\dot e=10$。由初始条件可得负饱和段 $e(t)=-13+10t+10e^{-t}$、$\\dot e(t)=10(1-e^{-t})$，轨迹向误差增大的方向运动并进入后续区域，不形成闭合极限环。\n4. 若斜坡跟踪达到常值稳态误差，则 $\\dot e=\\ddot e=0$，故 $5\\operatorname{sat}(e_{ss})=5$。这要求 $e_{ss}\\ge1$，其最小值为 $1$。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（801 公开节选无附答案）"
     },
     {
       "id": "Q169",
@@ -5000,7 +5337,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$0<a<\\frac{1}{2}$。",
       "solution": "【AI参考解析（原卷未附答案）】\n1. 当 $0<a<1/2$ 时，取 $P=\\operatorname{diag}[(1-4a^2)/2,\\ 3/4+a^2,\\ 1]$，显然 $P>0$，并取离散 Lyapunov 函数 $V(k)=x^T(k)Px(k)$。\n2. 直接计算得 $A^TPA-P=\\operatorname{diag}[-(1-4a^2)/2,\\ a^2-1/4,\\ a^2-1/4]$。因此 $\\Delta V=x^T(A^TPA-P)x=-x^TQx$，其中 $Q=\\operatorname{diag}[(1-4a^2)/2,\\ 1/4-a^2,\\ 1/4-a^2]>0$。\n3. 故 $V>0$ 且 $\\Delta V<0$，平衡点渐近稳定。\n4. 必要性可由特征方程 $\\lambda(\\lambda^2-2a)=0$ 验证，特征值为 $0,\\pm\\sqrt{2a}$。要求全部位于单位圆内，恰为 $0<a<1/2$。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（801 公开节选无附答案）"
     },
     {
       "id": "Q170",
@@ -5025,7 +5364,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$\\dot z=\\begin{bmatrix}0&0&-3\\\\1&0&-2\\\\0&1&4\\end{bmatrix}z+\\begin{bmatrix}0\\\\0\\\\3\\end{bmatrix}u$；$\\dot w=\\begin{bmatrix}0&-18\\\\1&-6\\end{bmatrix}w+\\begin{bmatrix}-183\\\\-44\\end{bmatrix}y-\\begin{bmatrix}54\\\\18\\end{bmatrix}u$，$\\hat x_1=w_1+18y,\\hat x_2=w_2+6y,\\hat x_3=w_2-2w_1-29y$。",
       "solution": "【AI参考解析（原卷未附答案）】\n1. 取 $z=Tx$，$T=\\begin{bmatrix}1&0&0\\\\0&1&0\\\\2&-1&1\\end{bmatrix}$，则 $z_3=2x_1-x_2+x_3=y$，且 $T^{-1}=\\begin{bmatrix}1&0&0\\\\0&1&0\\\\-2&1&1\\end{bmatrix}$。\n2. 由 $\\bar A=TAT^{-1}$、$\\bar B=TB$、$\\bar C=CT^{-1}$，得 $\\bar A=\\begin{bmatrix}0&0&-3\\\\1&0&-2\\\\0&1&4\\end{bmatrix}$，$\\bar B=[0,0,3]^T$，$\\bar C=[0,0,1]$。\n3. 待估计状态为 $z_a=[z_1,z_2]^T$，有 $\\dot z_a=\\begin{bmatrix}0&0\\\\1&0\\end{bmatrix}z_a+[-3,-2]^Ty$，以及 $\\dot y-4y-3u=[0,1]z_a$。设 $L=[l_1,l_2]^T$，误差矩阵为 $F=\\begin{bmatrix}0&-l_1\\\\1&-l_2\\end{bmatrix}$。期望特征多项式为 $s^2+6s+18$，故 $L=[18,6]^T$。\n4. 令 $w=\\hat z_a-Ly$ 消除输出微分，得所列观测器方程。由 $x_1=z_1,x_2=z_2,x_3=z_3-2z_1+z_2$ 及 $z_3=y$，即得三个状态估计式。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（801 公开节选无附答案）"
     },
     {
       "id": "Q171",
@@ -5050,7 +5391,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$T=0.5$ 时，$G_d(z)=\\frac{z^{-1}(0.106531+0.0902041z^{-1})}{(1-z^{-1})(1-0.606531z^{-1})}$；$T=0.7$ 时，$G_d(z)=\\frac{z^{-1}(0.196585+0.155805z^{-1})}{(1-z^{-1})(1-0.496585z^{-1})}$。",
       "solution": "【AI参考解析（原卷未附答案）】\n1. 先求无纯滞后对象 $1/[s(s+1)]$ 的 ZOH 等效。其阶跃响应为 $h(t)=t-1+e^{-t}$，利用 $G_{ZOH}(z)=(1-z^{-1})\\mathcal Z\\{h(kT)\\}$。\n2. 整理得 $G_{ZOH}(z)=[(T-1+a)z^{-1}+(1-a-aT)z^{-2}]/[(1-z^{-1})(1-az^{-1})]$，其中 $a=e^{-T}$。\n3. 两种采样周期均满足纯滞后时间 $1=T\\cdot(1/T)$ 为非负整数倍采样周期，Z 域中应再乘一个整数延迟因子；按题设连续环节的标准离散化写法，总结果多乘 $z^{-1}$。\n4. 分别代入 $T=0.5,a=e^{-0.5}$ 和 $T=0.7,a=e^{-0.7}$，即得两个数值结果。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（原卷未附答案）"
     },
     {
       "id": "Q172",
@@ -5075,7 +5418,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$\\Phi(z)=\\frac{1.89636z-0.189636}{z^2+0.528482z+0.178243}$，闭环稳定；阶跃、速度、加速度输入的稳态误差依次为 $0,\\frac{5}{27}\\approx0.185185,\\infty$。",
       "solution": "【AI参考解析（原卷未附答案）】\n1. 对象的 ZOH 等效为 $G_p(z)=0.15(1-e^{-1})/(z-e^{-1})$。控制器写成 $D(z)=(20z-2)/(z-1)$。\n2. 由 $\\Phi=D G_p/(1+D G_p)$，代入 $e^{-1}=0.367879$，得到 $\\Phi(z)=(1.89636z-0.189636)/(z^2+0.528482z+0.178243)$。\n3. 分母判别式小于零，两个共轭极点的模为 $\\sqrt{0.178243}=0.422236<1$，故闭环渐近稳定。\n4. 开环含一个离散积分环节，是Ⅰ型系统，单位阶跃稳态误差为零。速度误差常数 $K_v=\\frac{1}{T}\\lim_{z\\to1}(z-1)D(z)G_p(z)=18\\times0.15/0.5=5.4$，故单位速度误差为 $1/K_v=0.185185$。Ⅰ型系统不能无差跟踪加速度输入，稳态误差为无穷大。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（原卷未附答案）"
     },
     {
       "id": "Q173",
@@ -5100,7 +5445,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "脉冲不变法：$D(z)=\\frac{0.5z}{z-e^{-0.25}}$；双线性法：$D(z)=\\frac{z+1}{9z-7}$；匹配 Z 法：$D(z)=\\frac{(1-e^{-0.25})z}{z-e^{-0.25}}$。",
       "solution": "【AI参考解析（原卷未附答案）】\n1. 脉冲响应为 $h(t)=0.5e^{-0.5t}$。按 $h_d[k]=h(kT)$ 的脉冲不变约定，$D(z)=0.5/(1-e^{-0.25}z^{-1})=0.5z/(z-e^{-0.25})$。\n2. 双线性变换取 $s=\\frac{2}{T}\\frac{z-1}{z+1}=4\\frac{z-1}{z+1}$，代入 $D(s)$ 得 $D(z)=(z+1)/[8(z-1)+(z+1)]=(z+1)/(9z-7)$。\n3. 匹配 Z 变换将极点 $-0.5$ 映射为 $e^{-0.5T}=e^{-0.25}$。原系统无有限零点，按题意在 $z=0$ 补一个零点，故先写 $D(z)=Kz/(z-e^{-0.25})$。\n4. 匹配直流增益 $D(1)=D(s)|_{s=0}=1$，得 $K=1-e^{-0.25}$，所以 $D(z)=(1-e^{-0.25})z/(z-e^{-0.25})$。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（原卷未附答案）"
     },
     {
       "id": "Q174",
@@ -5125,7 +5472,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$D(z)=\\frac{3z-2}{z+0.9}$；输出两拍后达到稳态，但控制量含衰减交变模态，存在样点间波纹。",
       "solution": "【AI参考解析（原卷未附答案）】\n1. 写成 $G_d(z)=z^{-1}(1+0.9z^{-1})/[(1-2z^{-1})(1-z^{-1})]$。对象含不稳定极点 $z=2$，误差传递函数必须包含因子 $(1-2z^{-1})$。\n2. 对单位阶跃最少拍设计，取 $\\Phi_e(z)=(1-z^{-1})(1-2z^{-1})$，于是 $\\Phi(z)=1-\\Phi_e(z)=3z^{-1}-2z^{-2}$。\n3. 由 $D=\\Phi/(G_d\\Phi_e)$ 得 $D(z)=(3-2z^{-1})/(1+0.9z^{-1})=(3z-2)/(z+0.9)$。输出为 $y(0)=0,y(1)=3,y(k)=1\\ (k\\ge2)$。\n4. 单位阶跃下 $U(z)=(3-2z^{-1})(1-2z^{-1})/(1+0.9z^{-1})$，包含不能有限拍消失的分母因子 $1+0.9z^{-1}$，对应衰减交变模态 $(-0.9)^k$，所以存在衰减波纹。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（原卷未附答案）"
     },
     {
       "id": "Q175",
@@ -5150,7 +5499,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$x(t)=\\begin{bmatrix}1+te^{-t}\\\\1+e^{-t}\\\\2-e^{-2t}\\end{bmatrix}$，$t\\ge0$。",
       "solution": "【AI参考解析（原卷未附答案）】\n1. 系统为块上三角结构，先解第三、第二个状态方程最简便。\n2. 由 $\\dot x_3=-2x_3+4$、$x_3(0)=1$，得 $x_3(t)=2-e^{-2t}$。\n3. 由 $\\dot x_2=-x_2+1$、$x_2(0)=2$，得 $x_2(t)=1+e^{-t}$。\n4. 将其代入 $\\dot x_1=-x_1+x_2=-x_1+1+e^{-t}$，利用积分因子 $e^t$，得 $x_1(t)=e^{-t}[1+\\int_0^t(e^\\tau+1)d\\tau]=1+te^{-t}$。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（原卷未附答案）"
     },
     {
       "id": "Q176",
@@ -5175,7 +5526,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$(A,B,C,D)=\\left(\\begin{bmatrix}0&1&0\\\\0&0&1\\\\-6&-11&-6\\end{bmatrix},\\begin{bmatrix}0\\\\0\\\\1\\end{bmatrix},\\begin{bmatrix}9&6&1\\\\2&3&1\\end{bmatrix},\\begin{bmatrix}0\\\\1\\end{bmatrix}\\right)$。",
       "solution": "【AI参考解析（原卷未附答案）】\n1. 分离直通项：$G(s)=[(s+3)/((s+1)(s+2)),\\ 1+1/(s+3)]^T$。\n2. 取公共分母 $d(s)=(s+1)(s+2)(s+3)=s^3+6s^2+11s+6$，严格真分部分的两个分子分别为 $(s+3)^2=s^2+6s+9$ 和 $(s+1)(s+2)=s^2+3s+2$。\n3. 能控标准 I 型的 $A,B$ 由分母系数确定：$A=\\begin{bmatrix}0&1&0\\\\0&0&1\\\\-6&-11&-6\\end{bmatrix}$，$B=[0,0,1]^T$。\n4. $C$ 的两行分别由两个分子的系数按升幂排列，$D=[0,1]^T$。该实现能控，且不存在两个输出通道可同时约去的因子，故为三维最小实现。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（原卷未附答案）"
     },
     {
       "id": "Q177",
@@ -5200,7 +5553,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$\\dot w=\\begin{bmatrix}0&-3\\\\2&-5\\end{bmatrix}w-\\begin{bmatrix}9\\\\8\\end{bmatrix}y-\\begin{bmatrix}2\\\\3\\end{bmatrix}u$；$\\hat x_1=w_1+2y,\\hat x_2=w_2+3y,\\hat x_3=y$。",
       "solution": "【AI参考解析（原卷未附答案）】\n1. 因 $y=x_3$，只需估计 $z=[x_1,x_2]^T$。有 $\\dot z=\\begin{bmatrix}0&1\\\\2&1\\end{bmatrix}z+[0,3]^Ty$，且 $\\dot y-u=[0,2]z$。\n2. 设观测增益 $L=[l_1,l_2]^T$，则误差矩阵 $F=\\begin{bmatrix}0&1-2l_1\\\\2&1-2l_2\\end{bmatrix}$。期望特征多项式为 $(s+2)(s+3)=s^2+5s+6$。\n3. 比较迹和行列式，得 $l_1=2,l_2=3$，故 $L=[2,3]^T$，$F=\\begin{bmatrix}0&-3\\\\2&-5\\end{bmatrix}$。\n4. 令 $w=\\hat z-Ly$，则 $\\dot w=Fw+(FL+[0,3]^T)y-Lu=Fw-[9,8]^Ty-[2,3]^Tu$。再由 $\\hat z=w+Ly$ 得所列状态估计式。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（原卷未附答案）"
     },
     {
       "id": "Q178",
@@ -5225,7 +5580,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "平衡状态 $(0,0)$ 全局渐近稳定。",
       "solution": "【AI参考解析（原卷未附答案）】\n1. 唯一平衡状态为 $x_1=x_2=0$。取 $V(x)=x_1^2+x_2^8$，它在全状态空间正定、径向无界，且仅在原点为零。\n2. 沿系统轨迹求导：$\\dot V=2x_1(-2x_1+x_2^4)+8x_2^7(-x_2)=-4x_1^2+2x_1x_2^4-8x_2^8$。\n3. 利用不等式 $2x_1x_2^4\\le2x_1^2+\\frac12x_2^8$，得 $\\dot V\\le-2x_1^2-\\frac{15}{2}x_2^8<0$，只要 $(x_1,x_2)\\ne(0,0)$。\n4. 因此 $V$ 是全局 Lyapunov 函数，原平衡状态全局渐近稳定；由于存在四次非线性项，不能据此断言全局指数稳定。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（原卷未附答案）"
     },
     {
       "id": "Q179",
@@ -5251,7 +5608,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$\\dfrac{C(s)}{R(s)}=\\dfrac{G_1G_3G_4+G_2G_3G_4}{1+G_3H_2+G_1G_3G_4H_1}$；$\\dfrac{E(s)}{R(s)}=\\dfrac{1+G_3H_2-G_1G_3G_4H_1}{1+G_3H_2+G_1G_3G_4H_1}$。",
       "solution": "两个回路分别为 $L_1=-G_3H_2$、$L_2=-G_1G_3G_4H_1$，且相互接触，因此 $\\Delta=1+G_3H_2+G_1G_3G_4H_1$。求 $C/R$ 时，两条前向通道为 $P_1=G_1G_3G_4$、$P_2=G_2G_3G_4$，均有 $\\Delta_k=1$，代入梅森公式即得闭环传递函数。求 $E/R$ 时，$P_1=1$ 且只与 $L_2$ 接触，故 $\\Delta_1=1+G_3H_2$；$P_2=-G_1G_3G_4H_1$ 且 $\\Delta_2=1$，代入梅森公式即得偏差传递函数。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q180",
@@ -5277,7 +5636,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$G_1(s)=\\dfrac{4}{s+5}$；$c(\\infty)=\\lim_{s\\to0}\\Phi(s)$，$e_{ss}=\\lim_{s\\to0}\\Phi_e(s)$，其中 $\\Phi(s)=\\dfrac{C(s)}{R(s)}$、$\\Phi_e(s)=\\dfrac{E(s)}{R(s)}$ 按原图化简后代入。",
       "solution": "单位阶跃响应的拉普拉斯变换为 $C_1(s)=0.8\\left(\\dfrac{1}{s}-\\dfrac{1}{s+5}\\right)=\\dfrac{4}{s(s+5)}$。因测试输入为 $R(s)=\\dfrac{1}{s}$，故 $G_1(s)=sC_1(s)=\\dfrac{4}{s+5}$。随后按原图求闭环传递函数 $\\Phi(s)$ 和偏差传递函数 $\\Phi_e(s)$。在单位阶跃输入下，$C(s)=\\Phi(s)\\dfrac{1}{s}$、$E(s)=\\Phi_e(s)\\dfrac{1}{s}$；确认闭环稳定后分别应用终值定理，得到 $c(\\infty)=\\lim_{s\\to0}sC(s)=\\lim_{s\\to0}\\Phi(s)$ 和 $e_{ss}=\\lim_{s\\to0}sE(s)=\\lim_{s\\to0}\\Phi_e(s)$。非单位反馈时必须使用图中所定义的 $e(t)$，不能直接套用单位反馈误差系数公式。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q181",
@@ -5303,7 +5664,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "按原卷所附答案，稳定范围为 $0<k<9$。",
       "solution": "单位负反馈系统的闭环特征方程为 $1+G(s)=0$。将分母展开并整理成 $a_3s^3+a_2s^2+a_1s+a_0=0$ 后列劳斯表。三阶系统稳定的充要条件为各系数为正且 $a_2a_1>a_3a_0$；结合 $k>0$ 解不等式，原卷给出的最终范围为 $0<k<9$。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q182",
@@ -5329,7 +5692,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "（1）稳定；（2）不稳定；（3）稳定。",
       "solution": "采用 $Z=P-2N$ 判断闭环右半平面极点数，其中 $N$ 为开环奈氏曲线对 $(-1,j0)$ 点的逆时针包围次数，含积分环节时须补齐无穷小半圆对应的奈氏曲线。（1）$N=0=\\dfrac{P}{2}$，故 $Z=0$，闭环稳定；（2）$N=-1\\ne\\dfrac{P}{2}$，故 $Z\\ne0$，闭环不稳定；（3）$N=0.5=\\dfrac{P}{2}$，故 $Z=0$，闭环稳定。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q183",
@@ -5355,7 +5720,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "校正装置应取低频增益为 $10$、高频增益约为 $1$ 的滞后网络，例如 $G_c(s)=\\dfrac{10(1+Ts)}{1+10Ts}$，并使其两个转折频率均远低于原系统剪切频率；$G(s)$ 和 $\\gamma$ 的数值须由原图读数计算。",
       "solution": "（1）由低频渐近线斜率确定系统型别，由低频增益确定开环增益；各转折频率对应时间常数的倒数，斜率每变化 $-20\\,\\mathrm{dB/dec}$ 增加一个一阶极点，变化 $-40\\,\\mathrm{dB/dec}$ 增加一个二阶振荡环节。题给 $\\zeta=1$ 时，$\\dfrac{1}{T^2s^2+2Ts+1}=\\dfrac{1}{(Ts+1)^2}$，据此写出 $G(s)$。（2）由原图或令 $20\\lg|G(j\\omega_c)|=0$ 求剪切频率 $\\omega_c$，再计算 $\\gamma=180^\\circ+\\angle G(j\\omega_c)$。（3）I 型系统的速度误差为 $e_{ss}=\\dfrac{1}{K_v}$，要使误差缩小为原来的十分之一，低频 $K_v$ 应增大为 $10K_v$。采用 $G_c(s)=\\dfrac{10(1+Ts)}{1+10Ts}$，其低频增益为 $10$、高频增益为 $1$；将 $\\dfrac{1}{T}$ 和 $\\dfrac{1}{10T}$ 配置在远低于 $\\omega_c$ 的频率处，即可基本保持原剪切频率和相角裕度。最后重新计算校正后的 $\\gamma'$ 并校验动态性能。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q184",
@@ -5381,7 +5748,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "系统完全可控；期望特征多项式为 $s^2+4s+8$，状态反馈增益 $K=[k_1\\ k_2]$ 由 $\\det[sI-(A-BK)]=s^2+4s+8$ 的对应系数相等确定。",
       "solution": "（1）以各积分器输出为 $x_1$、$x_2$，按图列写 $\\dot x_1$、$\\dot x_2$ 和输出方程，整理为 $\\dot x=Ax+Bu$、$y=Cx+Du$。（2）计算能控性矩阵 $\\mathcal{C}=[B\\ AB]$。原卷结论为 $\\operatorname{rank}\\mathcal{C}=2$，故系统完全可控。（3）令 $u=-Kx+r$，其中 $K=[k_1\\ k_2]$，则闭环状态矩阵为 $A-BK$。展开 $\\det[sI-(A-BK)]$，与期望多项式 $(s+2-2j)(s+2+2j)=s^2+4s+8$ 比较 $s$ 项和常数项系数，联立求解 $k_1$、$k_2$。具体数值须代入原图所得的 $A$、$B$。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q185",
@@ -5407,7 +5776,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "PID 由比例、积分、微分三部分组成；时域常用 $t_r$、$t_p$、$t_s$、$M_p$、$e_{ss}$，频域常用 $\\omega_c$、$\\omega_g$、$\\gamma$、$h$，闭环频域还可用 $M_r$、$\\omega_r$、$\\omega_b$。",
       "solution": "（1）理想 PID 为 $G_c(s)=K_p\\left(1+\\dfrac{1}{T_is}+T_ds\\right)$，即 $u(t)=K_p\\left[e(t)+\\dfrac{1}{T_i}\\int_0^t e(\\tau)d\\tau+T_d\\dfrac{de(t)}{dt}\\right]$。比例环节提高响应速度并减小稳态误差，但增益过大可能降低稳定裕度；积分环节提高系统型别，用于消除常值稳态误差，但可能增加相角滞后；微分环节依据误差变化趋势提供超前作用，改善阻尼和动态性能，但对高频噪声敏感。（2）时域中，上升时间 $t_r$ 表示响应由初始状态上升到稳态值附近所需时间，峰值时间 $t_p$ 为首次达到峰值的时间，调整时间 $t_s$ 为响应进入并保持在规定误差带内的时间；欠阻尼二阶系统超调量为 $M_p=e^{-\\pi\\zeta/\\sqrt{1-\\zeta^2}}\\times100\\%$，$t_p=\\dfrac{\\pi}{\\omega_n\\sqrt{1-\\zeta^2}}$，$t_s\\approx\\dfrac{4}{\\zeta\\omega_n}$（$2\\%$ 误差带）；$e_{ss}=\\lim_{t\\to\\infty}e(t)$。频域中，$|G(j\\omega_c)|=1$，$\\gamma=180^\\circ+\\angle G(j\\omega_c)$；$\\angle G(j\\omega_g)=-180^\\circ$，$h=\\dfrac{1}{|G(j\\omega_g)|}$；闭环谐振峰值 $M_r=\\max_\\omega|\\Phi(j\\omega)|$，对应频率为 $\\omega_r$，带宽 $\\omega_b$ 为闭环幅值降至低频值 $\\dfrac{1}{\\sqrt2}$ 时的频率。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q186",
@@ -5431,7 +5802,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "稳定性、快速性、准确性。",
       "solution": "稳定性是系统正常工作的前提，快速性反映动态响应速度，准确性反映系统稳态输出与期望输入之间的偏差程度。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "student",
+      "answerSourceLabel": "原卷配套学生解答（非官方）"
     },
     {
       "id": "Q187",
@@ -5456,7 +5829,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "微分方程、传递函数；结构图或信号流图也可作为合理答案。",
       "solution": "微分方程是时域数学模型，传递函数是零初始条件下输出与输入拉普拉斯变换之比，结构图和信号流图则用于表示各环节及信号之间的关系。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "student",
+      "answerSourceLabel": "原卷配套学生解答（非官方）"
     },
     {
       "id": "Q188",
@@ -5481,7 +5856,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "恒值、随动、程序控制。",
       "solution": "恒值控制系统的输入为恒定值；随动系统的输入随时间任意变化，输出需跟随输入；程序控制系统的输入按预先确定的规律变化。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "student",
+      "answerSourceLabel": "原卷配套学生解答（非官方）"
     },
     {
       "id": "Q189",
@@ -5506,7 +5883,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$3$ 条分支，$3$ 条渐近线。",
       "solution": "根轨迹分支数等于开环极点数 $n=3$。渐近线条数为 $n-m$，本题无有限开环零点，$m=0$，故渐近线共有 $3$ 条。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "student",
+      "answerSourceLabel": "原卷配套学生解答（非官方）"
     },
     {
       "id": "Q190",
@@ -5531,7 +5910,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$Z$ 为闭环系统在 $s$ 右半平面的极点数；$N$ 为开环奈氏曲线对 $(-1,j0)$ 点的逆时针包围次数。",
       "solution": "闭环稳定的必要条件之一是 $Z=0$，故稳定判据可写为 $N=\\dfrac{P}{2}$。若曲线顺时针包围 $(-1,j0)$ 点，则 $N$ 取负值。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "student",
+      "answerSourceLabel": "原卷配套学生解答（非官方）"
     },
     {
       "id": "Q191",
@@ -5556,7 +5937,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$x(t)=e^{At}x_0$；状态转移矩阵。",
       "solution": "对 $\\dot{x}=Ax$ 求零输入解，得到 $x(t)=\\Phi(t)x(0)=e^{At}x_0$。矩阵 $\\Phi(t)=e^{At}$ 将初始状态映射为 $t$ 时刻状态，因此称为状态转移矩阵。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "student",
+      "answerSourceLabel": "原卷配套学生解答（非官方）"
     },
     {
       "id": "Q192",
@@ -5584,7 +5967,9 @@ window.HIT_BANK = {
       ],
       "answer": "B. 错误。",
       "solution": "完整定义必须包含“零初始条件下”：$G(s)=\\dfrac{C(s)}{R(s)}$。若缺少零初始条件，初始储能还会产生附加输出，原命题不严谨。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "student",
+      "answerSourceLabel": "原卷配套学生解答（非官方）"
     },
     {
       "id": "Q193",
@@ -5612,7 +5997,9 @@ window.HIT_BANK = {
       ],
       "answer": "B. 错误。",
       "solution": "频率特性是正弦输入作用下系统稳态输出与输入的复数比，必须强调稳态输出；完整响应还包含暂态分量。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "student",
+      "answerSourceLabel": "原卷配套学生解答（非官方）"
     },
     {
       "id": "Q194",
@@ -5640,7 +6027,9 @@ window.HIT_BANK = {
       ],
       "answer": "A. 正确。",
       "solution": "单位脉冲的拉普拉斯变换为 $1$，零初始条件下 $C(s)=G(s)R(s)=G(s)$，故单位脉冲响应 $g(t)$ 满足 $\\mathcal{L}\\{g(t)\\}=G(s)$。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "student",
+      "answerSourceLabel": "原卷配套学生解答（非官方）"
     },
     {
       "id": "Q195",
@@ -5668,7 +6057,9 @@ window.HIT_BANK = {
       ],
       "answer": "A. 正确。",
       "solution": "对确定的线性定常系统，传递函数唯一，其拉普拉斯反变换即单位脉冲响应也唯一；不同状态空间实现不会改变系统的输入输出脉冲响应。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "student",
+      "answerSourceLabel": "原卷配套学生解答（非官方）"
     },
     {
       "id": "Q196",
@@ -5696,7 +6087,9 @@ window.HIT_BANK = {
       ],
       "answer": "B. 错误。",
       "solution": "$G(s)=\\mathcal{L}\\{g(t)\\}$，传递函数与单位脉冲响应构成一一对应的拉普拉斯变换关系，因此不同的单位脉冲响应不可能对应同一个传递函数。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "student",
+      "answerSourceLabel": "原卷配套学生解答（非官方）"
     },
     {
       "id": "Q197",
@@ -5724,7 +6117,9 @@ window.HIT_BANK = {
       ],
       "answer": "B. 错误。",
       "solution": "对线性定常系统，$G(j\\omega)=G(s)|_{s=j\\omega}$。同一传递函数在虚轴上确定同一频率特性，因此原命题错误。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "student",
+      "answerSourceLabel": "原卷配套学生解答（非官方）"
     },
     {
       "id": "Q198",
@@ -5752,7 +6147,9 @@ window.HIT_BANK = {
       ],
       "answer": "A. 正确。",
       "solution": "在零初始条件下对方程作 $z$ 变换：$z^2C(z)=(3z-2)R(z)+3zC(z)-3C(z)$。整理得 $(z^2-3z+3)C(z)=(3z-2)R(z)$，故原式正确。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "student",
+      "answerSourceLabel": "原卷配套学生解答（非官方）"
     },
     {
       "id": "Q199",
@@ -5780,7 +6177,9 @@ window.HIT_BANK = {
       ],
       "answer": "B. 错误。",
       "solution": "二次型 $V(x)=x^TPx$ 是线性系统常用的 Lyapunov 函数形式，但第二法本身只要求函数正定、连续可微且其沿轨线导数满足相应符号条件，并未限定必须为二次型。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "student",
+      "answerSourceLabel": "原卷配套学生解答（非官方）"
     },
     {
       "id": "Q200",
@@ -5808,7 +6207,9 @@ window.HIT_BANK = {
       ],
       "answer": "A. 正确。",
       "solution": "线性系统稳定性由系统矩阵或特征方程决定。离散系统要求闭环极点位于单位圆内，连续系统要求闭环极点位于左半平面；二者均不依赖外作用形式。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "student",
+      "answerSourceLabel": "原卷配套学生解答（非官方）"
     },
     {
       "id": "Q201",
@@ -5836,7 +6237,9 @@ window.HIT_BANK = {
       ],
       "answer": "A. 正确。",
       "solution": "找到满足条件的 Lyapunov 函数即可证明相应的稳定结论；但函数选取具有技巧性，一次构造失败并不构成不稳定的证明，因此原命题正确。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "student",
+      "answerSourceLabel": "原卷配套学生解答（非官方）"
     },
     {
       "id": "Q202",
@@ -5866,7 +6269,9 @@ window.HIT_BANK = {
       ],
       "answer": "B. （a）稳定，（b）不稳定。",
       "solution": "分别由图读取奈氏曲线对 $(-1,j0)$ 点的包围次数 $N$，再由 $Z=P-2N$ 求闭环右半平面极点数。$Z=0$ 时闭环稳定，$Z>0$ 时闭环不稳定；按原卷图示判别，（a）稳定而（b）不稳定。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "student",
+      "answerSourceLabel": "原卷配套学生解答（非官方）"
     },
     {
       "id": "Q203",
@@ -5896,7 +6301,9 @@ window.HIT_BANK = {
       ],
       "answer": "C. 开环传递函数的相角等于 $(2k+1)\\pi$。",
       "solution": "根轨迹由 $1+KG(s)H(s)=0$、$K\\geq0$ 定义。相角条件 $\\angle G(s)H(s)=(2k+1)\\pi$ 与 $K$ 无关，是点是否位于根轨迹上的充要条件；模值条件 $K=\\dfrac{1}{|G(s)H(s)|}$ 用于进一步求该点对应的增益。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "student",
+      "answerSourceLabel": "原卷配套学生解答（非官方）"
     },
     {
       "id": "Q204",
@@ -5926,7 +6333,9 @@ window.HIT_BANK = {
       ],
       "answer": "C. $2$。",
       "solution": "劳斯表为：$s^4$ 行 $3,5,2$；$s^3$ 行 $10,1,0$；$s^2$ 行为 $\\dfrac{10\\times5-3\\times1}{10}=4.7$、$2$；$s^1$ 行为 $\\dfrac{4.7\\times1-10\\times2}{4.7}\\approx-3.255$；$s^0$ 行为 $2$。第一列符号依次为 $+,+,+,-,+$，发生两次符号改变，故有 $2$ 个右半平面根。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "student",
+      "answerSourceLabel": "原卷配套学生解答（非官方）"
     },
     {
       "id": "Q205",
@@ -5957,7 +6366,9 @@ window.HIT_BANK = {
       ],
       "answer": "A. $F(s)$ 的零点就是开环传递函数的极点。",
       "solution": "设 $G(s)H(s)=\\dfrac{N(s)}{D(s)}$，则 $F(s)=\\dfrac{D(s)+N(s)}{D(s)}$。因此 $F(s)$ 的极点来自 $D(s)=0$，即开环极点；$F(s)$ 的零点来自 $D(s)+N(s)=0$，即闭环特征根。故 A 错，B、D 正确；对通常的真有理开环传递函数，分子分母阶次关系也保证 C 所述数量关系成立。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "student",
+      "answerSourceLabel": "原卷配套学生解答（非官方）"
     },
     {
       "id": "Q206",
@@ -5988,7 +6399,9 @@ window.HIT_BANK = {
       ],
       "answer": "D. $20$。",
       "solution": "该系统为 II 型系统，阶跃和斜坡分量产生的稳态误差均为零。加速度误差系数为 $K_a=\\lim_{s\\to0}s^2G(s)=\\dfrac{10}{100}=0.1$。因 $t^2$ 的拉普拉斯变换为 $\\dfrac{2}{s^3}$，故 $e_{ss}=\\dfrac{2}{K_a}=\\dfrac{2}{0.1}=20$。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "student",
+      "answerSourceLabel": "原卷配套学生解答（非官方）"
     },
     {
       "id": "Q207",
@@ -6014,7 +6427,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$\\dfrac{C(s)}{R(s)}=\\dfrac{\\sum_{k=1}^{m}P_k\\Delta_k}{1-\\sum_iL_i+\\sum_{i,j}L_iL_j-\\sum_{i,j,k}L_iL_jL_k+\\cdots}$，各 $P_k$、$L_i$ 和 $\\Delta_k$ 按原图确定。",
       "solution": "先标定输入 $R(s)$、输出 $C(s)$、各比较点和中间信号，将全部方框及支路转换为信号流图。列出从 $R$ 到 $C$ 的所有前向通道 $P_k$，再列出所有单独回路增益 $L_i$、两两互不接触回路增益乘积及更高阶组合，形成 $\\Delta$。对每个 $P_k$，在 $\\Delta$ 中删除与该通道接触的回路项得到 $\\Delta_k$，最后代入 $\\dfrac{C}{R}=\\dfrac{\\sum P_k\\Delta_k}{\\Delta}$ 并化简。也可从内环向外环依次应用串联 $G_1G_2$、并联 $G_1\\pm G_2$、负反馈 $\\dfrac{G}{1+GH}$ 规则化简。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "student",
+      "answerSourceLabel": "原卷配套学生解答（非官方）"
     },
     {
       "id": "Q208",
@@ -6040,7 +6455,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$c(t)=1-e^{-t}\\left[\\cos(\\sqrt3t)+\\dfrac{1}{\\sqrt3}\\sin(\\sqrt3t)\\right]$；$M_p\\approx16.3\\%$，$t_p\\approx1.814\\,\\mathrm{s}$，$t_s\\approx4\\,\\mathrm{s}$；$c_{ss}(t)=2\\sin(2t)$。",
       "solution": "闭环传递函数为 $\\Phi(s)=\\dfrac{G(s)}{1+G(s)}=\\dfrac{4}{s^2+2s+4}$，故 $\\omega_n=2$、$\\zeta=0.5$、$\\omega_d=\\sqrt3$。（1）单位阶跃响应为 $c(t)=1-e^{-t}\\left[\\cos(\\sqrt3t)+\\dfrac{1}{\\sqrt3}\\sin(\\sqrt3t)\\right]$，曲线由 $0$ 衰减振荡趋于 $1$。$M_p=e^{-\\pi\\zeta/\\sqrt{1-\\zeta^2}}\\times100\\%\\approx16.3\\%$，$t_p=\\dfrac{\\pi}{\\omega_d}\\approx1.814\\,\\mathrm{s}$，$t_r=\\dfrac{\\pi-\\arccos\\zeta}{\\omega_d}\\approx1.209\\,\\mathrm{s}$，$t_s\\approx\\dfrac{4}{\\zeta\\omega_n}=4\\,\\mathrm{s}$。（2）$\\Phi(j2)=\\dfrac{4}{(j2)^2+2(j2)+4}=\\dfrac{4}{j4}=-j$，幅值为 $1$、相角为 $-90^\\circ$。因此 $c_{ss}(t)=2\\sin(2t+90^\\circ-90^\\circ)=2\\sin(2t)$。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "student",
+      "answerSourceLabel": "原卷配套学生解答（非官方）"
     },
     {
       "id": "Q209",
@@ -6066,7 +6483,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$K=4$，$b=\\dfrac{2\\sqrt2-1}{4}\\approx0.457$；$M_p\\approx4.33\\%$，$t_p\\approx2.221\\,\\mathrm{s}$，$t_s\\approx2.828\\,\\mathrm{s}$。",
       "solution": "按图，内环测速反馈使闭环特征方程为 $s^2+(1+Kb)s+K=0$。与标准式 $s^2+2\\zeta\\omega_ns+\\omega_n^2=0$ 比较，$K=\\omega_n^2=4$，且 $1+Kb=2\\zeta\\omega_n=2\\sqrt2$，故 $b=\\dfrac{2\\sqrt2-1}{4}\\approx0.457$。阻尼振荡频率为 $\\omega_d=\\omega_n\\sqrt{1-\\zeta^2}\\approx1.414$。于是 $M_p=e^{-\\pi\\zeta/\\sqrt{1-\\zeta^2}}\\times100\\%\\approx4.33\\%$，$t_p=\\dfrac{\\pi}{\\omega_d}\\approx2.221\\,\\mathrm{s}$，按 $2\\%$ 误差带 $t_s\\approx\\dfrac{4}{\\zeta\\omega_n}=\\dfrac{4}{2\\sqrt2?}$；严格代入 $\\zeta\\omega_n=0.707\\times2=1.414$，得 $t_s\\approx2.828\\,\\mathrm{s}$。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "student",
+      "answerSourceLabel": "原卷配套学生解答（非官方）"
     },
     {
       "id": "Q210",
@@ -6092,7 +6511,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "实轴根轨迹为 $[-4,0]$，分离点为 $s=-2$，对应 $K^*=4$；分离后两条根轨迹沿 $\\operatorname{Re}s=-2$ 分别趋向上下无穷远。$0<\\zeta<1$ 时 $K^*>4$。",
       "solution": "闭环特征方程为 $s^2+4s+K^*=0$，故 $K^*=-s(s+4)$。由 $\\dfrac{dK^*}{ds}=-2s-4=0$，得分离点 $s=-2$，对应 $K^*=4$。开环极点为 $0$、$-4$，无有限零点，实轴上 $[-4,0]$ 为根轨迹；两条渐近线的重心为 $\\sigma_a=\\dfrac{0-4}{2}=-2$，角度为 $\\pm90^\\circ$。闭环极点为 $s=-2\\pm\\sqrt{4-K^*}$。当 $0<K^*<4$ 时为两个不同负实根，$\\zeta>1$；$K^*=4$ 时为重根，$\\zeta=1$；$K^*>4$ 时为共轭复根，且 $\\zeta=\\dfrac{2}{\\sqrt{K^*}}$，故 $0<\\zeta<1$ 对应 $K^*>4$。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "student",
+      "answerSourceLabel": "原卷配套学生解答（非官方）"
     },
     {
       "id": "Q211",
@@ -6118,7 +6539,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "平衡状态 $x=0$ 全局渐近稳定；可取 $P=\\begin{bmatrix}1.5&0.5\\\\0.5&1\\end{bmatrix}$，满足 $A^TP+PA=-I$。",
       "solution": "取 $V(x)=x^TPx$，其中 $P=\\begin{bmatrix}p&q\\\\q&r\\end{bmatrix}$ 为对称矩阵，令 $A^TP+PA=-I$。展开得 $-2q=-1$、$p-q-r=0$、$2(q-r)=-1$，解得 $q=0.5$、$r=1$、$p=1.5$，即 $P=\\begin{bmatrix}1.5&0.5\\\\0.5&1\\end{bmatrix}$。由于 $1.5>0$ 且 $\\det P=1.5-0.25=1.25>0$，所以 $P$ 正定，$V(x)$ 正定。同时 $\\dot V(x)=x^T(A^TP+PA)x=-x^Tx$ 负定，因此原点是渐近稳定的；线性系统的该结论具有全局性。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "student",
+      "answerSourceLabel": "原卷配套学生解答（非官方）"
     },
     {
       "id": "Q212",
@@ -6144,7 +6567,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "开环传递函数应由原图的系统型别、开环增益、各转折频率及对应零极点唯一确定；文本抽取未保留这些读数，无法可靠写出唯一的数值表达式。",
       "solution": "首先看低频段：斜率为 $-20v\\,\\mathrm{dB/dec}$ 时系统含 $v$ 个积分环节，并由 $\\omega=1$ 处的幅值或低频渐近线交点求 $K$。随后从低频到高频逐段检查：斜率减少 $20\\,\\mathrm{dB/dec}$，在对应转折频率 $\\omega_i$ 处加入因子 $(1+s/\\omega_i)^{-1}$；斜率增加 $20\\,\\mathrm{dB/dec}$，加入因子 $(1+s/\\omega_i)$；若变化 $40\\,\\mathrm{dB/dec}$，则加入相应二阶因子。将各因子与 $\\dfrac{K}{s^v}$ 相乘即得最小相位系统的 $G(s)$。最后按所得传递函数重新绘制渐近线，核对每个转折频率和段斜率均与原图一致。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "student",
+      "answerSourceLabel": "原卷配套学生解答（非官方）"
     },
     {
       "id": "Q213",
@@ -6169,7 +6594,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$\\frac{C(s)}{R(s)}=\\frac{G_1G_3G_4+G_2G_3G_4}{1+G_3H_2+G_1G_3G_4H_1}$；$\\frac{E(s)}{R(s)}=\\frac{1+G_3H_2-G_2G_3G_4H_1}{1+G_3H_2+G_1G_3G_4H_1}$。",
       "solution": "两个回路增益分别为 $L_1=-G_3H_2$、$L_2=-G_1G_3G_4H_1$，且两回路相互接触，因此 $\\Delta=1+G_3H_2+G_1G_3G_4H_1$。求 $\\frac{C}{R}$ 时，前向通道为 $P_1=G_1G_3G_4$、$P_2=G_2G_3G_4$，均有 $\\Delta_i=1$，代入梅森公式即得。求 $\\frac{E}{R}$ 时，前向通道 $P_1=1$ 与 $L_2$ 接触，故 $\\Delta_1=1+G_3H_2$；另一前向通道 $P_2=-G_2G_3G_4H_1$，且 $\\Delta_2=1$，合并得到偏差传递函数。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q214",
@@ -6194,7 +6621,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$0<k<9$。",
       "solution": "闭环特征方程为 $s\\left(\\frac{s}{3}+1\\right)\\left(\\frac{s}{6}+1\\right)+k=0$，整理得 $s^3+9s^2+18s+18k=0$。三阶系统劳斯稳定条件为各系数为正且 $9\\times18>18k$，因此 $k>0$ 且 $k<9$。当 $k=9$ 时出现纯虚根，不属于渐近稳定范围。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q215",
@@ -6219,7 +6648,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "系统（1）稳定；系统（2）不稳定；系统（3）稳定。",
       "solution": "按原卷采用的环绕次数符号约定，稳定条件为 $N=\\frac{P}{2}$。图（1）中 $N=0=\\frac{P}{2}$，故闭环稳定；图（2）中 $N=-1\\ne\\frac{P}{2}$，故闭环不稳定；图（3）因含积分环节需补画无穷大圆弧，处理后 $N=0.5=\\frac{P}{2}$，故闭环稳定。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q216",
@@ -6244,7 +6675,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "PID 由比例、积分、微分三部分组成。时域指标主要有 $t_r,t_p,t_s,\\sigma\\%,e_{ss}$；频域指标主要有 $\\gamma,\\omega_c,K_g,\\omega_g,M_r,\\omega_r,\\omega_b$。",
       "solution": "理想 PID 的控制律为 $u(t)=K_Pe(t)+K_I\\int_0^te(\\tau)\\,d\\tau+K_D\\frac{de(t)}{dt}$。比例环节提高响应速度并减小误差，但比例过强会降低稳定裕度；积分环节提高系统型别、消除常值稳态误差，但可能使响应变慢；微分环节反映误差变化趋势，可增加阻尼、减小超调。时域中，峰值时间 $t_p=\\frac{\\pi}{\\omega_n\\sqrt{1-\\zeta^2}}$，超调量 $\\sigma\\%=e^{-\\frac{\\pi\\zeta}{\\sqrt{1-\\zeta^2}}}\\times100\\%$，2% 准则下 $t_s\\approx\\frac{4}{\\zeta\\omega_n}$。频域中，$|G(j\\omega_c)H(j\\omega_c)|=1$，相角裕度 $\\gamma=180^\\circ+\\angle G(j\\omega_c)H(j\\omega_c)$；在 $\\angle G(j\\omega_g)H(j\\omega_g)=-180^\\circ$ 处，幅值裕度 $K_g=\\frac{1}{|G(j\\omega_g)H(j\\omega_g)|}$。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q217",
@@ -6268,7 +6701,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "稳定性、准确性、快速性和平稳性。",
       "solution": "稳定性是系统正常工作的前提；准确性反映稳态跟踪精度；快速性反映动态过程的响应速度；平稳性反映振荡和超调程度。四者之间通常需要折中设计。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "student",
+      "answerSourceLabel": "原卷配套学生解答（非官方）"
     },
     {
       "id": "Q218",
@@ -6293,7 +6728,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "零初始条件下，输出量与输入量的拉普拉斯变换之比称为传递函数。$G_1(s)=\\frac{1}{Ts+1}$，$G_2(s)=\\frac{\\omega_n^2}{s^2+2\\zeta\\omega_ns+\\omega_n^2}$。",
       "solution": "设输入、输出的拉普拉斯变换分别为 $R(s)$、$C(s)$，则 $G(s)=\\frac{C(s)}{R(s)}$。一阶标准形式由时间常数 $T$ 描述；二阶标准形式由无阻尼自然频率 $\\omega_n$ 和阻尼比 $\\zeta$ 描述。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "student",
+      "answerSourceLabel": "原卷配套学生解答（非官方）"
     },
     {
       "id": "Q219",
@@ -6318,7 +6755,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "经典控制理论常用微分方程、传递函数；离散系统常用差分方程、脉冲传递函数；状态空间描述由状态方程和输出方程构成。",
       "solution": "连续线性定常系统可写为 $\\dot{x}=Ax+Bu$、$y=Cx+Du$。第一式描述状态随时间的演化，第二式描述状态、输入与输出之间的代数关系。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "student",
+      "answerSourceLabel": "原卷配套学生解答（非官方）"
     },
     {
       "id": "Q220",
@@ -6343,7 +6782,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$G(s)=\\frac{10}{s+1}+\\frac{5}{s+0.5}$。",
       "solution": "零初始条件下，传递函数等于单位脉冲响应的拉普拉斯变换。利用 $\\mathcal{L}\\{e^{-at}\\}=\\frac{1}{s+a}$，分别变换两项并相加即可。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "student",
+      "answerSourceLabel": "原卷配套学生解答（非官方）"
     },
     {
       "id": "Q221",
@@ -6368,7 +6809,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "当两路信号在加法点均取正号时，$G(s)=G_1(s)+G_2(s)$；一般应写成带加法点符号的代数和。",
       "solution": "并联连接时，两环节具有相同输入，输出在加法点相加，因此 $C(s)=G_1(s)R(s)+G_2(s)R(s)$，从而得到 $G(s)=G_1(s)+G_2(s)$。若某一路在加法点取负号，则对应项取负。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "student",
+      "answerSourceLabel": "原卷配套学生解答（非官方）"
     },
     {
       "id": "Q222",
@@ -6393,7 +6836,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$\\omega_n=\\sqrt{2}$，$\\zeta=\\frac{\\sqrt{2}}{2}\\approx0.707$；特征方程为 $s^2+2s+2=0$；单位阶跃响应为衰减振荡。",
       "solution": "由图读得极点 $s_{1,2}=-1\\pm j$，故特征多项式为 $(s+1-j)(s+1+j)=s^2+2s+2$。与 $s^2+2\\zeta\\omega_ns+\\omega_n^2$ 比较，得 $\\omega_n^2=2$、$2\\zeta\\omega_n=2$，所以 $\\omega_n=\\sqrt{2}$、$\\zeta=\\frac{1}{\\sqrt{2}}$。因 $0<\\zeta<1$，系统欠阻尼，阶跃响应呈衰减振荡。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "student",
+      "answerSourceLabel": "原卷配套学生解答（非官方）"
     },
     {
       "id": "Q223",
@@ -6420,7 +6865,9 @@ window.HIT_BANK = {
       ],
       "answer": "B",
       "solution": "状态变量的选取不唯一。对同一系统作非奇异状态变换 $x=T\\bar{x}$，可得到不同但等价的状态空间描述。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "student",
+      "answerSourceLabel": "原卷配套学生解答（非官方）"
     },
     {
       "id": "Q224",
@@ -6448,7 +6895,9 @@ window.HIT_BANK = {
       ],
       "answer": "A",
       "solution": "给定 $(A,B,C,D)$ 后，传递函数由 $G(s)=C(sI-A)^{-1}B+D$ 唯一确定。反过来，同一传递函数可以有多种状态空间实现。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "student",
+      "answerSourceLabel": "原卷配套学生解答（非官方）"
     },
     {
       "id": "Q225",
@@ -6476,7 +6925,9 @@ window.HIT_BANK = {
       ],
       "answer": "A",
       "solution": "线性定常系统有 $\\Phi(t)=e^{At}$，且 $\\Phi(0)=I$、$\\dot{\\Phi}(t)=A\\Phi(t)$，所以 $A=\\dot{\\Phi}(0)$。特征值、零输入响应等动态信息均可由 $\\Phi(t)$ 获得。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "student",
+      "answerSourceLabel": "原卷配套学生解答（非官方）"
     },
     {
       "id": "Q226",
@@ -6504,7 +6955,9 @@ window.HIT_BANK = {
       ],
       "answer": "A",
       "solution": "欠阻尼二阶系统的超调量为 $\\sigma\\%=e^{-\\frac{\\pi\\zeta}{\\sqrt{1-\\zeta^2}}}\\times100\\%$。在 $0<\\zeta<1$ 内，该式随 $\\zeta$ 减小而增大，因此振荡更强、平稳性更差。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "student",
+      "answerSourceLabel": "原卷配套学生解答（非官方）"
     },
     {
       "id": "Q227",
@@ -6532,7 +6985,9 @@ window.HIT_BANK = {
       ],
       "answer": "B",
       "solution": "“欠阻尼”本身不能保证任意输入下输出均有界。只有在 $0<\\zeta<1$、系统渐近稳定且输入有界等条件下，才能由 BIBO 稳定性断定输出有界；题干中的“一定”过于绝对。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "student",
+      "answerSourceLabel": "原卷配套学生解答（非官方）"
     },
     {
       "id": "Q228",
@@ -6560,7 +7015,9 @@ window.HIT_BANK = {
       ],
       "answer": "B",
       "solution": "脉冲传递函数由系统结构和参数决定。在零初始条件下，它等于输出、输入序列的 $Z$ 变换之比，不随具体输入输出信号形式改变。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "student",
+      "answerSourceLabel": "原卷配套学生解答（非官方）"
     },
     {
       "id": "Q229",
@@ -6585,7 +7042,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$K=25$，$\\tau=0.16$；$K_H(s)=-(s^2+4s)$。",
       "solution": "由 $\\sigma\\%=25\\%$ 取 $\\zeta\\approx0.4$。2% 准则下 $t_s=\\frac{4}{\\zeta\\omega_n}=2$，故 $\\zeta\\omega_n=2$，进而 $\\omega_n\\approx5$。由图化简所得闭环特征式 $s^2+\\tau Ks+K$ 与标准二阶特征式比较，有 $K=\\omega_n^2=25$、$\\tau K=2\\zeta\\omega_n=4$，所以 $\\tau=\\frac{4}{25}=0.16$。令 $r=0$，按图写出扰动通道方程并令 $F(s)$ 对 $C(s)$ 的净作用为零，可得 $K_H(s)=-(s^2+2\\zeta\\omega_ns)=-(s^2+4s)$。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "student",
+      "answerSourceLabel": "原卷配套学生解答（非官方）"
     },
     {
       "id": "Q230",
@@ -6610,7 +7069,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$G(s)=\\frac{10s^2+5s+5}{s^3+3s^2+8s+2}$。",
       "solution": "在零初始条件下对方程两侧作拉普拉斯变换，得 $(s^3+3s^2+8s+2)Y(s)=(10s^2+5s+5)U(s)$。因此 $G(s)=\\frac{Y(s)}{U(s)}=\\frac{10s^2+5s+5}{s^3+3s^2+8s+2}$。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "student",
+      "answerSourceLabel": "原卷配套学生解答（非官方）"
     },
     {
       "id": "Q231",
@@ -6635,7 +7096,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$C(z)=\\frac{0.368z^2+0.264z}{z^3-2z^2+1.632z-0.632}$；前若干采样值为 $c(0)=0$、$c(T)=0.368$、$c(2T)=1.000$、$c(3T)=1.399$、$c(4T)=1.399$、$c(5T)=1.147$。",
       "solution": "先求零阶保持器等效脉冲传递函数：$G(z)=(1-z^{-1})\\mathcal{Z}\\left\\{\\frac{1}{s^2(s+1)}\\right\\}=\\frac{0.368z+0.264}{z^2-1.368z+0.368}$。闭环脉冲传递函数为 $\\Phi(z)=\\frac{G(z)}{1+G(z)}=\\frac{0.368z+0.264}{z^2-z+0.632}$。单位阶跃输入 $R(z)=\\frac{z}{z-1}$，故 $C(z)=\\Phi(z)R(z)=\\frac{0.368z^2+0.264z}{z^3-2z^2+1.632z-0.632}$。长除法得 $C(z)=0.368z^{-1}+1.000z^{-2}+1.399z^{-3}+1.399z^{-4}+1.147z^{-5}+\\cdots$，按这些采样点描点并用阶梯线表示零阶保持输出即可。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "student",
+      "answerSourceLabel": "原卷配套学生解答（非官方）"
     },
     {
       "id": "Q232",
@@ -6665,7 +7128,9 @@ window.HIT_BANK = {
       ],
       "answer": "C",
       "solution": "劳斯表前三列依次为：$s^4$ 行 $3,5,2$；$s^3$ 行 $10,1,0$；$s^2$ 行 $4.7,2$；$s^1$ 行首元素为 $\\frac{4.7-20}{4.7}=-\\frac{153}{47}$；$s^0$ 行为 $2$。第一列符号为 $+,+,+,-,+$，发生两次变号，因此有两个右半平面根。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "student",
+      "answerSourceLabel": "原卷配套学生解答（非官方）"
     },
     {
       "id": "Q233",
@@ -6690,7 +7155,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$\\mathcal{L}\\{e^{-at}\\sin\\omega t\\}=\\frac{\\omega}{(s+a)^2+\\omega^2}$。",
       "solution": "利用复频移性质 $\\mathcal{L}\\{e^{-at}f(t)\\}=F(s+a)$。将 $F(s)=\\frac{\\omega}{s^2+\\omega^2}$ 中的 $s$ 替换为 $s+a$，即得结果。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "student",
+      "answerSourceLabel": "原卷配套学生解答（非官方）"
     },
     {
       "id": "Q234",
@@ -6715,7 +7182,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$G(s)=\\frac{1}{s+1}$。",
       "solution": "单位阶跃响应的拉普拉斯变换为 $C(s)=\\frac{1}{s}-\\frac{1}{s+1}=\\frac{1}{s(s+1)}$。由于 $R(s)=\\frac{1}{s}$，故 $G(s)=\\frac{C(s)}{R(s)}=\\frac{1}{s+1}$。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "student",
+      "answerSourceLabel": "原卷配套学生解答（非官方）"
     },
     {
       "id": "Q235",
@@ -6740,7 +7209,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$e_{ss}=+\\infty$。",
       "solution": "$G(s)=\\frac{1}{s(s+5)}$ 含一个积分环节，为Ⅰ型系统。Ⅰ型系统能跟踪阶跃并以有限误差跟踪斜坡，但不能以有限误差跟踪抛物线输入。由 $E(s)=\\frac{R(s)}{1+G(s)}$ 及 $R(s)=\\frac{1}{s^3}$ 可知误差随时间无界增长，因此稳态误差为无穷大。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "student",
+      "answerSourceLabel": "原卷配套学生解答（非官方）"
     },
     {
       "id": "Q236",
@@ -6765,7 +7236,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$Y(z)=1+z^{-1}+z^{-2}+z^{-3}+z^{-4}=\\frac{1-z^{-5}}{1-z^{-1}}$。",
       "solution": "采样时刻为 $0,0.5,1.0,1.5,2.0\\,\\mathrm{s}$，均落在信号非零区间内，因此采样序列为 $1,1,1,1,1,0,0,\\ldots$。由 $Y(z)=\\sum_{k=0}^{\\infty}y(kT)z^{-k}$ 得五项有限多项式，再用等比数列求和即可。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "student",
+      "answerSourceLabel": "原卷配套学生解答（非官方）"
     },
     {
       "id": "Q237",
@@ -6790,7 +7263,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$G(s)=\\frac{(k_1+f_1s)(k_2+f_2s)}{(k_1+f_1s)(k_2+f_2s)+k_2f_2s}$。",
       "solution": "分别对图中两个运动节点列力平衡方程。弹簧力按相对位移乘以刚度书写，阻尼力按相对速度乘以阻尼系数书写。零初始条件下作拉普拉斯变换，将各节点方程化为关于 $X_i(s)$、中间节点位移和 $X_o(s)$ 的代数方程。消去中间变量并整理，即得 $G(s)=\\frac{(k_1+f_1s)(k_2+f_2s)}{(k_1+f_1s)(k_2+f_2s)+k_2f_2s}$。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "student",
+      "answerSourceLabel": "原卷配套学生解答（非官方）"
     },
     {
       "id": "Q238",
@@ -6815,7 +7290,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$A=\\begin{bmatrix}0&1\\\\-2&-3\\end{bmatrix}$。",
       "solution": "由 $\\Phi(t)=e^{At}$ 可知 $\\dot{\\Phi}(t)=A\\Phi(t)$，且 $\\Phi(0)=I$，所以 $A=\\dot{\\Phi}(0)$。逐项求导并代入 $t=0$，第一行为 $[-2+2,-1+2]=[0,1]$，第二行为 $[2-4,1-4]=[-2,-3]$。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "student",
+      "answerSourceLabel": "原卷配套学生解答（非官方）"
     },
     {
       "id": "Q239",
@@ -6840,7 +7317,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$k=2$，$m\\approx0.52$，$f\\approx1.224$；$t_s\\approx3.40\\,\\mathrm{s}$。",
       "solution": "系统传递函数为 $G(s)=\\frac{\\frac{1}{m}}{s^2+\\frac{f}{m}s+\\frac{k}{m}}$。由图得稳态输出 $y(\\infty)=1$，而 $y(\\infty)=\\frac{2}{k}$，故 $k=2$。由图读得超调量约 $9\\%$、峰值时间约 $2\\,\\mathrm{s}$，对应 $\\zeta\\approx0.6$、$\\omega_n\\approx1.96$。比较标准二阶特征式，$\\frac{k}{m}=\\omega_n^2$，所以 $m=\\frac{2}{1.96^2}\\approx0.52$；又 $\\frac{f}{m}=2\\zeta\\omega_n$，得 $f\\approx1.224$。最后 $t_s\\approx\\frac{4}{\\zeta\\omega_n}=\\frac{4}{0.6\\times1.96}\\approx3.40\\,\\mathrm{s}$。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "student",
+      "answerSourceLabel": "原卷配套学生解答（非官方）"
     },
     {
       "id": "Q240",
@@ -6865,7 +7344,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "系统不稳定；有 1 个右半平面根 $s=1$；纯虚根为 $s=\\pm j$。",
       "solution": "将多项式分组因式分解：$D(s)=s^4(s+2)-(s+2)=(s+2)(s^4-1)=(s+2)(s-1)(s+1)(s^2+1)$。五个根分别为 $-2,1,-1,j,-j$。其中 $s=1$ 位于右半平面，故系统不稳定；$s=\\pm j$ 为一对纯虚根。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "student",
+      "answerSourceLabel": "原卷配套学生解答（非官方）"
     },
     {
       "id": "Q241",
@@ -6890,7 +7371,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "系统不稳定；有 1 个右半平面根 $s=1$；纯虚根为 $s=\\pm j5$。",
       "solution": "分组分解得 $D(s)=(s+2)(s^4+24s^2-25)=(s+2)(s^2-1)(s^2+25)=(s+2)(s-1)(s+1)(s-j5)(s+j5)$。因此右半平面根只有 $s=1$，纯虚根为 $\\pm j5$，系统不稳定。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "student",
+      "answerSourceLabel": "原卷配套学生解答（非官方）"
     },
     {
       "id": "Q242",
@@ -6915,7 +7398,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "系统 $x(k+1)=Ax(k)$ 渐近稳定，当且仅当对任意给定的对称正定矩阵 $Q$，离散李雅普诺夫方程 $A^TPA-P=-Q$ 存在唯一对称正定解 $P$。",
       "solution": "取二次型李雅普诺夫函数 $V(x)=x^TPx$，其中 $P=P^T>0$，则 $V$ 正定。沿系统轨迹有 $\\Delta V=V(x(k+1))-V(x(k))=x^T(A^TPA-P)x$。若 $A^TPA-P=-Q<0$，则 $\\Delta V<0$（$x\\ne0$），故原点渐近稳定。对线性定常离散系统，该条件也是必要的，并等价于 $A$ 的全部特征值严格位于单位圆内。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "student",
+      "answerSourceLabel": "原卷配套学生解答（非官方）"
     },
     {
       "id": "Q243",
@@ -6940,7 +7425,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "系统原点渐近稳定。",
       "solution": "取 $Q=I$，设 $P=\\begin{bmatrix}p&q\\\\q&r\\end{bmatrix}$，代入 $P-A^TPA=I$，得到 $0.75p=1$、$0.5p+1.1q=0$、$0.96r-p-0.4q=1$。解得 $p=\\frac43$、$q=-\\frac{20}{33}$、$r=\\frac{575}{264}$。由于 $p>0$ 且 $pr-q^2>0$，所以 $P>0$，满足离散李雅普诺夫定理，系统渐近稳定。也可校验 $A$ 的特征值为 $0.5$ 和 $-0.2$，模均小于 1。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "student",
+      "answerSourceLabel": "原卷配套学生解答（非官方）"
     },
     {
       "id": "Q244",
@@ -6965,7 +7452,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "闭环系统不稳定，有两个右半平面闭环极点。",
       "solution": "$G(j\\omega)=\\frac{10}{j\\omega(1+j\\omega)(1-\\omega^2)}$。绘制时需对原点极点和 $\\pm j$ 处极点按规定作小半圆绕过，并补画相应无穷大圆弧；频率经过 $\\omega=1$ 时相角和曲线走向发生突变。闭环特征方程为 $s(s+1)(s^2+1)+10=s^4+s^3+s^2+s+10=0$。劳斯表中 $s^2$ 行首元素为零，以 $\\varepsilon>0$ 替代后，$s^1$ 行首元素为 $1-\\frac{10}{\\varepsilon}<0$，第一列出现两次变号，因此有两个右半平面根，与奈奎斯特判据一致。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "student",
+      "answerSourceLabel": "原卷配套学生解答（非官方）"
     },
     {
       "id": "Q245",
@@ -6990,7 +7479,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$G(s)=\\frac{10s^2}{(s^2+0.1s+1)(0.1s+1)}$。",
       "solution": "低频段斜率为 $+40\\,\\mathrm{dB/dec}$，说明有两个零点小因子 $s^2$。在 $\\omega=1$ 处斜率下降 $40\\,\\mathrm{dB/dec}$，对应自然频率为 1 的二阶振荡环节；由图及参考答案取阻尼系数项为 $0.1s$。在 $\\omega=10$ 处斜率再下降 $20\\,\\mathrm{dB/dec}$，对应一阶惯性环节 $0.1s+1$。由低频渐近线高度确定增益 $K=10$，故 $G(s)=\\frac{10s^2}{(s^2+0.1s+1)(0.1s+1)}$。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "student",
+      "answerSourceLabel": "原卷配套学生解答（非官方）"
     },
     {
       "id": "Q246",
@@ -7015,7 +7506,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "频率混叠（ aliasing ），表现为高频成分被错误还原为低频成分。",
       "solution": "【参考解析（原回忆卷未附答案）】采样会使信号频谱以采样频率为间隔周期延拓。当采样频率不满足香农采样条件时，相邻频谱发生重叠，不同频率成分在采样后可能具有相同样本，因而无法无失真恢复原信号。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（回忆卷未附答案）"
     },
     {
       "id": "Q247",
@@ -7040,7 +7533,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$A_2=T^{-1}A_1T$，$B_2=T^{-1}B_1$，$C_2=C_1T$。",
       "solution": "【参考解析（原回忆卷未附答案）】由 $\\dot{x}_1=A_1x_1+B_1u$ 和 $x_1=Tx_2$，得 $T\\dot{x}_2=A_1Tx_2+B_1u$。左乘 $T^{-1}$ 得 $\\dot{x}_2=T^{-1}A_1Tx_2+T^{-1}B_1u$；输出方程为 $y=C_1Tx_2+D u$，比较即得。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（回忆卷未附答案）"
     },
     {
       "id": "Q248",
@@ -7065,7 +7560,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$\\omega_d=\\frac{\\pi}{T}\\,\\mathrm{rad\\cdot s^{-1}}$。",
       "solution": "【参考解析（原回忆卷未附答案）】该极点的瞬态项为 $(-0.5)^k=0.5^k e^{j\\pi k}$，幅值逐步衰减，符号在每个采样周期反转。与 $z=re^{j\\theta}$ 对应的等效采样振荡角频率为 $\\frac{|\\theta|}{T}$，这里 $\\theta=\\pi$，故 $\\omega_d=\\frac{\\pi}{T}$。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（回忆卷未附答案）"
     },
     {
       "id": "Q249",
@@ -7090,7 +7587,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$g(t)=\\left(e^{-2t}-e^{-5t}\\right)1(t)$。",
       "solution": "【参考解析（原回忆卷未附答案）】作部分分式展开：$\\frac{3}{(s+2)(s+5)}=\\frac{1}{s+2}-\\frac{1}{s+5}$。利用 $\\mathcal{L}^{-1}\\left\\{\\frac{1}{s+a}\\right\\}=e^{-at}1(t)$，得到 $g(t)=(e^{-2t}-e^{-5t})1(t)$。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（回忆卷未附答案）"
     },
     {
       "id": "Q250",
@@ -7115,7 +7614,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$\\Phi(t)=\\begin{bmatrix}\\cos2t&-\\sin2t\\\\\\sin2t&\\cos2t\\end{bmatrix}$。",
       "solution": "【参考解析（原回忆卷未附答案）】$A^2=\\begin{bmatrix}-4&0\\\\0&-4\\end{bmatrix}=-4I$。因此 $e^{At}=I\\cos2t+\\frac{A}{2}\\sin2t$。代入 $A$ 即得 $\\Phi(t)=\\begin{bmatrix}\\cos2t&-\\sin2t\\\\\\sin2t&\\cos2t\\end{bmatrix}$，它满足 $\\Phi(0)=I$ 和 $\\dot{\\Phi}=A\\Phi$。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（回忆卷未附答案）"
     },
     {
       "id": "Q251",
@@ -7140,7 +7641,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "令 $\\lambda_{1,2}=\\frac{-1.3\\pm\\sqrt{3.29}}{2}$，则 $y(t)=-1+\\frac{2.7}{\\sqrt{3.29}}\\left(e^{\\lambda_1t}-e^{\\lambda_2t}\\right)$。",
       "solution": "【参考解析（原回忆卷未附答案）】记 $A=\\begin{bmatrix}0&1\\\\0.4&-1.3\\end{bmatrix}$，则 $\\det(sI-A)=s^2+1.3s-0.4=(s-\\lambda_1)(s-\\lambda_2)$。单位阶跃下 $U(s)=\\frac1s$，且 $X(s)=(sI-A)^{-1}[x(0)+B\\frac1s]$。取第二行并化简得 $Y(s)=\\frac{-s^2+1.4s+0.4}{s(s^2+1.3s-0.4)}$。部分分式为 $Y(s)=-\\frac1s+\\frac{2.7}{\\sqrt{3.29}}\\left(\\frac{1}{s-\\lambda_1}-\\frac{1}{s-\\lambda_2}\\right)$，逆变换即得答案。代入 $t=0$ 可校验 $y(0)=-1$。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（回忆卷未附答案）"
     },
     {
       "id": "Q252",
@@ -7165,7 +7668,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$\\omega_c\\approx0.757\\,\\mathrm{rad\\cdot s^{-1}}$，相角裕度 $\\gamma\\approx91.7^\\circ$，闭环系统稳定。",
       "solution": "【参考解析（原回忆卷未附答案）】系统有一个积分环节、一个 $\\omega=5$ 的一阶零点和一个 $\\omega_n=10,\\zeta=0.8$ 的二阶振荡环节。低频渐近线斜率为 $-20\\,\\mathrm{dB/dec}$，在 $\\omega=5$ 后增加 $20\\,\\mathrm{dB/dec}$，在 $\\omega=10$ 后减少 $40\\,\\mathrm{dB/dec}$。剪切频率满足 $75^2[1+(0.2\\omega_c)^2]=\\omega_c^2[(100-\\omega_c^2)^2+(16\\omega_c)^2]$，数值解为 $\\omega_c\\approx0.7573$。该频率下 $\\varphi(\\omega_c)=-90^\\circ+\\arctan(0.2\\omega_c)-\\arg(100-\\omega_c^2+j16\\omega_c)\\approx-88.34^\\circ$，故 $\\gamma=180^\\circ+\\varphi(\\omega_c)\\approx91.66^\\circ>0$，最小相位闭环系统稳定。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（回忆卷未附答案）"
     },
     {
       "id": "Q253",
@@ -7190,7 +7695,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "增大。",
       "solution": "【参考解析（原回忆卷未附答案）】典型附加左半平面零点使闭环分子由常数变为 $\\tau s+1$，输出不仅包含原二阶响应，还包含其导数项。该导数项通常使响应提前并抬高首个峰值，因此按本题规范模型的通常结论，超调量增大。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（回忆卷未附答案）"
     },
     {
       "id": "Q254",
@@ -7215,7 +7722,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "越大。",
       "solution": "【参考解析（原回忆卷未附答案）】稳定实极点 $-\\alpha$ 对应模态 $e^{-\\alpha t}$，共轭极点的包络由其实部决定。越靠近虚轴，衰减越慢、持续时间越长，越可能成为主导极点，对动态响应影响越大。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（回忆卷未附答案）"
     },
     {
       "id": "Q255",
@@ -7240,7 +7749,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$G(s)\\approx\\frac{5}{s^2+s+2}$。",
       "solution": "【参考解析（原回忆卷未附答案）】实极点 $s=-10$ 的衰减速度明显快于二阶因子极点 $s=\\frac{-1\\pm j\\sqrt7}{2}$，故保留二阶主导部分。为保持低频增益不变，在低频下取 $s+10\\approx10$，因此 $G(s)\\approx\\frac{50}{10(s^2+s+2)}=\\frac{5}{s^2+s+2}$。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（回忆卷未附答案）"
     },
     {
       "id": "Q256",
@@ -7265,7 +7776,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$\\zeta\\approx0.456$，$\\omega_n\\approx3.530\\,\\mathrm{rad\\cdot s^{-1}}$；$K_1\\approx12.460$，$K_2\\approx0.1781$；$t_s\\approx2.485\\,\\mathrm{s}$。",
       "solution": "【参考解析（原回忆卷未附答案）】闭环特征方程为 $s^2+(1+K_1K_2)s+K_1=0$。由 $t_p=1$ 得 $\\omega_d=\\frac{\\pi}{t_p}=\\pi$。由 $\\sigma=0.2=e^{-\\frac{\\pi\\zeta}{\\sqrt{1-\\zeta^2}}}$，得 $\\zeta\\omega_n=-\\ln0.2=1.60944$，且 $\\zeta\\approx0.45595$。于是 $\\omega_n=\\sqrt{\\omega_d^2+(\\zeta\\omega_n)^2}=\\sqrt{\\pi^2+(\\ln0.2)^2}\\approx3.5299$。比较特征式得 $K_1=\\omega_n^2\\approx12.4599$，$1+K_1K_2=2\\zeta\\omega_n\\approx3.21888$，故 $K_2\\approx0.17808$。最后 $t_s\\approx\\frac{4}{\\zeta\\omega_n}=\\frac{4}{1.60944}\\approx2.4855\\,\\mathrm{s}$。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（回忆卷未附答案）"
     },
     {
       "id": "Q257",
@@ -7290,7 +7803,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "系统不是渐近稳定；有两个纯虚根 $s=\\pm j$，其余根为 $-1,-2$，属于临界情形。",
       "solution": "【参考解析（原回忆卷未附答案）】代入 $K=1$，特征多项式为 $s^4+3s^3+3s^2+3s+2=(s^2+1)(s^2+3s+2)=(s^2+1)(s+1)(s+2)$。因此根为 $\\pm j,-1,-2$。劳斯表中 $s^1$ 行出现全零，辅助方程 $2s^2+2=0$ 也给出 $\\pm j$。由于存在虚轴根，不能判定为渐近稳定。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（回忆卷未附答案）"
     },
     {
       "id": "Q258",
@@ -7315,7 +7830,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$K>1$。",
       "solution": "【参考解析（原回忆卷未附答案）】劳斯表为：$s^4$ 行 $1,K+2,2$；$s^3$ 行 $3,3K,0$；$s^2$ 行首元素 $\\frac{3(K+2)-3K}{3}=2$，第二个元素为 $2$；$s^1$ 行首元素 $\\frac{2\\cdot3K-3\\cdot2}{2}=3(K-1)$；$s^0$ 行为 $2$。渐近稳定要求第一列全部大于零，因此 $3(K-1)>0$，即 $K>1$。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（回忆卷未附答案）"
     },
     {
       "id": "Q259",
@@ -7340,7 +7857,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "稳定范围为 $0<K<240$；虚轴交点为 $s=\\pm j2\\sqrt6$，对应 $K=240$。",
       "solution": "【参考解析（原回忆卷未附答案）】开环极点为 $0,-4,-6$，无有限零点。实轴根轨迹段为 $(-\\infty,-6)$ 和 $(-4,0)$；三条渐近线的重心为 $\\sigma_a=\\frac{0-4-6}{3}=-\\frac{10}{3}$，角度为 $60^\\circ,180^\\circ,300^\\circ$。分离点满足 $\\frac{dK}{ds}=-(3s^2+20s+24)=0$，其中位于根轨迹段上的点为 $s=\\frac{-10+2\\sqrt7}{3}\\approx-1.569$。闭环特征方程为 $s^3+10s^2+24s+K=0$，劳斯条件为 $K>0$ 且 $10\\times24>K$，故 $0<K<240$。令 $s=j\\omega$ 可得 $\\omega^2=24$、$K=10\\omega^2=240$。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（回忆卷未附答案）"
     },
     {
       "id": "Q260",
@@ -7365,7 +7884,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$K=64$；另外两个极点为 $s_{1,2}=-1\\pm j\\sqrt7$；$\\zeta=\\frac{1}{2\\sqrt2}\\approx0.3536$，$\\sigma\\%\\approx30.5\\%$。",
       "solution": "【参考解析（原回忆卷未附答案）】闭环特征方程为 $D(s)=s^3+10s^2+24s+K$。由 $D(-8)=-512+640-192+K=0$ 得 $K=64$。于是 $D(s)=s^3+10s^2+24s+64=(s+8)(s^2+2s+8)$，所以另外两个极点为 $-1\\pm j\\sqrt7$。对二阶因子有 $\\omega_n^2=8$、$2\\zeta\\omega_n=2$，故 $\\zeta=\\frac{1}{\\sqrt8}=\\frac{1}{2\\sqrt2}$。超调量为 $\\sigma\\%=e^{-\\frac{\\pi\\zeta}{\\sqrt{1-\\zeta^2}}}\\times100\\%=e^{-\\frac{\\pi}{\\sqrt7}}\\times100\\%\\approx30.5\\%$。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（回忆卷未附答案）"
     },
     {
       "id": "Q261",
@@ -7390,7 +7911,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "任意 $K>0$ 时闭环稳定；$K=2$ 时，单位阶跃稳态误差为 $0$，单位斜坡稳态误差为 $0.5$。",
       "solution": "【参考解析（原回忆卷未附答案）】$G(j\\omega)=-\\frac{K}{1+\\omega^2}-j\\frac{K}{\\omega(1+\\omega^2)}$。正频段曲线位于第三象限，随 $\\omega$ 从 $0^+$ 增至 $+\\infty$，由负实轴方向的无穷远处趋近原点；积分环节需补画顺时针无穷大圆弧，完整曲线不包围 $-1+j0$ 点。开环无右半平面极点，因此闭环稳定。也可由 $s^2+s+K=0$ 在 $K>0$ 时劳斯稳定验证。系统为Ⅰ型，$K_v=\\lim_{s\\to0}sG(s)=K$，所以阶跃误差 $e_{ss}=0$，斜坡误差 $e_{ss}=\\frac1K=0.5$。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（回忆卷未附答案）"
     },
     {
       "id": "Q262",
@@ -7415,7 +7938,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$e_{ss}(t)=6\\sqrt2\\sin\\left(2t+\\frac{\\pi}{4}\\right)+3\\sqrt2\\cos\\left(2t+\\frac{\\pi}{4}\\right)$，也可写为 $e_{ss}(t)=3\\sqrt{10}\\sin\\left(2t+\\frac{\\pi}{4}+\\arctan\\frac12\\right)$。",
       "solution": "【参考解析（原回忆卷未附答案）】误差传递函数为 $\\frac{E(s)}{R(s)}=\\frac{1}{1+G(s)}=\\frac{s(s+2)}{s^2+2s+4}$。在输入角频率 $\\omega=2$ 处，代入 $s=j2$，得 $H_e(j2)=\\frac{j2(j2+2)}{(j2)^2+2(j2)+4}=\\frac{-4+j4}{j4}=1+j=\\sqrt2e^{j\\frac{\\pi}{4}}$。因此两个同频正弦分量均被放大 $\\sqrt2$ 倍并超前 $45^\\circ$，从而 $e_{ss}(t)=6\\sqrt2\\sin(2t+\\frac{\\pi}{4})+3\\sqrt2\\cos(2t+\\frac{\\pi}{4})$。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析（回忆卷未附答案）"
     },
     {
       "id": "Q263",
@@ -7440,7 +7965,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "给定值",
       "solution": "反馈控制系统将给定值与反馈量比较，形成偏差信号，再由控制器根据偏差产生控制作用。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q264",
@@ -7465,7 +7992,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "输入；扰动",
       "solution": "复合控制把反馈控制与前馈控制结合起来，常分为按输入信号补偿和按扰动信号补偿两种形式。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q265",
@@ -7490,7 +8019,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$G(s)=G_1(s)+G_2(s)$",
       "solution": "并联环节具有相同输入，总输出为各支路输出之和，因此 $C(s)=G_1(s)R(s)+G_2(s)R(s)$，故 $G(s)=G_1(s)+G_2(s)$。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q266",
@@ -7516,7 +8047,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$G(s)=\\dfrac{10}{s+0.2}-\\dfrac{5}{s+0.5}$",
       "solution": "零初始条件下，单位脉冲响应的拉普拉斯变换就是系统传递函数。由 $\\mathcal{L}\\{e^{-at}\\}=\\dfrac{1}{s+a}$，得 $G(s)=\\dfrac{10}{s+0.2}-\\dfrac{5}{s+0.5}$。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q267",
@@ -7541,7 +8074,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "开环极点；开环零点（不足的支路终止于无穷远处）",
       "solution": "当根轨迹增益由零增大到无穷大时，闭环极点从开环极点出发，并趋向有限开环零点或无穷远处的开环零点。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q268",
@@ -7566,7 +8101,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "结构；参数",
       "solution": "数学模型描述系统自身各变量之间的关系，由系统固有结构和参数决定，不随外部输入或初始条件改变。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q269",
@@ -7592,7 +8129,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$A(\\omega)=\\dfrac{K}{\\omega^2\\sqrt{1+T^2\\omega^2}}$；$\\varphi(\\omega)=-180^\\circ-\\arctan(T\\omega)$",
       "solution": "令 $s=j\\omega$，得 $G(j\\omega)=\\dfrac{K}{(j\\omega)^2(1+jT\\omega)}$。两个积分环节贡献 $-180^\\circ$ 相角，惯性环节贡献 $-\\arctan(T\\omega)$，分别求模和相角即得答案。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q270",
@@ -7616,7 +8155,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "稳定性；准确性",
       "solution": "控制系统通常要求稳定、快速、准确。其中稳定性是系统能够正常工作的首要条件，准确性常用稳态误差衡量。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q271",
@@ -7642,7 +8183,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "零初始条件下输出量的拉普拉斯变换与输入量的拉普拉斯变换之比；$G(s)=\\dfrac{1}{Ts+1}$；$G(s)=\\dfrac{\\omega_n^2}{s^2+2\\zeta\\omega_n s+\\omega_n^2}$",
       "solution": "传递函数定义必须强调线性定常系统和零初始条件。一阶系统用时间常数 $T$ 表示，二阶系统用无阻尼自然频率 $\\omega_n$ 和阻尼比 $\\zeta$ 表示。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q272",
@@ -7668,7 +8211,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "劳斯判据；奈奎斯特判据",
       "solution": "劳斯判据由闭环特征多项式系数判断右半平面极点数；奈奎斯特判据利用开环频率特性判断闭环稳定性；根轨迹则直接反映闭环极点随参数变化的规律。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q273",
@@ -7693,7 +8238,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$L(\\omega)=20\\lg A(\\omega)$，单位为 $\\mathrm{dB}$；$\\lg\\omega$，或按对数分度的 $\\omega$",
       "solution": "伯德图用对数坐标压缩频率范围，幅值取 $20\\lg A(\\omega)$，频率轴按对数分度，从而可将各环节幅频特性近似为分段直线。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q274",
@@ -7719,7 +8266,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$P$ 为右半 $s$ 平面的开环极点数；$Z$ 为右半 $s$ 平面的闭环极点数；$R$ 为奈奎斯特曲线逆时针包围 $(-1,j0)$ 点的整圈数",
       "solution": "奈奎斯特判据通过开环幅相曲线对临界点的包围情况，将开环右半平面极点数与闭环右半平面极点数联系起来。闭环稳定的必要条件是 $Z=0$。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q275",
@@ -7744,7 +8293,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$t_s$ 是响应到达并保持在终值的 $5\\%$ 或 $2\\%$ 误差带内所需的最短时间；$\\sigma\\%=\\dfrac{h(t_p)-h(\\infty)}{h(\\infty)}\\times100\\%$",
       "solution": "调节时间反映暂态过程持续时间；超调量用响应峰值 $h(t_p)$ 超出稳态值 $h(\\infty)$ 的部分占稳态值的百分比表示。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q276",
@@ -7770,7 +8321,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$u(t)=K_p\\left[e(t)+\\dfrac{1}{T_i}\\int_0^t e(\\tau)\\,d\\tau+T_d\\dfrac{de(t)}{dt}\\right]$；$G_c(s)=K_p\\left(1+\\dfrac{1}{T_i s}+T_d s\\right)$",
       "solution": "PID 控制由比例、积分和微分三部分组成。对时域表达式在零初始条件下作拉普拉斯变换，其中积分对应 $\\dfrac{1}{s}$，微分对应 $s$，即得控制器传递函数。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q277",
@@ -7795,7 +8348,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "在右半 $s$ 平面不存在开环极点和开环零点的系统",
       "solution": "最小相位系统的开环传递函数在右半平面既无极点也无零点，其幅频特性与相频特性之间具有确定对应关系。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q278",
@@ -7825,7 +8380,9 @@ window.HIT_BANK = {
       ],
       "answer": "D",
       "solution": "负反馈本身并不必然保证稳定、改善动态性能或完全消除扰动误差，其效果取决于系统结构与参数。通常还需合理调整增益、校正装置等参数。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q279",
@@ -7855,7 +8412,9 @@ window.HIT_BANK = {
       ],
       "answer": "A",
       "solution": "增加开环极点通常使根轨迹向右半平面移动，并增加相位滞后，不利于稳定。适当增加开环零点或采用超前校正可提供相位超前，改善稳定裕度。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q280",
@@ -7886,7 +8445,9 @@ window.HIT_BANK = {
       ],
       "answer": "C",
       "solution": "特征多项式可分解为 $D(s)=(s+3)(s^2+2)$，故特征根为 $s_1=-3$，$s_{2,3}=\\pm j\\sqrt{2}$。系统具有一对非重虚轴极点，其余极点位于左半平面，因此临界稳定。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q281",
@@ -7916,7 +8477,9 @@ window.HIT_BANK = {
       ],
       "answer": "D",
       "solution": "常规 $180^\\circ$ 根轨迹对应 $1+G(s)H(s)=0$，即 $G(s)H(s)=-1$；当标准方程为 $G(s)H(s)=1$ 时，相角条件变为 $2k\\pi$，应绘制 $0^\\circ$ 根轨迹。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q282",
@@ -7947,7 +8510,9 @@ window.HIT_BANK = {
       ],
       "answer": "A",
       "solution": "相角裕度主要反映系统的相对稳定性和平稳性。相角裕度越小，通常闭环阻尼越弱、超调越大，因此它与超调量的关系最密切。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q283",
@@ -7977,7 +8542,9 @@ window.HIT_BANK = {
       ],
       "answer": "B",
       "solution": "该校正装置的零点为 $-100$，极点为 $-10$，极点更靠近原点。其相角为 $\\arctan(0.01\\omega)-\\arctan(0.1\\omega)<0$，提供相位滞后，故为滞后校正装置。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q284",
@@ -8007,7 +8574,9 @@ window.HIT_BANK = {
       ],
       "answer": "B",
       "solution": "在 $\\omega=1$ 处，B 的相角为 $\\arctan10-\\arctan0.1\\approx78.6^\\circ$；A、C 提供的正相角均较小，D 提供负相角。因此 B 在该频率处提供的相位超前角最大。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q285",
@@ -8037,7 +8606,9 @@ window.HIT_BANK = {
       ],
       "answer": "B",
       "solution": "传递函数是系统固有的数学模型，只取决于系统结构与参数，与给定输入和扰动的具体形式无关。B 将系统响应与系统固有特性混为一谈，因此错误。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q286",
@@ -8067,7 +8638,9 @@ window.HIT_BANK = {
       ],
       "answer": "C",
       "solution": "增加积分环节可提高系统型别，提高开环增益可减小相应稳态误差，扰动补偿可减小扰动引起的误差。单纯增加微分环节主要用于改善动态性能，不能直接提高稳态精度。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q287",
@@ -8097,7 +8670,9 @@ window.HIT_BANK = {
       ],
       "answer": "D",
       "solution": "闭环极点的实部绝对值决定相应暂态分量的衰减速度。主导极点越靠近虚轴，其实部绝对值越小，暂态分量衰减越慢，调节时间越长。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q288",
@@ -8127,7 +8702,9 @@ window.HIT_BANK = {
       ],
       "answer": "C",
       "solution": "将各惯性环节写成时间常数标准形：$G(s)=\\dfrac{50}{(2s+1)\\cdot5(0.2s+1)}=\\dfrac{10}{(2s+1)(0.2s+1)}$，因此开环增益为 $K=10$。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q289",
@@ -8157,7 +8734,9 @@ window.HIT_BANK = {
       ],
       "answer": "B",
       "solution": "根轨迹起点就是开环极点。原点处的两个开环极点对应 $s^2$ 分母因子，即两个串联积分环节，因此系统为Ⅱ型系统。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q290",
@@ -8188,7 +8767,9 @@ window.HIT_BANK = {
       ],
       "answer": "B",
       "solution": "合适的开环零点可提供相位超前，使根轨迹左移并改善阻尼、快速性和稳定裕度，但并不能据此断言系统信噪比一定增加。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q291",
@@ -8219,7 +8800,9 @@ window.HIT_BANK = {
       ],
       "answer": "A",
       "solution": "低频段反映系统型别和开环增益，而静态误差系数及稳态误差正是由这些低频特性决定的。中频段主要影响稳定裕度和动态性能。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q292",
@@ -8250,7 +8833,9 @@ window.HIT_BANK = {
       ],
       "answer": "D",
       "solution": "稳定系统的脉冲响应应随时间衰减或有界。D 中 $h(t)=8e^{0.4t}$ 随时间指数增长，对应右半平面极点 $s=0.4$，故系统不稳定；其余各项均对应左半平面极点。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q293",
@@ -8281,7 +8866,9 @@ window.HIT_BANK = {
       ],
       "answer": "C",
       "solution": "在系统稳定且误差系数有限的条件下，增大开环增益可增大静态误差系数，从而减小稳态误差。Ⅰ型系统跟踪斜坡输入存在有限误差；常用误差公式含 $sR(s)$；增加积分环节可能降低稳定裕度。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q294",
@@ -8311,7 +8898,9 @@ window.HIT_BANK = {
       ],
       "answer": "A",
       "solution": "经典传递函数以拉普拉斯变换为基础，适用于零初始条件下的单输入、单输出线性定常系统。C 未限定线性，B 为时变系统，D 为非线性系统。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q295",
@@ -8341,7 +8930,9 @@ window.HIT_BANK = {
       ],
       "answer": "B",
       "solution": "单位负反馈系统的闭环特征方程为 $1+G(s)=0$。代入 $G(s)=\\dfrac{5}{s(s+1)}$，两边同乘 $s(s+1)$，得到 $s(s+1)+5=0$。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q296",
@@ -8372,7 +8963,9 @@ window.HIT_BANK = {
       ],
       "answer": "D",
       "solution": "中频段包含幅值穿越频率，决定相角裕度、幅值裕度及闭环阻尼，因而主要影响超调量、调节时间等动态性能。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q297",
@@ -8403,7 +8996,9 @@ window.HIT_BANK = {
       ],
       "answer": "A",
       "solution": "线性系统稳定性由闭环极点决定，全部闭环极点位于左半平面即可保证稳定。负实数极点对应非振荡衰减分量；零点会影响响应形状；开环不稳定并不必然导致闭环不稳定。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q298",
@@ -8434,7 +9029,9 @@ window.HIT_BANK = {
       ],
       "answer": "A",
       "solution": "设 $G(s)H(s)=\\dfrac{N(s)}{D(s)}$，则 $F(s)=\\dfrac{D(s)+N(s)}{D(s)}$。其极点来自开环极点，其零点对应闭环特征方程的根，即闭环极点，所以 A 错误。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q299",
@@ -8465,7 +9062,9 @@ window.HIT_BANK = {
       ],
       "answer": "A",
       "solution": "PI 控制器含积分因子 $\\dfrac{1}{s}$，可使系统型别提高一型，从而消除或减小特定输入下的稳态误差。积分可能降低稳定裕度，且稳态误差是否为零还取决于输入类型和系统稳定性。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q300",
@@ -8496,7 +9095,9 @@ window.HIT_BANK = {
       ],
       "answer": "C",
       "solution": "特征方程各项系数同为正是稳定的必要条件而非充分条件；在首项系数规范为正时，出现负系数即可判定不稳定。开环右半平面极点不必然导致闭环不稳定，正相角裕度和足够幅值裕度通常表明闭环稳定。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q301",
@@ -8522,7 +9123,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "阻尼比较小时，时域超调量大、振荡明显；频域相角裕度小、谐振峰值大，系统相对稳定性较差。",
       "solution": "二阶系统超调量为 $\\sigma\\%=e^{-\\pi\\zeta/\\sqrt{1-\\zeta^2}}\\times100\\%$，因此 $\\zeta$ 越小，超调越大，阶跃响应振荡越明显。频域中，小阻尼对应较小的相角裕度和较大的谐振峰值，说明闭环极点更靠近虚轴，稳定裕度较低。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q302",
@@ -8548,7 +9151,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "通常要求穿越频率附近以每十倍频程 $-20\\ \\mathrm{dB}$ 的斜率穿越 $0\\ \\mathrm{dB}$ 线，可使相角裕度约为 $30^\\circ$ 至 $60^\\circ$。",
       "solution": "穿越频率附近的中频段决定闭环动态性能。以每十倍频程 $-20\\ \\mathrm{dB}$ 穿越时，开环相角通常不会过度接近 $-180^\\circ$，可取得适当相角裕度；若以每十倍频程 $-40\\ \\mathrm{dB}$ 或更陡斜率穿越，附加相位滞后较大，稳定裕度往往不足。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q303",
@@ -8574,7 +9179,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "增加适当的开环零点，根轨迹通常向 $s$ 左半平面弯曲或移动；增加开环极点，根轨迹通常向 $s$ 右半平面弯曲或移动。",
       "solution": "开环零点提供附加正相角，使闭环极点更易获得较大的左移量，通常有利于提高阻尼和稳定性；开环极点增加相位滞后及根轨迹渐近线数量，使根轨迹趋向右方，通常降低稳定裕度。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q304",
@@ -8600,7 +9207,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "渐近线交点为 $(-2,0)$，角度为 $60^\\circ$、$180^\\circ$、$300^\\circ$；分离点为 $d=-1$，对应 $K_r=4$；虚轴交点为 $s=\\pm3j$，对应 $K_r=54$。稳定且欠阻尼时 $4<K_r<54$，即 $\\dfrac{4}{9}<K<6$。",
       "solution": "开环极点为 $0,-3,-3$，无有限零点，共有三条根轨迹。渐近线中心为 $\\sigma_a=\\dfrac{0-3-3}{3}=-2$，角度为 $\\dfrac{(2k+1)180^\\circ}{3}$。由 $\\dfrac{1}{d}+\\dfrac{2}{d+3}=0$ 得分离点 $d=-1$，此时 $K_r=-d(d+3)^2=4$。闭环特征方程为 $s^3+6s^2+9s+K_r=0$；令 $s=j\\omega$，得 $\\omega=3$、$K_r=54$。故稳定范围为 $0<K_r<54$，欠阻尼稳定范围为 $4<K_r<54$，再用 $K=\\dfrac{K_r}{9}$ 换算。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q305",
@@ -8626,7 +9235,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "① $\\sigma\\%=52.7\\%$，$t_s=1.6\\ \\mathrm{s}$，$t_p=0.26\\ \\mathrm{s}$；② $\\sigma\\%=1.5\\%$，$t_s=0.4\\ \\mathrm{s}$，$t_p=0.42\\ \\mathrm{s}$；③ $\\sigma\\%=25.4\\%$，$t_s=0.4\\ \\mathrm{s}$，$t_p=0.14\\ \\mathrm{s}$；④ $\\sigma\\%=25.4\\%$，$t_s=1.6\\ \\mathrm{s}$，$t_p=0.55\\ \\mathrm{s}$。超调量只与 $\\zeta$ 有关；$T$ 一定时，增大 $\\zeta$ 可减小超调和调节时间但增大峰值时间；$\\zeta$ 一定时，增大 $T$ 会增大调节时间和峰值时间。",
       "solution": "与标准二阶系统比较得 $\\omega_n=\\dfrac{1}{T}$。采用 $\\sigma\\%=e^{-\\pi\\zeta/\\sqrt{1-\\zeta^2}}\\times100\\%$、$t_s=\\dfrac{4}{\\zeta\\omega_n}=\\dfrac{4T}{\\zeta}$（$2\\%$ 误差带）和 $t_p=\\dfrac{\\pi}{\\omega_n\\sqrt{1-\\zeta^2}}=\\dfrac{\\pi T}{\\sqrt{1-\\zeta^2}}$，逐组代入即得以上结果。超调公式不含 $T$，故 $T$ 只改变响应的时间尺度。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q306",
@@ -8652,7 +9263,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "① 当 $K>0$ 时闭环系统稳定；② $K=8$；③ $\\omega_c\\approx2.7\\ \\mathrm{rad\\cdot s^{-1}}$，相角裕度 $\\gamma\\approx20^\\circ$。",
       "solution": "开环无右半平面极点，奈奎斯特曲线不包围 $(-1,j0)$ 点，故 $K>0$ 时闭环稳定。系统为Ⅰ型，位置误差系数 $K_p=\\infty$，速度误差系数 $K_v=K$，因此 $e_{ss}=\\dfrac{2}{K}=0.25$，得 $K=8$。再由 $\\dfrac{8}{\\omega_c\\sqrt{1+\\omega_c^2}}=1$ 得 $\\omega_c\\approx2.7$，所以 $\\gamma=180^\\circ-90^\\circ-\\arctan\\omega_c\\approx20^\\circ$。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q307",
@@ -8678,7 +9291,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$e_{ss}=\\dfrac{1}{k}$。要使 $e_{ss}<0.2$ 需 $k>5$，而劳斯稳定条件为 $0<k<6$，因此当 $5<k<6$ 时可以同时满足稳态误差和稳定性要求。",
       "solution": "系统为Ⅰ型，速度误差系数 $K_v=\\lim_{s\\to0}sG(s)=k$，故单位斜坡输入下 $e_{ss}=\\dfrac{1}{K_v}=\\dfrac{1}{k}$。闭环特征方程为 $2s^3+3s^2+(1+0.5k)s+k=0$。劳斯条件要求 $k>0$ 且 $3(1+0.5k)>2k$，即 $0<k<6$。联立 $\\dfrac{1}{k}<0.2$ 得 $5<k<6$。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q308",
@@ -8704,7 +9319,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "等效根轨迹方程为 $1+\\dfrac{K^*s}{s^2+2s+10}=0$，$K^*=10k_s$。起点为 $-1\\pm3j$，有限零点为 $0$，分离点为 $-\\sqrt{10}\\approx-3.16$，对应 $K^*\\approx4.33$、$k_s\\approx0.433$。$0<k_s<0.433$ 为欠阻尼，$k_s=0.433$ 为临界阻尼，$k_s>0.433$ 为过阻尼；$k_s\\geq0$ 时系统稳定。",
       "solution": "闭环特征方程为 $s^2+(2+10k_s)s+10=0$，改写为 $1+\\dfrac{10k_s s}{s^2+2s+10}=0$。等效开环极点为 $-1\\pm3j$，零点为 $0$，实轴根轨迹位于 $(-\\infty,0]$。由 $\\dfrac{d}{ds}\\left(\\dfrac{s}{s^2+2s+10}\\right)=0$ 得 $s^2=10$，合理分离点为 $s=-\\sqrt{10}$。代回得 $K^*=2\\sqrt{10}-2\\approx4.33$，故 $k_s\\approx0.433$。随着 $k_s$ 增大，阻尼比增大，系统依次经历欠阻尼、临界阻尼和过阻尼状态。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q309",
@@ -8730,7 +9347,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$G(s)=\\dfrac{100\\left(1+\\dfrac{s}{10}\\right)}{s^2\\left(1+\\dfrac{s}{100}\\right)}$",
       "solution": "低频段斜率表明系统含两个积分环节，故分母含 $s^2$；在 $\\omega=10$ 处斜率增加每十倍频程 $20\\ \\mathrm{dB}$，对应一阶微分因子 $1+\\dfrac{s}{10}$；在 $\\omega=100$ 处斜率减少每十倍频程 $20\\ \\mathrm{dB}$，对应惯性因子 $1+\\dfrac{s}{100}$。结合 $K=100$，即得 $G(s)=\\dfrac{100(1+0.1s)}{s^2(1+0.01s)}$。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q310",
@@ -8756,7 +9375,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "取 $K=20$，串联超前校正网络为 $G_c(s)=\\dfrac{1+0.306s}{1+0.09s}$。校正后 $G(s)G_c(s)=\\dfrac{20(1+0.306s)}{s(s+1)(1+0.09s)}$，相角裕度约为 $43^\\circ$，幅值裕度为无穷大，满足要求。",
       "solution": "由 $e_{ss}=\\dfrac{1}{K}\\leq0.05$，取 $K=20$。未校正时 $\\omega_c\\approx4.47\\ \\mathrm{rad\\cdot s^{-1}}$，相角裕度约 $12.6^\\circ$。预留 $5^\\circ$ 补偿量，所需最大超前角 $\\varphi_m\\approx40^\\circ-12.6^\\circ+5^\\circ=32.4^\\circ$，取 $33^\\circ$。由 $a=\\dfrac{1+\\sin\\varphi_m}{1-\\sin\\varphi_m}\\approx3.4$，并令新的穿越频率 $\\omega_m\\approx6\\ \\mathrm{rad\\cdot s^{-1}}$，得 $T=\\dfrac{1}{\\omega_m\\sqrt a}\\approx0.09$，$aT\\approx0.306$。校验相角裕度约 $43^\\circ$，且开环相角始终大于 $-180^\\circ$，幅值裕度为无穷大。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q311",
@@ -8782,7 +9403,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$\\sigma\\%\\approx16.3\\%$；按 $5\\%$ 误差带 $t_s\\approx1.2\\ \\mathrm{s}$，按 $2\\%$ 误差带 $t_s\\approx1.6\\ \\mathrm{s}$。",
       "solution": "闭环传递函数为 $\\Phi(s)=\\dfrac{25}{s^2+5s+25}$。与标准二阶系统比较得 $\\omega_n=5\\ \\mathrm{rad\\cdot s^{-1}}$、$2\\zeta\\omega_n=5$，故 $\\zeta=0.5$。于是 $\\sigma\\%=e^{-\\pi\\zeta/\\sqrt{1-\\zeta^2}}\\times100\\%\\approx16.3\\%$。由 $t_s=\\dfrac{3}{\\zeta\\omega_n}$ 或 $\\dfrac{4}{\\zeta\\omega_n}$ 分别得 $1.2\\ \\mathrm{s}$ 和 $1.6\\ \\mathrm{s}$。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q312",
@@ -8808,7 +9431,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "① $G_0(s)=\\dfrac{100}{s(0.1s+1)(0.05s+1)}$，$\\gamma_0\\approx-28^\\circ$，原闭环系统不稳定；② $G_c(s)=\\dfrac{3.125s+1}{100s+1}$；③ $G_0(s)G_c(s)=\\dfrac{100(3.125s+1)}{s(0.1s+1)(0.05s+1)(100s+1)}$，校正后闭环系统稳定。",
       "solution": "原系统在 $\\omega_c=24.3$ 处的相角为 $\\varphi_0=-90^\\circ-\\arctan(0.1\\omega_c)-\\arctan(0.05\\omega_c)\\approx-208^\\circ$，故 $\\gamma_0=180^\\circ+\\varphi_0\\approx-28^\\circ$。校正装置零点转折频率为 $0.32$、极点转折频率为 $0.01$，故 $G_c(s)=\\dfrac{3.125s+1}{100s+1}$。校正后闭环特征方程为 $0.5s^4+15.005s^3+100.15s^2+313.5s+100=0$。劳斯表首列依次为 $0.5$、$15.005$、$89.7$、$296.8$、$100$，全部为正，因此系统稳定。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q313",
@@ -8834,7 +9459,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$k\\approx166.7\\ \\mathrm{N\\cdot m^{-1}}$，$m\\approx135.5\\ \\mathrm{kg}$，$c\\approx99.2\\ \\mathrm{N\\cdot s\\cdot m^{-1}}$。",
       "solution": "系统方程为 $m\\ddot y+c\\dot y+ky=F$，故 $G(s)=\\dfrac{Y(s)}{F(s)}=\\dfrac{1}{ms^2+cs+k}$。由终值定理，$y(\\infty)=\\dfrac{10}{k}=0.06$，得 $k=166.7$。超调量为 $\\dfrac{0.08-0.06}{0.06}=33.3\\%$，由 $\\sigma\\%=e^{-\\pi\\zeta/\\sqrt{1-\\zeta^2}}\\times100\\%$ 得 $\\zeta\\approx0.33$。由 $t_p=\\dfrac{\\pi}{\\omega_n\\sqrt{1-\\zeta^2}}=3$ 得 $\\omega_n\\approx1.109\\ \\mathrm{rad\\cdot s^{-1}}$。最后利用 $\\omega_n^2=\\dfrac{k}{m}$、$2\\zeta\\omega_n=\\dfrac{c}{m}$，得 $m\\approx135.5\\ \\mathrm{kg}$、$c\\approx99.2\\ \\mathrm{N\\cdot s\\cdot m^{-1}}$。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q314",
@@ -8860,7 +9487,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$\\omega_c=\\sqrt5\\approx2.236\\ \\mathrm{rad\\cdot s^{-1}}$，$G(s)H(s)=\\dfrac{2.236(s+1)}{s^2(0.2s+1)}$。阶跃和斜坡输入的稳态误差均为 $0$；单位加速度输入下 $e_{ss}=\\dfrac{1}{K_a}\\approx0.447$。相角裕度 $\\gamma\\approx41.81^\\circ$，估算 $\\sigma\\%\\approx36\\%$，$t_s\\approx4.74\\ \\mathrm{s}$。",
       "solution": "由图可辨识 $G(s)H(s)=\\dfrac{K(s+1)}{s^2(0.2s+1)}$，且 $\\omega_c=\\sqrt{1\\times5}=\\sqrt5$。由渐近幅频关系得 $K=\\omega_c=2.236$。系统为Ⅱ型，故阶跃、斜坡稳态误差均为零，加速度误差系数 $K_a=K=2.236$，所以单位加速度输入下 $e_{ss}=\\dfrac{1}{K_a}=0.447$。相角裕度为 $\\gamma=\\arctan\\omega_c-\\arctan(0.2\\omega_c)\\approx41.81^\\circ$。代入 $\\sigma\\%=0.16+0.4\\left(\\dfrac{1}{\\sin\\gamma}-1\\right)$ 得约 $36\\%$；代入 $t_s=\\dfrac{\\pi}{\\omega_c}\\left[2+1.5\\left(\\dfrac{1}{\\sin\\gamma}-1\\right)+2.5\\left(\\dfrac{1}{\\sin\\gamma}-1\\right)^2\\right]$ 得约 $4.74\\ \\mathrm{s}$。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q315",
@@ -8885,7 +9514,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "闭环控制系统。",
       "solution": "输出量被反馈到输入端后，系统能够根据给定值与反馈值之间的偏差实施控制，这种具有反向联系的控制方式构成闭环控制系统。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q316",
@@ -8910,7 +9541,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "参数；结构；无关。",
       "solution": "线性定常系统的传递函数由系统自身的结构和参数决定。输入信号及初始条件影响系统的具体响应，但不改变传递函数本身。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q317",
@@ -8936,7 +9569,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "阻尼比 $\\zeta$；大。",
       "solution": "典型二阶系统的超调量为 $\\sigma\\%=e^{-\\frac{\\pi\\zeta}{\\sqrt{1-\\zeta^2}}}\\times100\\%$。该式只含阻尼比 $\\zeta$，且 $\\zeta$ 减小时超调量增大。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q318",
@@ -8961,7 +9596,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$x_{ss}(t)=\\frac{1}{\\sqrt{101}}\\sin\\left(2t-\\arctan 10\\right)$。",
       "solution": "输入角频率为 $\\omega=2$，故 $G(j2)=\\frac{1}{1+j10}$。其幅值为 $\\frac{1}{\\sqrt{101}}$，相角为 $-\\arctan10$，因此输出幅值乘以该幅频值，相位加上该相角。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q319",
@@ -8986,7 +9623,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "超前校正装置。",
       "solution": "当 $a>1$ 时，零点 $-\\frac{1}{aT}$ 比极点 $-\\frac{1}{T}$ 更靠近原点，装置在工作频段内产生正相角，属于超前校正。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q320",
@@ -9011,7 +9650,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$\\omega_s>2\\omega_{\\max}$。",
       "solution": "根据香农采样定理，采样频率必须高于信号最高频率的两倍，才能避免频谱混叠，并由采样信号无失真恢复原连续信号。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q321",
@@ -9041,7 +9682,9 @@ window.HIT_BANK = {
       ],
       "answer": "D. 按偏差信号控制。",
       "solution": "闭环系统将输出反馈到输入端，以给定值与反馈值之差形成偏差信号，再根据偏差实施控制，因此属于按偏差控制。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q322",
@@ -9071,7 +9714,9 @@ window.HIT_BANK = {
       ],
       "answer": "B. 校正装置本身对高频幅值进行衰减。",
       "solution": "滞后校正主要利用其高频幅值衰减作用降低截止频率，从而提高相角裕度；其低频增益基本不变，因此可保持系统的稳态精度。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q323",
@@ -9096,7 +9741,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$G_k(s)=\\frac{20(s+1)}{s^2(s+10)}$；$\\Phi(s)=\\frac{10(s+1)}{s^3+10s^2+20s+20}$；闭环系统稳定。",
       "solution": "1）$G_k=G_1G_2H=\\frac{20(s+1)}{s^2(s+10)}$，而 $\\Phi=\\frac{G_1G_2}{1+G_1G_2H}=\\frac{10(s+1)}{s^3+10s^2+20s+20}$。2）特征方程为 $s^3+10s^2+20s+20=0$，劳斯表首列为 $1,10,18,20$，均大于零，故系统稳定。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q324",
@@ -9122,7 +9769,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$K_1=1.44$，$K_t=0.111$。",
       "solution": "闭环传递函数为 $\\Phi(s)=\\frac{25K_1}{s^2+(8+25K_1K_t)s+25K_1}$。与标准二阶形式比较，$25K_1=\\omega_n^2=36$，得 $K_1=1.44$；又 $8+25K_1K_t=2\\zeta\\omega_n=12$，解得 $K_t=\\frac{4}{36}=0.111$。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q325",
@@ -9148,7 +9797,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$\\zeta=0.5$，$\\omega_n=5\\ \\mathrm{rad\\cdot s^{-1}}$，$\\sigma\\%=16.3\\%$，$t_s=1.4\\ \\mathrm{s}$；三种输入下的稳态误差依次为 $0$、$0.2$、$\\infty$。",
       "solution": "闭环传递函数为 $\\Phi(s)=\\frac{25}{s^2+5s+25}$，故 $\\omega_n^2=25$、$2\\zeta\\omega_n=5$，得 $\\omega_n=5$、$\\zeta=0.5$。由二阶系统公式得 $\\sigma\\%=e^{-\\frac{\\pi\\zeta}{\\sqrt{1-\\zeta^2}}}\\times100\\%=16.3\\%$，$t_s\\approx\\frac{3.5}{\\zeta\\omega_n}=1.4\\ \\mathrm{s}$。系统为Ⅰ型且 $K_v=5$，所以阶跃、斜坡和加速度输入的误差分别为 $0$、$\\frac{1}{5}$、$\\infty$。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q326",
@@ -9174,7 +9825,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$G(s)=\\frac{10}{s(s+1)}$，$\\omega_c=\\sqrt{10}\\approx3.16\\ \\mathrm{rad\\cdot s^{-1}}$。",
       "solution": "由低频斜率及转折频率可辨识出 $G(s)=\\frac{10}{s(s+1)}$。按原解答的渐近计算，在 $\\omega_c>1$ 时有 $20\\lg\\frac{10}{\\omega_c^2}=0$，故 $\\omega_c=\\sqrt{10}\\approx3.16\\ \\mathrm{rad\\cdot s^{-1}}$。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q327",
@@ -9200,7 +9853,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "转折频率为 $10$ 和 $25\\ \\mathrm{rad\\cdot s^{-1}}$，三段斜率依次为 $-20$、$-40$、$-60\\ \\mathrm{dB/dec}$；$\\omega_c\\approx10\\ \\mathrm{rad\\cdot s^{-1}}$，$\\gamma\\approx23.2^\\circ$。",
       "solution": "$20\\lg10=20\\ \\mathrm{dB}$，低频段以 $-20\\ \\mathrm{dB/dec}$ 下降，在 $10$、$25\\ \\mathrm{rad\\cdot s^{-1}}$ 处各再减少 $20\\ \\mathrm{dB/dec}$。相角为 $\\varphi(\\omega)=-90^\\circ-\\arctan0.1\\omega-\\arctan0.04\\omega$。按渐近幅频特性，$\\frac{10}{0.1\\omega_c^2}=1$，得 $\\omega_c=10$，故 $\\varphi(\\omega_c)\\approx-156.8^\\circ$，$\\gamma=180^\\circ+\\varphi(\\omega_c)=23.2^\\circ$。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q328",
@@ -9225,7 +9880,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$G(z)=\\frac{0.5(1-e^{-2})z}{(z-1)(z-e^{-2})}$；闭环特征根为 $z_{1,2}\\approx0.35\\pm j0.11$，系统稳定。",
       "solution": "对零阶保持器与 $G_1(s)$ 的组合作 $z$ 变换，并代入 $T=0.2$，得 $G(z)=\\frac{0.5(1-e^{-2})z}{(z-1)(z-e^{-2})}$。闭环特征方程为 $(z-1)(z-e^{-2})+0.5(1-e^{-2})z=0$，即 $z^2-(0.5+1.5e^{-2})z+e^{-2}=0$。其两根模均小于 $1$，故闭环系统稳定。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q329",
@@ -9250,7 +9907,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "给定量；反馈量。",
       "solution": "反馈控制系统将给定量和输出反馈量进行比较，所得偏差作为控制器的输入，因此控制作用建立在二者之差上。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q330",
@@ -9275,7 +9934,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "输入；扰动。",
       "solution": "复合控制在反馈控制基础上增加前馈通道。前馈信号可以取自给定输入，也可以取自可测扰动，分别形成按输入和按扰动的复合控制。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q331",
@@ -9300,7 +9961,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$G(s)=G_1(s)+G_2(s)$。",
       "solution": "并联环节的输入相同，输出为各支路输出之和，因此 $C(s)=[G_1(s)+G_2(s)]R(s)$。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q332",
@@ -9326,7 +9989,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$\\omega_n=\\sqrt{2}$；$\\zeta=\\frac{\\sqrt{2}}{2}\\approx0.707$；$s^2+2s+2=0$；衰减振荡。",
       "solution": "由 $s_{1,2}=-\\zeta\\omega_n\\pm j\\omega_n\\sqrt{1-\\zeta^2}$，比较实部和虚部得 $\\zeta\\omega_n=1$、$\\omega_n\\sqrt{1-\\zeta^2}=1$。两式平方相加得 $\\omega_n=\\sqrt{2}$，进而 $\\zeta=\\frac{1}{\\sqrt{2}}$；对应特征方程为 $(s+1)^2+1=s^2+2s+2=0$。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q333",
@@ -9351,7 +10016,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "开环极点；开环零点，其中不足的分支终止于无穷远处。",
       "solution": "根轨迹增益趋近于零时，闭环极点趋近开环极点；根轨迹增益趋近无穷大时，闭环极点趋近开环零点或沿渐近线趋向无穷远。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q334",
@@ -9377,7 +10044,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$G(s)=\\frac{K(\\tau s+1)}{s(Ts+1)}$。",
       "solution": "积分环节贡献 $-90^\\circ$，一阶微分环节 $\\tau s+1$ 贡献 $\\arctan(\\tau\\omega)$，惯性环节 $Ts+1$ 贡献 $-\\arctan(T\\omega)$，比例系数 $K$ 不影响相角。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q335",
@@ -9402,7 +10071,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$u(t)=K_p\\left[e(t)+\\frac{1}{T_i}\\int_0^t e(\\tau)\\,d\\tau\\right]$；$G_c(s)=K_p\\left(1+\\frac{1}{T_i s}\\right)$；主要改善稳态性能。",
       "solution": "PI 控制由比例项和积分项组成，对时域关系作拉氏变换即得传递函数。积分作用提高系统型别，可消除或减小稳态误差，但可能降低稳定裕度。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q336",
@@ -9432,7 +10103,9 @@ window.HIT_BANK = {
       ],
       "answer": "D. 需要调整系统的结构参数，才能改善系统性能。",
       "solution": "负反馈本身并不自动保证稳定、动态性能改善或干扰误差完全消除，其效果取决于开环特性、结构参数及反馈通道设计，因此需合理调整参数。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q337",
@@ -9463,7 +10136,9 @@ window.HIT_BANK = {
       ],
       "answer": "A. 增加开环极点。",
       "solution": "增加开环极点通常增加相位滞后，并使根轨迹更趋向右半平面，不利于稳定；适当增加开环零点或采用超前校正可提供相位补偿。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q338",
@@ -9494,7 +10169,9 @@ window.HIT_BANK = {
       ],
       "answer": "C. 临界稳定。",
       "solution": "$D(s)=(s+2)(s^2+3)$，特征根为 $s_1=-2$、$s_{2,3}=\\pm j\\sqrt{3}$。系统具有一对位于虚轴上的单纯共轭极点，其余极点位于左半平面，因此临界稳定。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q339",
@@ -9525,7 +10202,9 @@ window.HIT_BANK = {
       ],
       "answer": "A. 系统型别 $v<2$。",
       "solution": "抛物线输入具有加速度成分。只有Ⅱ型及以上系统才能对单位加速度输入保持有限稳态误差，因此题设说明系统型别低于Ⅱ型。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q340",
@@ -9555,7 +10234,9 @@ window.HIT_BANK = {
       ],
       "answer": "D. 根轨迹方程的标准形式为 $G(s)H(s)=1$。",
       "solution": "当根轨迹方程写成 $G(s)H(s)=1$ 时，相角条件为 $\\angle G(s)H(s)=2k\\pi$，所以采用 $0^\\circ$ 根轨迹规则。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q341",
@@ -9586,7 +10267,9 @@ window.HIT_BANK = {
       ],
       "answer": "A. 超调量 $\\sigma\\%$。",
       "solution": "相角裕度反映系统相对稳定性，与闭环阻尼程度密切相关。相角裕度增大时，通常阻尼增强、振荡减弱、超调量减小。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q342",
@@ -9616,7 +10299,9 @@ window.HIT_BANK = {
       ],
       "answer": "B. 系统②。",
       "solution": "按奈奎斯特判据比较各曲线对临界点 $(-1,j0)$ 的包围情况，并结合开环右半平面极点数判断。原卷图中只有系统②满足闭环不稳定的包围条件。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q343",
@@ -9647,7 +10332,9 @@ window.HIT_BANK = {
       ],
       "answer": "C. 系统稳定。",
       "solution": "对满足常规 Nyquist 条件的最小相位系统，正相角裕度表明幅值穿越频率处的相位尚未达到 $-180^\\circ$，闭环系统稳定。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q344",
@@ -9677,7 +10364,9 @@ window.HIT_BANK = {
       ],
       "answer": "B. $G_c(s)=\\frac{10s+1}{0.1s+1}$。",
       "solution": "对 $G_c(s)=\\frac{T_1s+1}{T_2s+1}$，最大超前角出现在 $\\omega_m=\\frac{1}{\\sqrt{T_1T_2}}$。选项B中 $T_1=10$、$T_2=0.1$，故 $\\omega_m=1\\ \\mathrm{rad\\cdot s^{-1}}$。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q345",
@@ -9707,7 +10396,9 @@ window.HIT_BANK = {
       ],
       "answer": "B. $G(s)=\\frac{K(s+1)}{s(s+5)}$。",
       "solution": "最小相位系统的开环零、极点均不在右半平面。A、D含右半平面零点，C含右半平面极点；B的零点为 $-1$，极点为 $0$、$-5$，符合要求。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q346",
@@ -9733,7 +10424,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$R_1R_2C\\dot{u}_o+(R_1+R_2)u_o=R_1R_2C\\dot{u}_i+R_2u_i$；$G(s)=\\frac{R_2(R_1Cs+1)}{(R_1+R_2)+R_1R_2Cs}$。",
       "solution": "对电路节点列 KCL，消去中间支路电流，可得上述输入、输出电压微分方程。零初始条件下作拉氏变换，得到 $[(R_1+R_2)+R_1R_2Cs]U_o(s)=R_2(R_1Cs+1)U_i(s)$，整理即为所求传递函数。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q347",
@@ -9759,7 +10452,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "渐近线交点为 $-2$，角度为 $\\pm60^\\circ,180^\\circ$；分离点为 $-1$，对应 $K_r=4$；虚轴交点为 $\\pm j3$，对应 $K_r=54$；稳定且欠阻尼时 $\\frac{4}{9}<K<6$。",
       "solution": "开环极点为 $0,-3,-3$，无有限零点，故三条渐近线的交点为 $\\frac{0-3-3}{3}=-2$。由 $\\frac{1}{d}+\\frac{2}{d+3}=0$ 得 $d=-1$，对应 $K_r=-d(d+3)^2=4$。特征方程为 $s^3+6s^2+9s+K_r=0$，劳斯条件给出 $0<K_r<54$；临界增益时 $s=\\pm j3$。欠阻尼要求 $K_r>4$，故 $4<K_r<54$，换算得 $\\frac{4}{9}<K<6$。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q348",
@@ -9785,7 +10480,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$G_0(s)=\\frac{100}{s(0.1s+1)(0.01s+1)}$；$\\omega_c\\approx31.6\\ \\mathrm{rad\\cdot s^{-1}}$，$\\gamma=0^\\circ$，系统临界稳定；可采用超前、滞后或滞后—超前校正等方法。",
       "solution": "由低频幅值 $20\\lg K=40\\ \\mathrm{dB}$ 得 $K=100$，两个转折频率对应时间常数 $0.1$、$0.01$。因此 $G_0(j\\omega)=\\frac{100}{j\\omega(1+j0.1\\omega)(1+j0.01\\omega)}$，$A_0(\\omega)=\\frac{100}{\\omega\\sqrt{1+0.01\\omega^2}\\sqrt{1+0.0001\\omega^2}}$，$\\varphi_0(\\omega)=-90^\\circ-\\arctan0.1\\omega-\\arctan0.01\\omega$。按渐近计算 $\\omega_c=31.6$，此时 $\\varphi_0=-180^\\circ$，故 $\\gamma=0^\\circ$。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q349",
@@ -9810,7 +10507,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "水箱；水温。",
       "solution": "受控对象是实施控制的物理设备或过程，被控量是需要保持或按规律变化的输出变量，因此分别为水箱和水温。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q350",
@@ -9835,7 +10534,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "开环控制系统；闭环控制系统；闭环控制系统。",
       "solution": "是否存在输出反馈是区分两种基本控制方式的关键。测速发电机检测电机转速并反馈到控制端，所以速度控制系统属于闭环控制。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q351",
@@ -9861,7 +10562,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "稳定；劳斯判据；奈奎斯特判据。",
       "solution": "衰减振荡说明响应最终趋于稳态值，对应闭环极点位于左半平面。劳斯判据根据特征多项式系数判稳，奈奎斯特判据利用开环频率特性判稳。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q352",
@@ -9886,7 +10589,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "零初始；输出拉氏变换；输入拉氏变换。",
       "solution": "传递函数定义为零初始条件下输出量拉普拉斯变换与输入量拉普拉斯变换之比，仅适用于线性定常系统。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q353",
@@ -9911,7 +10616,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$A(\\omega)=\\frac{K\\sqrt{1+\\omega^2}}{\\omega^2\\sqrt{1+T^2\\omega^2}}$；$\\varphi(\\omega)=\\arctan\\omega-180^\\circ-\\arctan(T\\omega)$。",
       "solution": "令 $s=j\\omega$，分别计算各基本环节幅值和相角。分子一阶微分环节提供幅值 $\\sqrt{1+\\omega^2}$ 和相角 $\\arctan\\omega$；$s^2$ 提供 $-180^\\circ$；惯性环节提供相应分母幅值和负相角。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q354",
@@ -9937,7 +10644,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "调节时间 $t_s$；快速性。",
       "solution": "一般而言，在阻尼程度相近时，幅值穿越频率越高，系统响应速度越快，调节时间越短，因此该指标主要反映快速性。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q355",
@@ -9968,7 +10677,9 @@ window.HIT_BANK = {
       ],
       "answer": "C. 增加理想微分环节。",
       "solution": "增加积分环节可提高系统型别，提高开环增益可减小相应稳态误差，扰动补偿可减小扰动造成的误差；理想微分主要改善动态特性。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q356",
@@ -9998,7 +10709,9 @@ window.HIT_BANK = {
       ],
       "answer": "C. $10$。",
       "solution": "将各因子写成时间常数标准形式：$G(s)=\\frac{50}{5(2s+1)(0.2s+1)}=\\frac{10}{(2s+1)(0.2s+1)}$，故开环增益为 $10$。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q357",
@@ -10028,7 +10741,9 @@ window.HIT_BANK = {
       ],
       "answer": "A. 稳态精度。",
       "solution": "低频段反映系统型别和开环增益，而静态误差系数及稳态误差主要由这两个因素决定。中频段主要影响稳定裕度与动态性能。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q358",
@@ -10055,7 +10770,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "四组结果依次为：1）$52.7\\%,1.6\\ \\mathrm{s},0.26\\ \\mathrm{s}$；2）$1.5\\%,0.4\\ \\mathrm{s},0.42\\ \\mathrm{s}$；3）$25.4\\%,0.4\\ \\mathrm{s},0.14\\ \\mathrm{s}$；4）$25.4\\%,1.6\\ \\mathrm{s},0.55\\ \\mathrm{s}$。",
       "solution": "标准形式中 $\\omega_n=\\frac{1}{T}$。采用 $\\sigma\\%=e^{-\\frac{\\pi\\zeta}{\\sqrt{1-\\zeta^2}}}\\times100\\%$、$t_s\\approx\\frac{4}{\\zeta\\omega_n}=\\frac{4T}{\\zeta}$、$t_p=\\frac{\\pi}{\\omega_n\\sqrt{1-\\zeta^2}}=\\frac{\\pi T}{\\sqrt{1-\\zeta^2}}$ 逐组代入即得答案。超调量只由 $\\zeta$ 决定；固定 $T$ 时增大 $\\zeta$ 可减小超调并缩短调节时间；固定 $\\zeta$ 时增大 $T$ 会使调节时间和峰值时间均增大。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q359",
@@ -10081,7 +10798,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$K>0$ 时闭环系统稳定；$K=8$；相角裕度约为 $20^\\circ$。",
       "solution": "开环无右半平面极点，$G(j\\omega)H(j\\omega)$ 的 Nyquist 曲线不包围 $(-1,j0)$，故 $K>0$ 时闭环稳定。系统为Ⅰ型，$K_v=K$，所以 $e_{ss}=\\frac{2}{K}=0.25$，得 $K=8$。由 $\\frac{8}{\\omega_c\\sqrt{1+\\omega_c^2}}=1$ 得 $\\omega_c\\approx2.7$，于是 $\\gamma=90^\\circ-\\arctan2.7\\approx20^\\circ$。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q360",
@@ -10107,7 +10826,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$e_{ss}=\\frac{1}{k}$；当 $5<k<6$ 时，系统稳定且 $e_{ss}<0.2$。",
       "solution": "系统为Ⅰ型，$K_v=\\lim_{s\\to0}sG(s)=k$，故 $e_{ss}=\\frac{1}{k}$。要使 $e_{ss}<0.2$ 必须有 $k>5$。闭环特征方程为 $2s^3+3s^2+(1+0.5k)s+k=0$，劳斯稳定条件为 $k>0$ 且 $3(1+0.5k)>2k$，即 $0<k<6$。综合得 $5<k<6$。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q361",
@@ -10133,7 +10854,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "时域上超调量大、振荡明显；频域上相角裕度小、谐振峰值较大，相对稳定性较差。",
       "solution": "二阶系统有 $\\sigma\\%=e^{-\\frac{\\pi\\zeta}{\\sqrt{1-\\zeta^2}}}\\times100\\%$，所以 $\\zeta$ 减小时超调迅速增大。小阻尼意味着共轭极点靠近虚轴，闭环谐振增强；对应开环频率特性在穿越频率附近相位滞后较大，相角裕度减小。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q362",
@@ -10159,7 +10882,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "通常要求约为 $-20\\ \\mathrm{dB/dec}$，并具有一定宽度，以获得约 $30^\\circ$ 至 $60^\\circ$ 的相角裕度。",
       "solution": "若穿越频率附近斜率过陡，多个惯性或积分环节造成的相位滞后叠加，会使相角接近或低于 $-180^\\circ$，稳定裕度不足。以 $-20\\ \\mathrm{dB/dec}$ 穿越通常可兼顾稳定性与快速性。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q363",
@@ -10185,7 +10910,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "应表示负实根、临界重根、左半平面共轭复根、虚轴共轭根及右半平面根分别对应过阻尼、临界阻尼、欠阻尼衰减振荡、等幅振荡和发散响应。",
       "solution": "作图时以 $s$ 平面和响应曲线成组排列：$\\zeta>1$ 时两个负实根，响应单调趋稳；$\\zeta=1$ 时负实重根，无超调；$0<\\zeta<1$ 时左半平面共轭复根，响应衰减振荡；$\\zeta=0$ 时根在虚轴，响应等幅振荡；根进入右半平面时响应发散。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q364",
@@ -10211,7 +10938,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "增加适当开环零点通常使根轨迹向左弯曲或移动；增加开环极点通常使根轨迹向右弯曲或移动。",
       "solution": "开环零点对根轨迹具有吸引作用，并增加相位超前，使闭环极点更易处于左半平面，有利于稳定。开环极点增加相位滞后和渐近线数量，使根轨迹更趋向右半平面，通常降低稳定性。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q365",
@@ -10237,7 +10966,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$k\\approx166.7\\ \\mathrm{N\\cdot m^{-1}}$，$m\\approx135.5\\ \\mathrm{kg}$，$b\\approx99.2\\ \\mathrm{N\\cdot s\\cdot m^{-1}}$。",
       "solution": "系统模型为 $m\\ddot y+b\\dot y+ky=F(t)$。由终值定理，$y(\\infty)=\\frac{10}{k}=0.06$，得 $k=166.7$。超调量为 $\\frac{0.08-0.06}{0.06}=33.3\\%$，由超调公式解得 $\\zeta\\approx0.33$。又 $t_p=\\frac{\\pi}{\\omega_n\\sqrt{1-\\zeta^2}}=3$，得 $\\omega_n\\approx1.109\\ \\mathrm{rad\\cdot s^{-1}}$。利用 $\\omega_n^2=\\frac{k}{m}$、$2\\zeta\\omega_n=\\frac{b}{m}$，得 $m\\approx135.5\\ \\mathrm{kg}$、$b\\approx99.2\\ \\mathrm{N\\cdot s\\cdot m^{-1}}$。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q366",
@@ -10263,7 +10994,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "取 $K=20$，串联超前网络 $G_c(s)=\\frac{1+0.306s}{1+0.09s}$；校正后相角裕度约 $43^\\circ$，幅值裕度为无穷大，满足要求。",
       "solution": "单位斜坡输入下 $e_{ss}=\\frac{1}{K}\\leq0.05$，取 $K=20$。未校正时 $\\omega_c\\approx4.47\\ \\mathrm{rad\\cdot s^{-1}}$，$\\gamma_0\\approx12.6^\\circ$，故超前网络需提供约 $33^\\circ$。由 $a=\\frac{1+\\sin33^\\circ}{1-\\sin33^\\circ}\\approx3.4$，并令新的穿越频率位于 $\\omega_m\\approx6\\ \\mathrm{rad\\cdot s^{-1}}$，得 $T=\\frac{1}{\\omega_m\\sqrt a}\\approx0.09$，$aT\\approx0.306$。校验得 $\\gamma\\approx43^\\circ$，且相位不穿越 $-180^\\circ$，幅值裕度为无穷大。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原卷附带答案"
     },
     {
       "id": "Q367",
@@ -10288,7 +11021,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "$G_2(s)$ 的分析准确度最高。",
       "solution": "描述函数法的核心前提是**线性部分 $G(j\\omega)$ 具有良好的低通滤波特性**，能充分衰减非线性环节输出中的高次谐波分量（特别是三次、五次谐波），仅保留基波分量。\n1. 比较 $G_1(s)$ 与 $G_2(s)$：两者高频段斜率均为 $-40\\text{ dB/dec}$，但 $G_2(s)$ 的转折频率 $\\omega_2 = 1\\text{ rad/s}$ 远低于 $G_1(s)$ 的 $\\omega_1 = 10\\text{ rad/s}$，因此 $G_2(s)$ 的通带更窄，对高次谐波的衰减能力强于 $G_1(s)$。\n2. 比较 $G_2(s)$ 与 $G_3(s)$：$G_3(s)$ 虽然分母多了一个 $0.1s+1$，但在低频段引入了分子零点 $(1.5s+1)$（转折频率 $0.67\\text{ rad/s}$），在中频段抬升了幅频特性（斜率由 $-20$ 变 $0$ 再变 $-20\\text{ dB/dec}$），直到 $\\omega=10\\text{ rad/s}$ 后才以 $-40\\text{ dB/dec}$ 衰减，因而对高次谐波的滤波效果弱于 $G_2(s)$。\n综上，$G_2(s)$ 的低通滤波性能最好，用描述函数法分析的准确度最高。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原教材习题解答"
     },
     {
       "id": "Q368",
@@ -10313,7 +11048,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "不一定（存在产生自持振荡的可能性，取决于原线性系统是否为条件稳定系统）。",
       "solution": "1. 斜率 $k=1$ 的饱和特性其描述函数 $N(A)$ 为正实函数，随输入振幅 $A$ 从饱和阈值 $a$ 增大到 $\\infty$，$N(A)$ 从 $1$ 单调递减至 $0$。\n2. 因此负倒描述函数曲线 $-\\frac{1}{N(A)}$ 位于复平面负实轴上，从 $(-1, j0)$ 出发向左延伸至 $(-\\infty, j0)$。\n3. 虽然原线性系统稳定（$G(j\\omega)$ 按奈氏判据满足稳定条件），但若原线性系统是**条件稳定系统**，其 $G(j\\omega)$ 曲线仍可能与负实轴 $(-\\infty, -1)$ 段存在交点；一旦增益因饱和等效下降（相当于 $N(A)<1$），$-\\frac{1}{N(A)}$ 进入不稳定区域边界，系统就可能产生自持振荡（极限环）。\n4. 反之，若原线性系统是无条件稳定的（$G(j\\omega)$ 不穿过负实轴 $(-\\infty, -1)$ 段），则两者无交点，不会产生自持振荡。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原教材习题解答"
     },
     {
       "id": "Q369",
@@ -10338,7 +11075,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "共有两个奇点：$(0, 0)$ 为稳定焦点；$(-2, 0)$ 为鞍点（不稳定）。",
       "solution": "1. **化为状态方程**：令 $x_1 = e,\\ x_2 = \\dot{e}$，则\n$$\\dot{x}_1 = x_2,\\quad \\dot{x}_2 = -0.5x_2 - 2x_1 - x_1^2$$\n2. **求奇点（平衡点）**：令 $\\dot{x}_1 = 0,\\ \\dot{x}_2 = 0$，得 $x_2 = 0$ 且 $x_1(x_1 + 2) = 0$，解得两个奇点：$P_1(0, 0)$ 和 $P_2(-2, 0)$。\n3. **雅可比矩阵线性化**：\n$$J(x_1, x_2) = \\begin{bmatrix} 0 & 1 \\\\ -2 - 2x_1 & -0.5 \\end{bmatrix}$$\n4. **判别 $P_1(0, 0)$**：\n$$J(0,0) = \\begin{bmatrix} 0 & 1 \\\\ -2 & -0.5 \\end{bmatrix}$$，特征方程 $\\lambda^2 + 0.5\\lambda + 2 = 0$，特征根 $\\lambda_{1,2} = -0.25 \\pm j\\frac{\\sqrt{31}}{4}$，为一对具有负实部的共轭复根，故 **$(0, 0)$ 是稳定焦点**。\n5. **判别 $P_2(-2, 0)$**：\n$$J(-2,0) = \\begin{bmatrix} 0 & 1 \\\\ 2 & -0.5 \\end{bmatrix}$$，特征方程 $\\lambda^2 + 0.5\\lambda - 2 = 0$，特征根 $\\lambda_{1,2} = \\frac{-0.5 \\pm \\sqrt{8.25}}{2}$，为一正一负两个实根，故 **$(-2, 0)$ 是鞍点（不稳定）**。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原教材习题解答"
     },
     {
       "id": "Q370",
@@ -10363,7 +11102,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "存在稳定自持振荡，角频率 $\\omega = 200\\text{ rad/s}$，稳定自持振荡振幅 $X \\approx 1.84$（另一不稳定周期运动振幅 $X_1 \\approx 0.76$）。",
       "solution": "1. **合并非线性特性**：死区与继电器串联等效为带死区继电器特性，其描述函数为：\n$$N(X)=\\frac{4M}{\\pi X}\\sqrt{1-\\left(\\frac{h}{X}\\right)^2}\\quad (X \\ge h)$$\n无相移，$-\\frac{1}{N(X)}$ 沿负实轴分布，当 $X=\\sqrt{2}h$ 时 $N(X)$ 取最大值 $\\frac{2M}{\\pi h}$，故 $-\\frac{1}{N(X)}$ 最右端点为 $-\\frac{\\pi h}{2M} \\approx -0.647$。\n2. **求 $G(j\\omega)$ 与负实轴交点**：令 $\\text{Im}[G(j\\omega)] = 0$：\n$$G(j\\omega)=\\frac{400}{j\\omega(1-0.000025\\omega^2 + j0.0125\\omega)}$$\n由 $1 - 0.000025\\omega^2 = 0$ 得 $\\omega = 200\\text{ rad/s}$。\n代入得交点实部：$G(j200) = -\\frac{400}{200 \\times 200 \\times 0.0125} = -0.8$。\n3. **判断交点并求解振幅**：因 $-0.8 < -0.647$，$-\\frac{1}{N(X)}$ 与 $G(j\\omega)$ 存在两个交点，解方程 $-\\frac{1}{N(X)} = -0.8$：\n$$\\frac{4 \\times 1.7}{\\pi X}\\sqrt{1-\\left(\\frac{0.7}{X}\\right)^2} = \\frac{1}{0.8} = 1.25$$\n解得 $X_1 \\approx 0.757$ 和 $X_2 \\approx 1.843$。\n4. **稳定性判别**：沿 $X$ 增大方向，在 $X_2=1.843$ 处 $-\\frac{1}{N(X)}$ 从不稳定区（被 $G(j\\omega)$ 包围）穿向稳定区（不被包围），故 **$X \\approx 1.84,\\ \\omega = 200\\text{ rad/s}$ 为稳定自持振荡**；$X_1 \\approx 0.76$ 为不稳定极限环。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原教材习题解答"
     },
     {
       "id": "Q371",
@@ -10388,7 +11129,9 @@ window.HIT_BANK = {
       "options": [],
       "answer": "先求 $G(j\\omega)$ 与负实轴交点 $\\omega_x=\\sqrt{2}\\text{ rad/s}$，$G(j\\sqrt{2})=-\\frac{K}{6}$；再令 $-\\frac{K}{6}$ 与 $-\\frac{1}{N(A)}_{\\max}$ 比较即可确定临界增益 $K_{\\text{cr}}$。",
       "solution": "1. **求线性部分与负实轴交点**：\n$$G(j\\omega)=\\frac{K}{j\\omega(j\\omega+1)(j\\omega+2)}=\\frac{K}{-3\\omega^2 + j\\omega(2-\\omega^2)}$$\n令虚部为 0：$2-\\omega^2=0 \\Rightarrow \\omega_x = \\sqrt{2}\\text{ rad/s}$。\n代入得负实轴交点坐标：$G(j\\sqrt{2}) = -\\frac{K}{3(\\sqrt{2})^2} = -\\frac{K}{6}$。\n2. **当 $K=10$ 时**：$G(j\\sqrt{2}) = -\\frac{5}{3} \\approx -1.667$。\n3. **与负倒描述函数比较**：对照原卷题 7.6 图中非线性环节 $N(A)$ 的最大幅值 $N_{\\max}$（若为死区/饱和/继电器等，查其 $-1/N_{\\max}$）：\n- 若 $-\\frac{K}{6} > -\\frac{1}{N_{\\max}}$（即 $K < \\frac{6}{N_{\\max}}$），$G(j\\omega)$ 不包围 $-\\frac{1}{N(A)}$，系统全局渐近稳定；\n- 临界增益为 $K_{\\text{cr}} = \\frac{6}{N_{\\max}}$（例如对斜率 $k=1$ 的饱和环节 $N_{\\max}=1$，则 $K_{\\text{cr}}=6$，$K=10>6$ 时将产生频率 $\\omega=\\sqrt{2}\\text{ rad/s}$ 的自持振荡）。",
-      "hasOfficialAnswer": false
+      "hasOfficialAnswer": false,
+      "answerSourceType": "ai",
+      "answerSourceLabel": "AI 推导解析"
     },
     {
       "id": "Q372",
@@ -10418,7 +11161,9 @@ window.HIT_BANK = {
       ],
       "answer": "D",
       "solution": "A、B、C 均为非线性控制系统的核心特征（不满足叠加原理、稳定性依赖初值与输入、存在极限环/多平衡点/频率跳跃等现象）。\nD 错误：非线性系统可能存在多个平衡点或不稳定极限环，在某平衡点处雅可比线性化稳定仅能保证**局部（小范围）渐近稳定**，不能直接推出全局渐近稳定。",
-      "hasOfficialAnswer": true
+      "hasOfficialAnswer": true,
+      "answerSourceType": "original",
+      "answerSourceLabel": "原教材习题解答"
     }
   ]
 };

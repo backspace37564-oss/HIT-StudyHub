@@ -13,8 +13,8 @@ import webbrowser
 import zipfile
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
-APP_NAME = "HIT 工科刷题宝"
-APP_VERSION = "1.1.0"
+APP_NAME = "墨枢题研"
+APP_VERSION = "1.2.0"
 GITHUB_OWNER = "backspace37564-oss"
 GITHUB_REPO = "HIT-StudyHub"
 PREFERRED_PORT = 18650

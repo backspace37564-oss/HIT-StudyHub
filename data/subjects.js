@@ -1,6 +1,7 @@
 window.APP_CONFIG = {
-  appName: "HIT 工科刷题宝",
-  version: "1.1.0",
+  appName: "墨枢题研",
+  appSubtitle: "MOSHU DOSSIER",
+  version: "1.2.0",
   githubOwner: "backspace37564-oss",
   githubRepo: "HIT-StudyHub",
   author: "backspace37564-oss"
@@ -9,11 +10,11 @@ window.SUBJECT_REGISTRY = [
   {
     "id": "auto_control",
     "name": "自动控制原理",
-    "code": "HIT 801 / AUTO3001A",
-    "icon": "🎛️",
+    "code": "HIT 801 · AUTO3001A",
+    "tag": "01",
     "status": "ready",
     "dataFile": "data/auto_control.js",
-    "desc": "哈工大 801 考研真题、本部/深圳本科真题、本课课件例题与原版作业题（9章 372 题，纯离线公式渲染）",
+    "desc": "哈工大 801 考研真题、本部/深圳本科试卷、本课课件例题与原版作业题（9 章 372 题，纯离线公式渲染）",
     "defaultExcludedChapters": [
       "ch7",
       "ch9"
@@ -22,31 +23,31 @@ window.SUBJECT_REGISTRY = [
   {
     "id": "signals_systems",
     "name": "信号与系统",
-    "code": "预留科目槽位 #1",
-    "icon": "📡",
+    "code": "RESERVED SLOT · 02",
+    "tag": "02",
     "status": "planned",
     "dataFile": "data/signals_systems.js",
-    "desc": "后续扩充预留：连续/离散时间系统、傅里叶/拉普拉斯/Z变换（放入 data/signals_systems.js 即可自动激活）",
+    "desc": "多科目扩展预留：连续/离散时间系统、傅里叶/拉普拉斯/Z 变换。放入同格式数据文件即可激活。",
     "defaultExcludedChapters": []
   },
   {
     "id": "circuits_electronics",
     "name": "电路与电子技术",
-    "code": "预留科目槽位 #2",
-    "icon": "⚡",
+    "code": "RESERVED SLOT · 03",
+    "tag": "03",
     "status": "planned",
     "dataFile": "data/circuits_electronics.js",
-    "desc": "后续扩充预留：电路分析、模电与数电真题题库（支持直接导入同格式 JS/JSON）",
+    "desc": "多科目扩展预留：电路分析、模拟与数字电子技术真题题库。",
     "defaultExcludedChapters": []
   },
   {
     "id": "eng_math",
-    "name": "工程数学 / 复变与线代",
-    "code": "预留科目槽位 #3",
-    "icon": "📐",
+    "name": "工程数学",
+    "code": "RESERVED SLOT · 04",
+    "tag": "04",
     "status": "planned",
     "dataFile": "data/eng_math.js",
-    "desc": "后续扩充预留：微积分、线性代数、复变函数与积分变换",
+    "desc": "多科目扩展预留：微积分、线性代数、复变函数与积分变换。",
     "defaultExcludedChapters": []
   }
 ];
