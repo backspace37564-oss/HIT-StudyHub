@@ -14,7 +14,7 @@ import zipfile
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 APP_NAME = "HIT 工科刷题宝"
-APP_VERSION = "1.0.1"
+APP_VERSION = "1.0.2"
 GITHUB_OWNER = "backspace37564-oss"
 GITHUB_REPO = "HIT-StudyHub"
 PREFERRED_PORT = 18650
@@ -224,6 +224,10 @@ def launch_window(url):
             f"--user-data-dir={profile_dir}",
             "--new-window",
             "--window-size=1320,860",
+            "--disable-extensions",
+            "--no-first-run",
+            "--no-default-browser-check",
+            "--disable-sync",
         ]
         subprocess.Popen(cmd)
         return

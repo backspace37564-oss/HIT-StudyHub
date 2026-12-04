@@ -1,6 +1,6 @@
 window.APP_CONFIG = {
   appName: "HIT 工科刷题宝",
-  version: "1.0.1",
+  version: "1.0.2",
   githubOwner: "backspace37564-oss",
   githubRepo: "HIT-StudyHub",
   author: "backspace37564-oss"
