@@ -1,0 +1,551 @@
+package com.hit.babylon;
+
+import android.app.Activity;
+import android.content.ActivityNotFoundException;
+import android.content.Intent;
+import android.graphics.Insets;
+import android.net.Uri;
+import android.os.Bundle;
+import android.os.Build;
+import android.view.ViewGroup;
+import android.view.WindowInsets;
+import android.webkit.CookieManager;
+import android.webkit.DownloadListener;
+import android.webkit.ValueCallback;
+import android.webkit.WebChromeClient;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import android.widget.FrameLayout;
+import android.widget.Toast;
+
+import androidx.webkit.WebViewAssetLoader;
+
+import java.io.BufferedReader;
+import java.io.ByteArrayInputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.Locale;
+import java.util.concurrent.atomic.AtomicBoolean;
+
+public final class MainActivity extends Activity {
+    private static final String APP_HOST = "appassets.androidplatform.net";
+    private static final String APP_URL =
+            "https://" + APP_HOST + "/assets/public/index.html";
+    private static final String USER_AGENT_TAG =
+            "BabylonAndroid/" + BuildConfig.APP_VERSION;
+    private static final String BRIDGE_NAME = "BabylonAndroid";
+    private static final String DEFAULT_BACKUP_NAME = "巴比伦_进度备份.json";
+    private static final int REQUEST_FILE_CHOOSER = 2001;
+    private static final int REQUEST_CREATE_BACKUP = 2002;
+
+    private WebView webView;
+    private WebViewAssetLoader assetLoader;
+    private ValueCallback<Uri[]> fileChooserCallback;
+    private final AtomicBoolean exportInProgress = new AtomicBoolean(false);
+    private File pendingExportFile;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+
+        FrameLayout root = new FrameLayout(this);
+        root.setLayoutParams(new ViewGroup.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT
+        ));
+
+        webView = new WebView(this);
+        webView.setLayoutParams(new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.MATCH_PARENT
+        ));
+        root.addView(webView);
+        setContentView(root);
+        applyEdgeToEdgeInsets(root);
+
+        configureWebView();
+        assetLoader = new WebViewAssetLoader.Builder()
+                .setDomain(APP_HOST)
+                .addPathHandler(
+                        "/assets/",
+                        new WebViewAssetLoader.AssetsPathHandler(this)
+                )
+                .build();
+
+        webView.setWebViewClient(createWebViewClient());
+        webView.setWebChromeClient(createWebChromeClient());
+        webView.setDownloadListener(createDownloadListener());
+        webView.addJavascriptInterface(
+                new BabylonBackupBridge(this),
+                BRIDGE_NAME
+        );
+
+        if (savedInstanceState == null || webView.restoreState(savedInstanceState) == null) {
+            webView.loadUrl(APP_URL);
+        }
+    }
+
+    private void configureWebView() {
+        WebSettings settings = webView.getSettings();
+        settings.setJavaScriptEnabled(true);
+        settings.setDomStorageEnabled(true);
+        settings.setDatabaseEnabled(true);
+        settings.setAllowFileAccess(false);
+        settings.setAllowContentAccess(true);
+        settings.setLoadsImagesAutomatically(true);
+        settings.setSupportMultipleWindows(false);
+        settings.setJavaScriptCanOpenWindowsAutomatically(false);
+        settings.setMediaPlaybackRequiresUserGesture(true);
+        settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
+        settings.setSafeBrowsingEnabled(true);
+
+        String currentUserAgent = settings.getUserAgentString();
+        if (currentUserAgent == null) {
+            currentUserAgent = "";
+        }
+        if (!currentUserAgent.endsWith(USER_AGENT_TAG)) {
+            settings.setUserAgentString(
+                    currentUserAgent.isEmpty()
+                            ? USER_AGENT_TAG
+                            : currentUserAgent + " " + USER_AGENT_TAG
+            );
+        }
+
+        CookieManager cookieManager = CookieManager.getInstance();
+        cookieManager.setAcceptCookie(false);
+
+        webView.setBackgroundColor(0xFFF7F6F2);
+        WebView.setWebContentsDebuggingEnabled(BuildConfig.DEBUG);
+    }
+
+    private void applyEdgeToEdgeInsets(FrameLayout root) {
+        if (Build.VERSION.SDK_INT < 35) {
+            return;
+        }
+
+        getWindow().setDecorFitsSystemWindows(false);
+        root.setOnApplyWindowInsetsListener((view, windowInsets) -> {
+            Insets insets = windowInsets.getInsets(
+                    WindowInsets.Type.systemBars()
+                            | WindowInsets.Type.displayCutout()
+                            | WindowInsets.Type.ime()
+            );
+            view.setPadding(
+                    insets.left,
+                    insets.top,
+                    insets.right,
+                    insets.bottom
+            );
+            return WindowInsets.CONSUMED;
+        });
+        root.requestApplyInsets();
+    }
+
+    private WebViewClient createWebViewClient() {
+        return new WebViewClient() {
+            @Override
+            public WebResourceResponse shouldInterceptRequest(
+                    WebView view,
+                    WebResourceRequest request
+            ) {
+                Uri uri = request.getUrl();
+                if (isTrustedAppUri(uri)) {
+                    WebResourceResponse response =
+                            assetLoader.shouldInterceptRequest(uri);
+                    if (response != null) {
+                        return response;
+                    }
+                    return localResponse(
+                            404,
+                            "Not Found",
+                            "Local asset not found"
+                    );
+                }
+
+                String scheme = uri.getScheme();
+                if ("http".equalsIgnoreCase(scheme)
+                        || "https".equalsIgnoreCase(scheme)) {
+                    return localResponse(
+                            403,
+                            "Forbidden",
+                            "This offline build does not load remote resources"
+                    );
+                }
+                return null;
+            }
+
+            @Override
+            public boolean shouldOverrideUrlLoading(
+                    WebView view,
+                    WebResourceRequest request
+            ) {
+                Uri uri = request.getUrl();
+                if (isTrustedAppUri(uri)) {
+                    return false;
+                }
+                if (APP_HOST.equalsIgnoreCase(uri.getHost())) {
+                    showMessage("已阻止非法的内置域跳转");
+                    return true;
+                }
+
+                openExternally(uri);
+                return true;
+            }
+
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                super.onPageFinished(view, url);
+                injectBootstrapScript(view);
+            }
+        };
+    }
+
+    private WebChromeClient createWebChromeClient() {
+        return new WebChromeClient() {
+            @Override
+            public boolean onShowFileChooser(
+                    WebView webView,
+                    ValueCallback<Uri[]> callback,
+                    FileChooserParams params
+            ) {
+                if (fileChooserCallback != null) {
+                    return false;
+                }
+
+                fileChooserCallback = callback;
+                boolean allowMultiple =
+                        params.getMode() == FileChooserParams.MODE_OPEN_MULTIPLE;
+
+                Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+                intent.addCategory(Intent.CATEGORY_OPENABLE);
+                intent.setType("*/*");
+                intent.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, allowMultiple);
+                intent.addFlags(
+                        Intent.FLAG_GRANT_READ_URI_PERMISSION
+                                | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION
+                );
+                intent.putExtra(
+                        Intent.EXTRA_MIME_TYPES,
+                        new String[]{
+                                "application/json",
+                                "text/json",
+                                "text/plain",
+                                "*/*"
+                        }
+                );
+
+                try {
+                    startActivityForResult(
+                            Intent.createChooser(intent, "选择备份 JSON"),
+                            REQUEST_FILE_CHOOSER
+                    );
+                    return true;
+                } catch (ActivityNotFoundException error) {
+                    fileChooserCallback = null;
+                    showMessage("系统没有可用的文件选择器");
+                    return false;
+                }
+            }
+        };
+    }
+
+    private DownloadListener createDownloadListener() {
+        return (url, userAgent, contentDisposition, mimeType, contentLength) -> {
+            if (url.startsWith("blob:")) {
+                String script = "(async()=>{try{"
+                        + "const r=await fetch(" + javascriptString(url) + ");"
+                        + "const t=await r.text();"
+                        + "window." + BRIDGE_NAME + ".saveBackup("
+                        + javascriptString(DEFAULT_BACKUP_NAME) + ",t);"
+                        + "}catch(e){}})()";
+                webView.evaluateJavascript(script, null);
+                return;
+            }
+
+            Uri uri = Uri.parse(url);
+            String scheme = uri.getScheme();
+            if ("http".equalsIgnoreCase(scheme)
+                    || "https".equalsIgnoreCase(scheme)) {
+                openExternally(uri);
+            }
+        };
+    }
+
+    private void injectBootstrapScript(WebView view) {
+        Uri currentUri = Uri.parse(view.getUrl() == null ? "" : view.getUrl());
+        if (!isTrustedAppUri(currentUri)) {
+            return;
+        }
+
+        try (InputStream input = getAssets().open("android-bootstrap.js");
+             BufferedReader reader = new BufferedReader(
+                     new InputStreamReader(input, StandardCharsets.UTF_8)
+             )) {
+            StringBuilder script = new StringBuilder();
+            String line;
+            while ((line = reader.readLine()) != null) {
+                script.append(line).append('\n');
+            }
+            view.evaluateJavascript(script.toString(), null);
+        } catch (IOException error) {
+            showMessage("Android 下载桥接脚本加载失败");
+        }
+    }
+
+    private void openExternally(Uri uri) {
+        String scheme = uri.getScheme();
+        if (!"http".equalsIgnoreCase(scheme)
+                && !"https".equalsIgnoreCase(scheme)
+                && !"mailto".equalsIgnoreCase(scheme)) {
+            showMessage("不支持的外部链接类型");
+            return;
+        }
+
+        Intent intent = new Intent(Intent.ACTION_VIEW, uri);
+        intent.addCategory(Intent.CATEGORY_BROWSABLE);
+        try {
+            startActivity(intent);
+        } catch (ActivityNotFoundException error) {
+            showMessage("没有可打开此链接的应用");
+        }
+    }
+
+    boolean enqueueBackupExport(String filename, byte[] jsonBytes) {
+        if (!exportInProgress.compareAndSet(false, true)) {
+            return false;
+        }
+
+        File backupFile = null;
+        try {
+            backupFile = File.createTempFile(
+                    "babylon-backup-",
+                    ".json",
+                    getCacheDir()
+            );
+            try (OutputStream output = new FileOutputStream(backupFile)) {
+                output.write(jsonBytes);
+                output.flush();
+            }
+        } catch (IOException error) {
+            deleteQuietly(backupFile);
+            exportInProgress.set(false);
+            return false;
+        }
+
+        final File queuedBackup = backupFile;
+        final String safeName = sanitizeBackupName(filename);
+        runOnUiThread(() -> {
+            if (isFinishing() || isDestroyed()) {
+                deleteQuietly(queuedBackup);
+                exportInProgress.set(false);
+                return;
+            }
+
+            pendingExportFile = queuedBackup;
+            Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT);
+            intent.addCategory(Intent.CATEGORY_OPENABLE);
+            intent.setType("application/json");
+            intent.putExtra(Intent.EXTRA_TITLE, safeName);
+
+            try {
+                startActivityForResult(intent, REQUEST_CREATE_BACKUP);
+            } catch (ActivityNotFoundException error) {
+                cleanupPendingExport();
+                showMessage("系统没有可用的文件保存位置");
+            }
+        });
+        return true;
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+
+        if (requestCode == REQUEST_FILE_CHOOSER) {
+            ValueCallback<Uri[]> callback = fileChooserCallback;
+            fileChooserCallback = null;
+            if (callback == null) {
+                return;
+            }
+
+            Uri[] result = resultCode == RESULT_OK
+                    ? WebChromeClient.FileChooserParams.parseResult(resultCode, data)
+                    : null;
+
+            callback.onReceiveValue(result);
+            return;
+        }
+
+        if (requestCode == REQUEST_CREATE_BACKUP) {
+            if (resultCode != RESULT_OK || data == null || data.getData() == null) {
+                cleanupPendingExport();
+                return;
+            }
+
+            Uri target = data.getData();
+            File source = pendingExportFile;
+            try {
+                if (source == null || !source.isFile()) {
+                    throw new IOException("Pending backup file is missing");
+                }
+
+                try (InputStream input = new FileInputStream(source);
+                     OutputStream output = getContentResolver().openOutputStream(
+                             target,
+                             "wt"
+                     )) {
+                    if (output == null) {
+                        throw new IOException("Unable to open output stream");
+                    }
+                    byte[] buffer = new byte[64 * 1024];
+                    int read;
+                    while ((read = input.read(buffer)) != -1) {
+                        output.write(buffer, 0, read);
+                    }
+                    output.flush();
+                }
+                showMessage("备份已保存");
+            } catch (IOException | SecurityException error) {
+                showMessage("备份保存失败");
+            } finally {
+                cleanupPendingExport();
+            }
+        }
+    }
+
+    private void cleanupPendingExport() {
+        deleteQuietly(pendingExportFile);
+        pendingExportFile = null;
+        exportInProgress.set(false);
+    }
+
+    private static boolean isTrustedAppUri(Uri uri) {
+        if (!"https".equalsIgnoreCase(uri.getScheme())
+                || !APP_HOST.equalsIgnoreCase(uri.getHost())
+                || uri.getUserInfo() != null) {
+            return false;
+        }
+        return uri.getPort() == -1 || uri.getPort() == 443;
+    }
+
+    private static WebResourceResponse localResponse(
+            int statusCode,
+            String reasonPhrase,
+            String message
+    ) {
+        return new WebResourceResponse(
+                "text/plain",
+                StandardCharsets.UTF_8.name(),
+                statusCode,
+                reasonPhrase,
+                java.util.Collections.emptyMap(),
+                new ByteArrayInputStream(
+                        message.getBytes(StandardCharsets.UTF_8)
+                )
+        );
+    }
+
+    private static String sanitizeBackupName(String filename) {
+        String name = filename == null ? "" : filename.trim();
+        name = name.replaceAll("[\\\\/:*?\"<>|\\p{Cntrl}]", "_");
+        name = name.replaceAll("\\.{2,}", ".");
+        if (name.isEmpty() || ".".equals(name)) {
+            name = "巴比伦_进度备份";
+        }
+        if (name.length() > 120) {
+            name = name.substring(0, 120);
+        }
+        if (!name.toLowerCase(Locale.ROOT).endsWith(".json")) {
+            name += ".json";
+        }
+        return name;
+    }
+
+    private static String javascriptString(String value) {
+        if (value == null) {
+            return "null";
+        }
+        return "\"" + value
+                .replace("\\", "\\\\")
+                .replace("\"", "\\\"")
+                .replace("\r", "\\r")
+                .replace("\n", "\\n")
+                .replace("\u2028", "\\u2028")
+                .replace("\u2029", "\\u2029")
+                + "\"";
+    }
+
+    private static void deleteQuietly(File file) {
+        if (file != null && file.exists()) {
+            file.delete();
+        }
+    }
+
+    private void showMessage(String message) {
+        runOnUiThread(() -> Toast.makeText(
+                MainActivity.this,
+                message,
+                Toast.LENGTH_SHORT
+        ).show());
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (webView != null) {
+            webView.onResume();
+        }
+    }
+
+    @Override
+    protected void onPause() {
+        if (webView != null) {
+            webView.onPause();
+        }
+        super.onPause();
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle outState) {
+        if (webView != null) {
+            webView.saveState(outState);
+        }
+        super.onSaveInstanceState(outState);
+    }
+
+    @Override
+    public void onBackPressed() {
+        if (webView != null && webView.canGoBack()) {
+            webView.goBack();
+            return;
+        }
+        super.onBackPressed();
+    }
+
+    @Override
+    protected void onDestroy() {
+        cleanupPendingExport();
+        if (fileChooserCallback != null) {
+            fileChooserCallback.onReceiveValue(null);
+            fileChooserCallback = null;
+        }
+        if (webView != null) {
+            webView.removeJavascriptInterface(BRIDGE_NAME);
+            webView.stopLoading();
+            webView.setWebChromeClient(null);
+            webView.setWebViewClient(null);
+            webView.destroy();
+            webView = null;
+        }
+        super.onDestroy();
+    }
+}

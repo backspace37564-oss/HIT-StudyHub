@@ -36,7 +36,7 @@ window.SUBJECT_BANKS["auto_control"] = {
           "keyFormulas": [
             "\\mathcal{L}[a_1x_1(t)+a_2x_2(t)]=a_1\\mathcal{L}[x_1(t)]+a_2\\mathcal{L}[x_2(t)]"
           ],
-          "coreNotes": "典型闭环系统由被控对象、测量元件、比较元件、放大与校正元件、执行元件组成。可按方程分为线性与非线性，按参数分为定常与时变，按信号分为连续与离散，按输入输出数量分为单变量与多变量系统。",
+          "coreNotes": "典型闭环系统由被控对象、测量元件、比较元件、放大与校正元件、执行元件组成。可按方程分为线性与非线性，按参数分为定常与时变，按信号分为连续与离散，按输入输出数量分为单变量与多变量系统。 进入比较点的给定信号与反馈信号必须同量纲；原始物理量可经给定变换和传感器变换为一致信号。",
           "commonPitfalls": "线性系统必须同时满足齐次性与可加性；含饱和、死区、继电器或乘积非线性项的系统不能仅因微分方程外观简单而判为线性。"
         },
         {
@@ -84,13 +84,25 @@ window.SUBJECT_BANKS["auto_control"] = {
           "commonPitfalls": "线性化后的变量通常是增量而非原变量；工作点必须先满足平衡条件，不能直接把非线性项中的变量令为零。"
         },
         {
-          "name": "传递函数及其性质",
+          "name": "拉氏变换与反变换",
+          "tag": "高频",
+          "keyFormulas": [
+            "F(s)=\\mathcal{L}\\{f(t)\\}=\\int_{0^-}^{\\infty}f(t)e^{-st}\\,\\mathrm{d}t",
+            "\\mathcal{L}\\{f^{(n)}(t)\\}=s^nF(s)-s^{n-1}f(0^-)-\\cdots-f^{(n-1)}(0^-)",
+            "f(t)=\\sum_i\\operatorname{Res}\\left[F(s)e^{st},p_i\\right]\\quad(t>0)"
+          ],
+          "coreNotes": "采用包含冲激的 $0^-$ 拉氏变换约定。先把微分方程变为复频域代数方程并保留初值，再用常用表、性质和部分分式反变换；传递函数分析按定义采用零初始条件。留数求和式适用于有理真分式等常见情形，须计入全部有限极点且通常对应 $t>0$；非真分式还可能含冲激及其导数项。",
+          "commonPitfalls": "微分定理中的初值项不能漏写；初值、终值定理都有适用条件，不能在对应响应不存在有限极限时直接代入。"
+        },
+        {
+          "name": "传递函数与典型环节",
           "tag": "必考",
           "keyFormulas": [
             "G(s)=\\frac{Y(s)}{U(s)}=\\frac{\\mathcal{L}[y(t)]}{\\mathcal{L}[u(t)]}",
-            "G(s)=\\frac{b_ms^m+\\cdots+b_1s+b_0}{s^n+a_{n-1}s^{n-1}+\\cdots+a_1s+a_0}"
+            "G(s)=\\frac{b_ms^m+\\cdots+b_1s+b_0}{s^n+a_{n-1}s^{n-1}+\\cdots+a_1s+a_0}",
+            "G_{\\mathrm{inertial}}(s)=\\frac{K}{Ts+1},\\qquad G_{\\mathrm{osc}}(s)=\\frac{\\omega_n^2}{s^2+2\\zeta\\omega_ns+\\omega_n^2}"
           ],
-          "coreNotes": "传递函数定义在零初始条件下，只描述线性定常系统输入与输出之间的关系。分母决定系统极点和固有模态，分子决定零点及输入作用到各模态的分配。",
+          "coreNotes": "传递函数定义在零初始条件下，只描述线性定常系统输入与输出之间的关系。分母决定系统极点和固有模态，分子决定零点及输入作用到各模态的分配。 比例、积分、微分、一阶惯性、二阶振荡和纯延迟环节是构成复杂模型的基本单元，应能从时间常数、阻尼比和转折特征辨认。 数学模型由系统结构和参数决定，与外作用及初始条件无关。",
           "commonPitfalls": "非零初始条件不能直接使用单一传递函数完整描述响应；传递函数不能反映未由输入激励或未被输出观测的内部状态。"
         },
         {
@@ -122,7 +134,7 @@ window.SUBJECT_BANKS["auto_control"] = {
             "G(s)=C(sI-A)^{-1}B+D",
             "\\det(sI-A)=0"
           ],
-          "coreNotes": "状态变量应能完整描述系统的动态记忆，通常可选电容电压、电感电流、位移和速度等。$A$ 的特征值即系统内部模态对应的极点，直接传输矩阵 $D$ 决定输入是否瞬时影响输出。",
+          "coreNotes": "由 $\\dot{x}=Ax+Bu,\\;y=Cx+Du$ 得 $G(s)=C(sI-A)^{-1}B+D$。先选状态变量，必要时化简输入输出传递函数；内部稳定性、能控性、能观性及最小实现分析仍须保留并检查未约分模型。",
           "commonPitfalls": "状态变量选取不唯一，但状态维数不能随意减少；由方框图列状态方程时要先明确每个积分器的输出状态及其输入关系。"
         }
       ]
@@ -155,9 +167,9 @@ window.SUBJECT_BANKS["auto_control"] = {
             "\\omega_d=\\omega_n\\sqrt{1-\\zeta^2},\\quad \\beta=\\arccos\\zeta",
             "t_r=\\frac{\\pi-\\beta}{\\omega_d},\\quad t_p=\\frac{\\pi}{\\omega_d}",
             "\\sigma\\%=e^{-\\frac{\\pi\\zeta}{\\sqrt{1-\\zeta^2}}}\\times100\\%",
-            "t_s\\approx\\frac{3}{\\zeta\\omega_n}\\ (5\\%),\\quad t_s\\approx\\frac{4}{\\zeta\\omega_n}\\ (2\\%)"
+            "t_s(5\\%)\\approx\\frac{3}{\\zeta\\omega_n},\\qquad t_s(2\\%)\\approx\\frac{4}{\\zeta\\omega_n}"
           ],
-          "coreNotes": "上述峰值时间、上升时间和超调量公式适用于标准欠阻尼二阶系统的单位阶跃响应，即 $0<\\zeta<1$。增大阻尼比通常减小超调，增大自然频率通常缩短响应时间。",
+          "coreNotes": "上述峰值时间、上升时间和超调量公式适用于标准欠阻尼二阶系统的单位阶跃响应，即 $0<\\zeta<1$。增大阻尼比通常减小超调，增大自然频率通常缩短响应时间。 欠阻尼且闭环极点位于左半平面时，响应为有界的衰减振荡。",
           "commonPitfalls": "使用前必须化为首一化标准分母并核对闭环增益；过阻尼、临界阻尼系统没有按欠阻尼公式定义的振荡峰值，带零点系统也不能直接套用。"
         },
         {
@@ -202,8 +214,19 @@ window.SUBJECT_BANKS["auto_control"] = {
             "K_a=\\lim_{s\\to0}s^2G(s)H(s)",
             "e_{ss,\\mathrm{step}}=\\frac{1}{1+K_p},\\quad e_{ss,\\mathrm{ramp}}=\\frac{1}{K_v},\\quad e_{ss,\\mathrm{acc}}=\\frac{1}{K_a}"
           ],
-          "coreNotes": "系统型别开环传递函数中积分环节数决定。0型系统的阶跃误差有限、斜坡和加速度误差无穷大；Ⅰ型系统的阶跃误差为零、斜坡误差有限；Ⅱ型系统的阶跃和斜坡误差均为零、加速度误差有限。",
+          "coreNotes": "系统型别开环传递函数中积分环节数决定。0型系统的阶跃误差有限、斜坡和加速度误差无穷大；Ⅰ型系统的阶跃误差为零、斜坡误差有限；Ⅱ型系统的阶跃和斜坡误差均为零、加速度误差有限。 读开环增益前应化为时间常数形式，不能直接取多项式最高次系数比。",
           "commonPitfalls": "使用终值定理前必须确认误差信号存在有限终值且闭环稳定；非单位反馈系统要区分输入端误差 $E=R-HC$ 与输出跟踪误差 $R-C$。"
+        },
+        {
+          "name": "测速反馈与时域校正",
+          "tag": "必考",
+          "keyFormulas": [
+            "\\Phi(s)=\\frac{G(s)}{1+G(s)H(s)}",
+            "\\zeta'=\\zeta+\\frac{K_t\\omega_n}{2}\\quad\\text{（标准二阶测速反馈结构）}",
+            "G_c(s)=K_p\\left(1+\\frac{1}{T_is}+T_ds\\right)"
+          ],
+          "coreNotes": "反馈校正可改变被包围环节的时间常数、增益和阻尼；标准二阶结构的测速反馈可提高等效阻尼并抑制超调。串联 P、PD、PI、PID 与前馈补偿分别从动态和稳态指标入手，课件还给出 Ziegler–Nichols 整定思路。 也可通过参数设计配置二阶闭环极点，或按扰动通道设计前馈全补偿。",
+          "commonPitfalls": "测速反馈公式依赖具体结构，不能套到任意框图；提高阻尼可能改变稳态误差和响应速度。PID 整定后仍须复核稳定性、噪声和执行器限幅。"
         }
       ]
     },
@@ -269,7 +292,7 @@ window.SUBJECT_BANKS["auto_control"] = {
             "\\zeta=\\cos\\beta",
             "K_d^*=\\frac{1}{|G_0(s_d)H_0(s_d)|}"
           ],
-          "coreNotes": "由超调量确定阻尼比，由调节时间估计实部 $\\zeta\\omega_n$，再由峰值时间或阻尼振荡频率确定虚部，可得到期望主导极点。候选点必须满足根轨迹相角条件，稳定参数范围则结合虚轴交点和分支方向确定。",
+          "coreNotes": "稳定看根是否全在左半平面，阻尼看主导共轭根与负实轴夹角。标准无零点二阶系统在 $\\zeta\\geq1$ 时无超调；一般高阶或含零点系统还须考虑零点、留数及模态权重，必要时直接核算阶跃响应。附加开环零点通常吸引轨迹，附加开环极点通常产生排斥作用，具体稳定结论须结合图形和增益范围验证。",
           "commonPitfalls": "满足某个二阶指标的期望点不一定落在原系统根轨迹上；即使一对极点满足指标，也要检查其余闭环极点是否足够快以及闭环零点的影响。"
         }
       ]
@@ -291,8 +314,19 @@ window.SUBJECT_BANKS["auto_control"] = {
             "y_{ss}(t)=A|G(j\\omega)|\\sin[\\omega t+\\varphi+\\angle G(j\\omega)]",
             "G(j\\omega)=\\frac{K\\prod_j(1+j\\omega\\tau_{zj})}{(j\\omega)^{\\nu}\\prod_i(1+j\\omega\\tau_{pi})}"
           ],
-          "coreNotes": "频率特性描述线性定常系统对正弦输入的稳态幅值放大和相位移动。积分、惯性、一阶微分、振荡、二阶微分和纯滞后环节是构造复杂频率特性的基本单元。",
+          "coreNotes": "频率特性描述线性定常系统对正弦输入的稳态幅值放大和相位移动。积分、惯性、一阶微分、振荡、二阶微分和纯滞后环节是构造复杂频率特性的基本单元。 正弦输入的稳态输出与误差均由对应闭环频率特性的幅值和相角确定。",
           "commonPitfalls": "纯滞后环节满足幅值为1、相位为 $-\\omega\\tau$，但在 $s$ 域不是有理分式；频率响应只对应稳态正弦分量，不含暂态响应。"
+        },
+        {
+          "name": "Nyquist图绘制与负实轴交点",
+          "tag": "必考",
+          "keyFormulas": [
+            "G(j\\omega)=\\operatorname{Re}G(j\\omega)+j\\operatorname{Im}G(j\\omega)",
+            "\\operatorname{Im}G(j\\omega)=0\\quad\\Rightarrow\\quad\\text{实轴交点候选}",
+            "G_{\\mathrm{delay}}(j\\omega)=e^{-j\\omega\\tau}"
+          ],
+          "coreNotes": "先按系统型别和首项确定低频起点与渐近行为，再按相对阶次确定高频终点；令虚部为零求实轴交点，并标出幅相变化方向。纯延迟保持幅值不变但持续增加滞后相角。",
+          "commonPitfalls": "Nyquist 曲线的形状与交点用于后续判稳，但绘图本身不替代开环右半平面极点数 P 的统计；求交点后要核对频率范围和符号。"
         },
         {
           "name": "Bode图与转折频率",
@@ -302,7 +336,7 @@ window.SUBJECT_BANKS["auto_control"] = {
             "\\omega_T=\\frac{1}{T}",
             "M_r=\\frac{1}{2\\zeta\\sqrt{1-\\zeta^2}},\\quad \\omega_r=\\omega_n\\sqrt{1-2\\zeta^2},\\quad \\zeta<\\frac{\\sqrt{2}}{2}"
           ],
-          "coreNotes": "每个积分环节使初始斜率减少 $20\\ \\mathrm{dB/dec}$；一阶极点在 $1/T$ 后增加 $-20\\ \\mathrm{dB/dec}$，一阶零点增加 $+20\\ \\mathrm{dB/dec}$；二阶极点或零点在 $\\omega_n$ 后分别改变 $\\mp40\\ \\mathrm{dB/dec}$。先确定低频渐近线，再按转折频率从左向右叠加斜率。",
+          "coreNotes": "每个积分环节使初始斜率减少 $20\\ \\mathrm{dB/dec}$；一阶极点在 $1/T$ 后增加 $-20\\ \\mathrm{dB/dec}$，一阶零点增加 $+20\\ \\mathrm{dB/dec}$；二阶极点或零点在 $\\omega_n$ 后分别改变 $\\mp40\\ \\mathrm{dB/dec}$。先确定低频渐近线，再按转折频率从左向右叠加斜率。 纯延迟只改变相位而不改变幅值；开环增益须在时间常数形式下读取。",
           "commonPitfalls": "二阶环节必须化为 $\\omega_n^2/(s^2+2\\zeta\\omega_ns+\\omega_n^2)$ 后读取参数；共振峰值公式只适用于欠阻尼二阶低通标准环节，不能任意套到整个高阶系统。"
         },
         {
@@ -319,10 +353,9 @@ window.SUBJECT_BANKS["auto_control"] = {
           "name": "Nyquist稳定判据与穿越次数",
           "tag": "必考",
           "keyFormulas": [
-            "Z=P-2N=P-2(N_+-N_-)",
-            "N=N_+-N_-=\\frac{P}{2}\\quad\\Rightarrow\\quad Z=0"
+            "Z=P-N\\quad\\text{（标准顺时针路径，}N\\text{ 为完整像绕 }-1\\text{ 的逆时针净圈数）}"
           ],
-          "coreNotes": "$P$ 为开环右半平面极点数，$Z$ 为闭环右半平面极点数。按教材约定，正穿越是随 $\\omega$ 增大由上向下穿过 $(-1,j0)$ 左侧负实轴，反向为负穿越；起止于该轴按半次计，含积分环节时先补作无穷大圆弧。闭环稳定要求 $Z=0$。",
+          "coreNotes": "$P$ 只计严格位于右半平面的开环极点。按标准顺时针 Nyquist 路径，以完整 Nyquist 像绕 $-1$ 的逆时针净圈数为 $N$，闭环右半根数满足 $Z=P-N$；使用半幅曲线或正负穿越计数时，必须先定义方向并核对与完整像的倍数关系。开环含积分环节或其他虚轴极点时，须按绕线路径补画相应圆弧。",
           "commonPitfalls": "只统计 $(-1,j0)$ 左侧的穿越，不要把整个负实轴都计入；开环存在虚轴极点时不能直接跳过围线修正，正开环系统也不能以曲线不包围 $-1$ 为唯一判断句式。"
         },
         {
@@ -341,11 +374,12 @@ window.SUBJECT_BANKS["auto_control"] = {
           "name": "闭环频率特性与频域性能",
           "tag": "高频",
           "keyFormulas": [
+            "M_r=\\frac{\\max_\\omega|\\Phi(j\\omega)|}{|\\Phi(j0)|}\\quad(\\Phi(j0)\\ne0)",
             "\\Phi(j\\omega)=\\frac{G(j\\omega)}{1+G(j\\omega)H(j\\omega)}",
             "M(\\omega)=|\\Phi(j\\omega)|",
             "\\omega_b:\\quad M(\\omega_b)=\\frac{M(0)}{\\sqrt{2}}"
           ],
-          "coreNotes": "谐振峰值 $M_r$ 较大通常意味着阻尼较小、阶跃超调较大；带宽 $\\omega_b$ 较大通常意味着响应较快，但也更容易传递高频噪声。开环剪切频率、相位裕度与闭环带宽、谐振峰值之间可据此进行定性设计。",
+          "coreNotes": "谐振峰值 $M_r$ 较大通常意味着阻尼较小、阶跃超调较大；带宽 $\\omega_b$ 较大通常意味着响应较快，但也更容易传递高频噪声。开环剪切频率、相位裕度与闭环带宽、谐振峰值之间可据此进行定性设计。 幅值穿越频率主要联系系统快速性，闭环带宽和谐振特征可与超调、调节时间联合分析。",
           "commonPitfalls": "开环截止频率与闭环带宽不是同一个频率；频域指标与时域指标的简单对应主要适用于二阶主导系统，高阶系统应保留近似意识。"
         }
       ]
@@ -371,13 +405,24 @@ window.SUBJECT_BANKS["auto_control"] = {
           "commonPitfalls": "积分并不保证任意输入下零稳态误差；理想微分不可物理实现且会放大高频噪声，不能把微分作用简单描述为始终提高稳定性。"
         },
         {
+          "name": "增益校正与相角裕度设计",
+          "tag": "高频",
+          "keyFormulas": [
+            "|G(j\\omega_c)H(j\\omega_c)|=1",
+            "\\gamma=180^\\circ+\\angle G(j\\omega_c)H(j\\omega_c)",
+            "K=\\frac{1}{|G_0(j\\omega_c)H_0(j\\omega_c)|}"
+          ],
+          "coreNotes": "先令增益为基准值，利用纯增益不改变相位的特点，按目标裕度求候选穿越频率，再由幅值条件反求 K。增益校正只上下移动幅频曲线，同时改变稳态误差和稳定裕度。",
+          "commonPitfalls": "计算相位时必须计入纯延迟和全部环节；求得 K 后要重新验证实际增益交叉频率与裕度，不能把增益校正当成超前网络。"
+        },
+        {
           "name": "串联超前校正",
           "tag": "必考",
           "keyFormulas": [
-            "G_c(s)=K_c\\frac{1+\\alpha Ts}{1+Ts},\\quad \\alpha>1",
-            "\\phi_m=\\arcsin\\frac{\\alpha-1}{\\alpha+1}",
-            "\\omega_m=\\frac{1}{T\\sqrt{\\alpha}}",
-            "|G_c(j\\omega_m)|=K_c\\sqrt{\\alpha}"
+            "G_c(s)=\\frac{1+aTs}{1+Ts},\\quad a>1",
+            "\\phi_m=\\arcsin\\frac{a-1}{a+1}",
+            "\\omega_m=\\frac{1}{T\\sqrt{a}}",
+            "|G_c(j\\omega_m)|=K_c\\sqrt{a}"
           ],
           "coreNotes": "超前网络在 $\\omega_m$ 处提供最大正相角，适合提高相位裕度、阻尼和响应速度。设计时先按稳态误差确定增益，再估算所需补偿相角，由 $\\phi_m$ 求 $\\alpha$，将 $\\omega_m$ 配置在新的幅值穿越频率附近并复核指标。",
           "commonPitfalls": "超前网络自身会抬高高频幅值，使新的剪切频率移动，不能只补偿相角而忽略幅值变化；所需超前角过大时可采用两级超前或改用其他方案。"
@@ -413,7 +458,7 @@ window.SUBJECT_BANKS["auto_control"] = {
             "\\Phi(s)=\\frac{G_c(s)G_0(s)}{1+G_c(s)G_0(s)H(s)}",
             "1+G_c(s)G_0(s)H(s)=0"
           ],
-          "coreNotes": "局部反馈校正可改造内回路极点、降低对象参数变化的影响；前馈校正用于补偿可测输入或扰动，复合控制兼顾前馈快速性与反馈鲁棒性。理想前馈支路若位于闭环特征方程之外，不改变原闭环稳定性。",
+          "coreNotes": "局部反馈校正可改造内回路极点、降低对象参数变化的影响；前馈校正用于补偿可测输入或扰动，复合控制兼顾前馈快速性与反馈鲁棒性。理想前馈支路若位于闭环特征方程之外，不改变原闭环稳定性。 所列误差公式仅对应单位负反馈、$E=R-Y$ 且给定前馈在对象输入端汇合的指定结构；其他注入结构必须重新推导。",
           "commonPitfalls": "前馈完全不变性依赖模型精确和物理可实现性；局部反馈的分母符号由实际反馈极性决定，不能一律写为加号。"
         }
       ]
@@ -434,10 +479,11 @@ window.SUBJECT_BANKS["auto_control"] = {
             "x^*(t)=\\sum_{k=0}^{\\infty}x(kT)\\delta(t-kT)",
             "G_{ZOH}(s)=\\frac{1-e^{-sT}}{s}",
             "G_d(z)=(1-z^{-1})\\mathcal{Z}\\{g_{step}(kT)\\}",
-            "\\Phi=e^{AT},\\quad \\Gamma=\\int_0^Te^{A\\tau}B\\,d\\tau"
+            "\\Phi=e^{AT},\\quad \\Gamma=\\int_0^Te^{A\\tau}B\\,d\\tau",
+            "\\omega_s>2\\omega_{\\max}"
           ],
-          "coreNotes": "零阶保持器在一个采样周期内保持控制量不变。连续对象的ZOH等效模型可通过阶跃响应采样求得；状态空间模型则化为 $x[k+1]=\\Phi x[k]+\\Gamma u[k]$。采样周期同时影响离散极点、动态响应和稳定性。",
-          "commonPitfalls": "不能直接令 $s=z$ 完成离散化；$\\mathcal{Z}\\{g_{step}(kT)\\}$ 指对连续阶跃响应的采样序列作Z变换，不是对连续传递函数机械替换变量。"
+          "coreNotes": "零阶保持器在一个采样周期内保持控制量不变。连续对象的ZOH等效模型可通过阶跃响应采样求得；状态空间模型则化为 $x[k+1]=\\Phi x[k]+\\Gamma u[k]$。采样周期同时影响离散极点、动态响应和稳定性。 采样前还要检查香农条件；采样频率不足会把不同连续频率折叠成相同离散序列，形成混叠。",
+          "commonPitfalls": "不能直接令 $s=z$ 完成离散化；$\\mathcal{Z}\\{g_{step}(kT)\\}$ 指对连续阶跃响应的采样序列作Z变换，不是对连续传递函数机械替换变量。 采样定理给出的是避免频谱混叠的条件，不等于任意实际系统都能无误差复原。"
         },
         {
           "name": "Z变换与反Z变换",
@@ -450,17 +496,17 @@ window.SUBJECT_BANKS["auto_control"] = {
             "x[\\infty]=\\lim_{z\\to1}(1-z^{-1})X(z)"
           ],
           "coreNotes": "常用方法包括级数求和、部分分式、留数法和长除法。位移定理用于把差分方程转换为代数方程；终值定理仅在相应序列存在有限终值且满足稳定条件时使用。",
-          "commonPitfalls": "$\\mathcal{Z}\\{a^k\\}$ 的分子是 $z$ 而不是1；右移与左移序列的初值项不同，忽略 $x[0]$ 会导致差分方程求解错误。"
+          "commonPitfalls": "使用终值定理前，要求 $(z-1)X(z)$ 的全部极点严格位于单位圆内；等价地，$X(z)$ 除 $z=1$ 处可有单极点外，其余极点均须在单位圆内，并且序列终值确实存在。$1/(z-a)$ 与 $z/(z-a)$ 的时域序列相差一个移位。"
         },
         {
           "name": "脉冲传递函数与采样结构",
           "tag": "高频",
           "keyFormulas": [
-            "G(z)=\\frac{Y(z)}{U^*(z)}",
+            "G(z)=\\frac{Y(z)}{U(z)},\\qquad U(z)=\\mathcal Z\\{u(kT)\\}",
             "\\Phi(z)=\\frac{G(z)}{1+GH(z)}",
             "\\mathcal{Z}\\{G_1(s)G_2(s)\\}\\neq G_1(z)G_2(z)"
           ],
-          "coreNotes": "求脉冲传递函数前必须画出采样开关位置，明确哪些信号被采样、哪些环节在连续域直接相连。只有两级之间存在同步采样器时，才可分别求Z变换后相乘；闭环公式也应按实际采样结构推导。",
+          "coreNotes": "零初始状态下，脉冲传函必须由实际采样结构推导；同步采样器隔开的环节才能分别 Z 变换后相乘。",
           "commonPitfalls": "$GH(z)$ 通常表示先求连续乘积 $G(s)H(s)$ 再取Z变换，并不恒等于 $G(z)H(z)$；忽略零阶保持器会得到错误的离散对象。"
         },
         {
@@ -497,6 +543,17 @@ window.SUBJECT_BANKS["auto_control"] = {
           ],
           "coreNotes": "离散系统型别由开环在 $z=1$ 处的极点数决定，单位阶跃、斜坡和加速度输入的静态误差形式与连续系统类似。离散极点越接近原点衰减越快，越接近单位圆衰减越慢；负实轴极点会产生正负交替模态。",
           "commonPitfalls": "误差系数定义中采样周期 $T$ 不能遗漏；共轭极点的角度决定采样序列振荡特征，但采样可能造成频率混叠，不能直接按连续系统频率解释全部波形。"
+        },
+        {
+          "name": "最少拍数字控制设计",
+          "tag": "必考",
+          "keyFormulas": [
+            "\\Phi(z)=\\frac{D(z)G_d(z)}{1+D(z)G_d(z)},\\qquad D(z)=\\frac{\\Phi(z)}{G_d(z)[1-\\Phi(z)]}",
+            "\\Phi_e(z)=1-\\Phi(z),\\qquad E(z)=\\Phi_e(z)R(z)",
+            "\\Phi_e(z)=(1-z^{-1})F(z)\\quad\\text{（单位阶跃输入，}F(z)\\text{ 为多项式）}"
+          ],
+          "coreNotes": "最少拍设计要同时选择闭环传递函数和误差传递函数，使误差在有限采样周期后归零。对象固有延迟必须保留，单位圆上或圆外零极点及非最小相位零点不能用不稳定相消处理；最后还要检查控制量与样点间波纹。",
+          "commonPitfalls": "只让采样点输出在有限拍到达稳态并不足够；若控制器含持续或交变模态，连续输出仍可能有样点间波纹，且不能为约简控制器而取消不稳定约束。"
         }
       ]
     },
@@ -540,7 +597,7 @@ window.SUBJECT_BANKS["auto_control"] = {
             "\\dot{x}_1=0\\Rightarrow\\text{相轨迹候选竖直切线条件}",
             "\\dot{x}_2=0\\Rightarrow\\text{相轨迹候选水平切线条件}"
           ],
-          "coreNotes": "等倾线是相轨迹斜率相同的点集，可据此绘制相图并判断运动方向。极限环是孤立的闭轨线，按邻近轨迹趋近或远离分为稳定、不稳定和半稳定极限环，稳定极限环对应持续自振。",
+          "coreNotes": "等倾线是相轨迹斜率相同的点集，可据此绘制相图并判断运动方向。极限环是孤立的闭轨线，按邻近轨迹趋近或远离分为稳定、不稳定和半稳定极限环，稳定极限环对应持续自振。 所列 $f/x_2$ 形式仅在 $\\dot x_1=x_2,\\;\\dot x_2=f(x_1,x_2)$ 的标准二阶形式下成立；一般形式应写为 $f_2/f_1$，切线条件还须排除奇点。",
           "commonPitfalls": "闭轨线不一定是极限环，线性中心周围的一族连续闭轨并非孤立闭轨；穿过切换线时必须检查两侧状态连接条件和向量场方向。"
         },
         {
@@ -548,11 +605,11 @@ window.SUBJECT_BANKS["auto_control"] = {
           "tag": "必考",
           "keyFormulas": [
             "N(A)=\\frac{Y_1(A)}{A}e^{j\\varphi_1(A)}",
-            "N_{relay}(A)=\\frac{4M}{\\pi A}",
+            "N_{\\mathrm{ideal}}(A)=\\frac{4M}{\\pi A}\\quad\\text{（无迟滞奇对称理想继电器）}",
             "N_{sat}(A)=\\frac{2k}{\\pi}\\left[\\arcsin\\frac{a}{A}+\\frac{a}{A}\\sqrt{1-\\left(\\frac{a}{A}\\right)^2}\\right],\\quad A>a",
             "N_{sat}(A)=k,\\quad0<A\\leq a"
           ],
-          "coreNotes": "描述函数是输出基波相量与输入正弦相量之比。理想继电器描述函数随振幅增大而减小；饱和环节在线性区满足 $N(A)=k$，进入饱和后等效增益下降。方法成立通常要求非线性输出高次谐波被线性低通部分充分滤除。",
+          "coreNotes": "设 $x=A\\sin\\theta$ 时实际周期输出为 $y(\\theta)$，描述函数是其基波复幅值与输入振幅 $A$ 之比。静态单值奇对称非线性通常对应实数 $N(A)$；迟滞等非单值特性可对应复数 $N(A)$。方法成立通常要求高次谐波被线性低通部分充分滤除。",
           "commonPitfalls": "振幅 $A$ 未超过饱和或死区阈值时不能套用分段后的公式；含记忆或间隙非线性的描述函数可能为复数，不能一律当作实增益。"
         },
         {
@@ -565,6 +622,15 @@ window.SUBJECT_BANKS["auto_control"] = {
           ],
           "coreNotes": "负倒描述函数曲线与 $G(j\\omega)$ 的交点给出候选自振振幅和频率。还需作振幅微扰判断：若振幅增大后系统趋向衰减、振幅减小后系统趋向增幅，则扰动会把状态推回原交点，对应稳定自振。",
           "commonPitfalls": "交点只说明可能存在周期解，不自动证明自振稳定；应把 $-1/N(A)$ 的振幅增加方向标清，并结合线性部分Nyquist稳定区域判断，不能笼统记忆固定左右规则。"
+        },
+        {
+          "name": "非线性系统性能改善",
+          "tag": "高频",
+          "keyFormulas": [
+            "\\Phi(s)=\\frac{G(s)}{1+G(s)H(s)}\\approx\\frac{1}{H(s)}\\quad\\text{（}|G(s)H(s)|\\gg1\\text{ 的频段）}"
+          ],
+          "coreNotes": "课件列出三条路径：调整线性部分的参数或结构，用局部反馈削弱非线性影响；改造死区、饱和等非线性特性；以及主动利用限幅、信号发生等非线性环节实现特定控制目的。",
+          "commonPitfalls": "深度负反馈近似只在满足增益条件的频段成立；引入或改造非线性环节后仍须检查极限环、功耗、执行器约束和全工作区稳定性。"
         }
       ]
     },
@@ -605,7 +671,7 @@ window.SUBJECT_BANKS["auto_control"] = {
           "tag": "必考",
           "keyFormulas": [
             "Q_c=[B\\ AB\\ \\cdots\\ A^{n-1}B],\\quad\\operatorname{rank}Q_c=n",
-            "Q_o=\\begin{bmatrix}C\\\\CA\\\\\\vdots\\\\CA^{n-1}\\end{bmatrix},\\quad\\operatorname{rank}Q_o=n",
+            "Q_o=\\begin{bmatrix}C\\\\CA\\\\\\vdots\\\\CA^{n-1}\\end{bmatrix},\\qquad \\operatorname{rank}Q_o=n",
             "\\operatorname{rank}[\\lambda I-A\\ \\ B]=n",
             "\\operatorname{rank}\\begin{bmatrix}\\lambda I-A\\\\C\\end{bmatrix}=n"
           ],
@@ -619,21 +685,21 @@ window.SUBJECT_BANKS["auto_control"] = {
             "u=-Kx+v",
             "\\dot{x}=(A-BK)x+Bv",
             "\\det(sI-A+BK)=\\prod_{i=1}^{n}(s-s_i^*)",
-            "K=[0\\ \\cdots\\ 0\\ 1]Q_c^{-1}\\phi(A)"
+            "K=[0\\ \\cdots\\ 0\\ 1]Q_c^{-1}\\phi(A)",
+            "\\phi(s)=\\prod_{i=1}^{n}(s-s_i^*),\\qquad \\phi(A)=\\prod_{i=1}^{n}(A-s_i^*I)"
           ],
-          "coreNotes": "单输入系统完全能控时，可通过状态反馈任意配置全部闭环极点。Ackermann公式中的 $\\phi(A)$ 由期望特征多项式 $\\phi(s)=s^n+\\alpha_{n-1}s^{n-1}+\\cdots+\\alpha_0$ 将 $s$ 替换为 $A$ 得到。",
+          "coreNotes": "单输入系统完全能控时，可通过状态反馈任意配置全部闭环极点。Ackermann公式中的 $\\phi(A)$ 由期望特征多项式 $\\phi(s)=s^n+\\alpha_{n-1}s^{n-1}+\\cdots+\\alpha_0$ 将 $s$ 替换为 $A$ 得到。 $\\phi(s)$ 为期望闭环特征多项式；实系数系统的复数期望极点应按共轭成对配置。",
           "commonPitfalls": "状态反馈不改变系统的能控性，但可能改变输出零点与稳态增益；极点配置完成后还需检查跟踪误差、控制量大小、主导极点假设和未建模动态。"
         },
         {
           "name": "状态观测器与分离原理",
           "tag": "难点",
           "keyFormulas": [
-            "\\dot{\\hat{x}}=A\\hat{x}+Bu+L(y-C\\hat{x})",
-            "\\dot{e}=(A-LC)e,\\quad e=x-\\hat{x}",
-            "\\det(sI-A+LC)=\\prod_{i=1}^{n}(s-s_{oi}^*)",
-            "u=-K\\hat{x}+v"
+            "r=y-C\\hat{x}-Du,\\qquad \\dot{\\hat{x}}=A\\hat{x}+Bu+Lr",
+            "\\dot e=(A-LC)e,\\qquad e=x-\\hat{x}",
+            "u=-K\\hat{x}+v,\\qquad \\lambda_{\\mathrm{cl}}=\\lambda(A-BK)\\cup\\lambda(A-LC)"
           ],
-          "coreNotes": "系统完全能观时，可选择 $L$ 任意配置全维观测器误差极点。基于观测状态的状态反馈与观测器可分别设计，闭环特征多项式等于控制器极点多项式与观测器误差极点多项式之积，这就是分离原理。",
+          "coreNotes": "系统完全能观时可选择 $L$ 任意配置观测器误差极点。定义输出误差 $r=y-C\\hat{x}-Du$，采用 $u=-K\\hat{x}+v$ 后，状态反馈与观测器可分别设计，闭环特征值集合为 $\\lambda(A-BK)\\cup\\lambda(A-LC)$，这就是分离原理。观测器过快会放大噪声，并非极点越负越好。",
           "commonPitfalls": "观测器反馈项使用输出误差 $y-C\\hat{x}$，不要写成状态误差直接反馈；观测器过快会放大噪声并增大增益，并非极点越负越好。"
         },
         {
@@ -643,9 +709,10 @@ window.SUBJECT_BANKS["auto_control"] = {
             "V(x)>0\\ (x\\neq0),\\quad\\dot{V}(x)<0\\ (x\\neq0)",
             "A^TP+PA=-Q,\\quad P>0,\\quad Q>0",
             "A_d^TPA_d-P=-Q,\\quad P>0,\\quad Q>0",
-            "\\dot{V}(x)=\\left(\\frac{\\partial V}{\\partial x}\\right)^Tf(x)"
+            "\\dot{V}(x)=\\left(\\frac{\\partial V}{\\partial x}\\right)^Tf(x)",
+            "\\dot V(x)=\\nabla V(x)^{\\mathrm T}f(x)"
           ],
-          "coreNotes": "第一方法通过平衡点附近雅可比矩阵特征值判断局部稳定性：连续系统全部实部为负则局部渐近稳定，存在正实部则不稳定，出现零实部时不能定论；离散系统对应模长判断。第二方法用正定能量函数及其导数直接判定，线性系统可求解连续或离散Lyapunov方程；半负定时可结合LaSalle不变集原理。",
+          "coreNotes": "第一方法通过平衡点附近雅可比矩阵特征值判断局部稳定性：连续系统全部实部为负则局部渐近稳定，存在正实部则不稳定，出现零实部时不能定论；离散系统对应模长判断。第二方法用正定能量函数及其导数直接判定，线性系统可求解连续或离散Lyapunov方程；半负定时可结合LaSalle不变集原理。 第一方法中，连续系统全部特征值实部为负时平衡点局部渐近稳定，至少一个实部为正时不稳定；存在零实部且无正实部时，线性化通常不能判定。离散系统对应判断特征值模是否小于、等于或大于 1。",
           "commonPitfalls": "找不到某个Lyapunov函数不等于系统不稳定；局部渐近稳定不自动意味着全局稳定，全局结论还需适当的全局正定和径向无界条件。连续与离散Lyapunov方程形式不同，不能混用。"
         }
       ]

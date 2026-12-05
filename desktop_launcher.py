@@ -14,13 +14,15 @@ import zipfile
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 APP_NAME = "巴比伦"
-APP_VERSION = "1.3.2"
+APP_VERSION = "1.6.0"
 GITHUB_OWNER = "backspace37564-oss"
 GITHUB_REPO = "HIT-StudyHub"
-PREFERRED_PORT = 18650
+PREFERRED_PORT = 18651
+LEGACY_PORT = 18650
 
 WEB_ITEMS = [
     "index.html",
+    "bootstrap.html",
     "styles.css",
     "app.js",
     "manifest.json",
@@ -37,9 +39,9 @@ def get_bundle_dir():
     return os.path.dirname(os.path.abspath(__file__))
 
 
-def get_runtime_web_dir():
+def get_runtime_web_dir(legacy=False):
     base = os.environ.get("LOCALAPPDATA") or os.path.expanduser("~")
-    web_dir = os.path.join(base, "HIT-StudyHub", "web")
+    web_dir = os.path.join(base, "HIT-StudyHub", "web-legacy" if legacy else "web-native")
     os.makedirs(web_dir, exist_ok=True)
     return web_dir
 
@@ -152,9 +154,13 @@ def make_handler(web_dir, lifecycle):
             self.send_response(status)
             self.send_header("Content-Type", "application/json; charset=utf-8")
             self.send_header("Content-Length", str(len(body)))
-            self.send_header("Cache-Control", "no-store")
             self.end_headers()
             self.wfile.write(body)
+
+        def end_headers(self):
+            self.send_header("Cache-Control", "no-store, max-age=0")
+            self.send_header("Pragma", "no-cache")
+            super().end_headers()
 
         def do_GET(self):
             self._touch()
@@ -215,7 +221,7 @@ def find_app_browser():
     return None
 
 
-def launch_window(url):
+def launch_browser_window(url):
     if os.environ.get("BABYLON_NO_BROWSER") == "1":
         return
     browser = find_app_browser()
@@ -242,12 +248,72 @@ def launch_window(url):
     webbrowser.open(url)
 
 
-def main():
-    web_dir = get_runtime_web_dir()
-    sync_bundled_web(web_dir)
+class WindowControls:
+    def __init__(self, url):
+        self._url = url
+        self._window = None
+        self._maximized = False
 
-    if is_port_in_use(PREFERRED_PORT):
-        launch_window(f"http://127.0.0.1:{PREFERRED_PORT}/index.html")
+    def _bind(self, window):
+        self._window = window
+        window.events.maximized += self._on_maximized
+        window.events.restored += self._on_restored
+
+    def _on_maximized(self):
+        self._set_maximized(True)
+
+    def _on_restored(self):
+        self._set_maximized(False)
+
+    def _set_maximized(self, value):
+        self._maximized = value
+        self._window.run_js(
+            "document.body?.classList.toggle('window-maximized', "
+            + ("true" if value else "false") + ")"
+        )
+
+    def window_action(self, action):
+        window = self._window
+        if not window or window.get_current_url() != self._url:
+            return
+        if action == "minimize":
+            window.minimize()
+        elif action == "maximize":
+            if self._maximized:
+                window.restore()
+            else:
+                window.maximize()
+        elif action == "close":
+            window.destroy()
+
+
+def run_native_window(url):
+    import webview
+    from webview.platforms import winforms
+
+    if winforms.renderer != "edgechromium":
+        return False
+    webview.settings["ALLOW_DOWNLOADS"] = True
+    profile_dir = os.path.join(os.path.dirname(get_runtime_web_dir()), "webview_profile")
+    controls = WindowControls(url)
+    window = webview.create_window(
+        APP_NAME, url, js_api=controls, width=1320, height=860, min_size=(640, 480),
+        frameless=True, easy_drag=False, shadow=True, background_color="#0E0F12",
+        text_select=True,
+    )
+    controls._bind(window)
+    webview.start(gui="edgechromium", private_mode=False, storage_path=profile_dir)
+    return True
+
+
+def main():
+    legacy = "--legacy-window" in sys.argv
+    web_dir = get_runtime_web_dir(legacy)
+    port = LEGACY_PORT if legacy else PREFERRED_PORT
+
+    if is_port_in_use(port):
+        if legacy:
+            launch_browser_window(f"http://127.0.0.1:{port}/index.html")
         return
 
     lifecycle = {
@@ -257,22 +323,31 @@ def main():
         "bye_at": None,
     }
 
-    port = PREFERRED_PORT
     try:
         server = ThreadingHTTPServer(("127.0.0.1", port), make_handler(web_dir, lifecycle))
     except OSError:
-        server = ThreadingHTTPServer(("127.0.0.1", 0), make_handler(web_dir, lifecycle))
-        port = server.server_address[1]
+        return
+
+    try:
+        sync_bundled_web(web_dir)
+    except Exception:
+        server.server_close()
+        raise
 
     t = threading.Thread(target=server.serve_forever, daemon=True)
     t.start()
-
-    # 等待端口就绪后再拉起窗口
-    time.sleep(0.35)
-    url = f"http://127.0.0.1:{port}/index.html"
-    launch_window(url)
+    url = f"http://127.0.0.1:{port}/bootstrap.html?v={APP_VERSION}"
 
     try:
+        if os.environ.get("BABYLON_NO_BROWSER") != "1":
+            if not legacy:
+                try:
+                    if run_native_window(url):
+                        return
+                except (ImportError, RuntimeError, OSError, ValueError):
+                    pass
+            launch_browser_window(url)
+
         while True:
             time.sleep(1.0)
             now = time.time()
@@ -289,6 +364,7 @@ def main():
         pass
     finally:
         server.shutdown()
+        server.server_close()
 
 
 if __name__ == "__main__":

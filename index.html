@@ -10,23 +10,15 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="assets/icon-192.png" />
   <link rel="apple-touch-icon" href="assets/icon-192.png" />
-  <!-- Non-blocking WebFont enhancement; local CSS stacks are the immediate offline fallback. -->
-  <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&amp;family=Noto+Sans+SC:wght@700;800;900&amp;family=Noto+Serif+SC:wght@400;600;700&amp;display=swap"
-        media="print" onload="this.media='all'" />
-  <noscript>
-    <link rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&amp;family=Noto+Sans+SC:wght@700;800;900&amp;family=Noto+Serif+SC:wght@400;600;700&amp;display=swap" />
-  </noscript>
   <link rel="stylesheet" href="vendor/katex.min.css" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=1.6.0" />
 </head>
 <body>
   <!-- 顶部曜石导航栏 -->
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand-wrap">
-        <div class="brand-mark">
+        <div class="brand-mark pywebview-drag-region">
           <img src="assets/icon-192.png" alt="巴比伦" class="brand-logo-img" />
           <div class="brand-title-block">
             <span class="brand-name">巴比伦</span>
@@ -34,31 +26,32 @@
           </div>
         </div>
         <button class="subject-switcher-btn" id="btnSubjectModal" title="切换或扩展科目">
-          <span class="subj-tag" id="activeSubjectTag">01</span>
           <span id="activeSubjectName">自动控制原理</span>
           <span class="subj-caret">▾</span>
         </button>
       </div>
 
       <nav class="nav-tabs" role="tablist">
-        <button class="nav-tab active" data-view="chapters"><span class="tab-num">01</span> 章节考纲</button>
-        <button class="nav-tab" data-view="builder"><span class="tab-num">02</span> 组卷刷题</button>
+        <button class="nav-tab active" data-view="chapters">章节考纲</button>
+        <button class="nav-tab" data-view="builder">组卷刷题</button>
         <button class="nav-tab" data-view="wrong">
-          <span class="tab-num">03</span> 错题库 <span class="badge-count" id="navWrongCount">0</span>
+          错题库 <span class="badge-count" id="navWrongCount">0</span>
         </button>
-        <button class="nav-tab" data-view="papers"><span class="tab-num">04</span> 历年原卷</button>
+        <button class="nav-tab" data-view="papers">历年原卷</button>
       </nav>
 
-      <div class="archive-status" title="本地档案节点已就绪">
-        <span class="archive-status-dot" aria-hidden="true"></span>
-        <span>NODE 01 · LOCAL</span>
-      </div>
+      <div class="window-drag-space pywebview-drag-region" hidden></div>
       <div class="topbar-actions">
         <button class="btn-dark-outline" id="btnStatsModal">进度</button>
         <button class="btn-dark-outline" id="btnBackupModal">备份</button>
         <button class="btn-dark-outline" id="btnAboutModal">
-          <span class="num" id="navVersionText">v1.3.2</span><span class="update-dot hidden" id="navUpdateDot"></span>
+          <span class="num" id="navVersionText">v1.6.0</span><span class="update-dot hidden" id="navUpdateDot"></span>
         </button>
+      </div>
+      <div class="window-controls" id="windowControls" role="group" aria-label="窗口控制" hidden>
+        <button type="button" data-window-action="minimize" aria-label="最小化" title="最小化"><span class="window-icon minimize" aria-hidden="true"></span></button>
+        <button type="button" data-window-action="maximize" aria-label="最大化或还原" title="最大化或还原"><span class="window-icon maximize" aria-hidden="true"></span></button>
+        <button type="button" data-window-action="close" aria-label="关闭窗口" title="关闭窗口"><span class="window-icon close" aria-hidden="true"></span></button>
       </div>
     </div>
   </header>
@@ -68,25 +61,41 @@
     <!-- ==================== 视图1：章节与考纲 ==================== -->
     <section id="view-chapters" class="view-section active">
       <div class="chapters-layout">
-        <aside class="chapter-sidebar">
+        <aside id="chapterSidebar" class="chapter-sidebar" aria-label="章节考纲目录">
           <div class="sidebar-header">
-            <h2><span class="archive-log-label" id="archiveLogVersion">LOG · v1.3.2</span>SYLLABUS · 考纲</h2>
-            <span class="muted-text num" id="totalQCount">0 题</span>
+            <div class="sidebar-heading">
+              <h2>章节目录</h2>
+              <span class="muted-text num" id="totalQCount">0 题</span>
+            </div>
+            <button type="button" class="sidebar-close-btn" id="btnCloseChapterSidebar" aria-label="收起考纲目录">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>
+            </button>
           </div>
           <div id="chapterNavList" class="chapter-nav-list"></div>
         </aside>
+        <button type="button" class="chapter-sidebar-scrim hidden" id="chapterSidebarScrim" aria-label="关闭考纲目录" tabindex="-1"></button>
 
         <div class="chapter-content">
+          <div class="chapter-content-toolbar">
+            <button type="button" class="btn btn-sm btn-outline" id="btnToggleChapterSidebar" aria-expanded="true" aria-controls="chapterSidebar">
+              <svg class="sidebar-toggle-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
+              <span id="chapterSidebarToggleText">收起考纲</span>
+            </button>
+            <div class="chapter-current-label"><span>当前章节</span><strong id="currentChapterNavLabel"></strong></div>
+          </div>
           <div id="chapterHero" class="chapter-hero"></div>
+
+          <section id="chapterGuide" class="section-block chapter-guide" hidden></section>
 
           <div class="section-block">
             <div class="block-header">
-              <h3 class="oe-subhead">本章核心知识点汇总</h3>
+              <h3 class="oe-subhead">知识点速查 <span class="pill pill-slate num" id="kpCountBadge">0 项</span></h3>
               <div class="block-actions">
-                <button class="btn btn-sm btn-outline" id="btnToggleKbCollapse">收起 / 展开</button>
+                <button class="btn btn-sm btn-outline" id="btnToggleKbCollapse" aria-expanded="true" aria-controls="kpCardsGrid">收起知识点</button>
                 <button class="btn btn-sm btn-primary" id="btnPracticeThisChapter">刷本章全部题</button>
               </div>
             </div>
+            <nav id="kpQuickNav" class="kp-quick-nav" aria-label="本章知识点快速跳转"></nav>
             <div id="kpCardsGrid" class="kp-grid"></div>
           </div>
 
@@ -302,7 +311,7 @@
           <div>
             <span class="oe-eyebrow">03 · ERRATA ARCHIVE</span>
             <h2>个人错题库</h2>
-            <p>刷题中标注的错题自动沉淀于此。记录错因标签与复盘笔记，支持定向重练。</p>
+            <p>查看未通过的踩分点，记下补强方向，再按类别重练。</p>
           </div>
           <div class="banner-actions">
             <button class="btn btn-crimson" id="btnPracticeAllWrong">重练全部错题</button>
@@ -323,10 +332,24 @@
             <option value="判据/法则用错">判据/法则用错</option>
             <option value="作图不规范">作图不规范</option>
           </select>
+          <select id="wrongScoringFilter" class="select-input" aria-label="按待补强踩分点筛选错题"><option value="all">全部踩分点</option></select>
           <input type="text" id="wrongSearchInput" class="text-input" placeholder="检索错题题干或复盘笔记..." />
         </div>
       </div>
 
+      <section class="section-block scoring-analysis">
+        <h3 class="oe-subhead">踩分点分析与专项练习</h3>
+        <p class="muted-text">按每题最近一次自评统计，可用上方章节、题型缩小范围。</p>
+        <div id="wrongScoringAnalysis"></div>
+        <div class="filter-row-2 scoring-practice">
+          <select id="practiceScoringCategory" class="select-input" aria-label="专项练习踩分点类别"></select>
+          <select id="practiceScoringScope" class="select-input" aria-label="专项练习题目来源">
+            <option value="missed">我的待补强题</option>
+            <option value="all">从全题库抽取</option>
+          </select>
+          <button type="button" class="btn btn-primary" id="btnPracticeScoring" disabled>开始专项</button>
+        </div>
+      </section>
       <div id="wrongListContainer" class="question-list"></div>
     </section>
 
@@ -344,10 +367,10 @@
 
   <!-- 手机端底部导航 -->
   <nav class="mobile-bottom-nav" role="tablist">
-    <button class="m-nav-btn active" data-view="chapters"><span class="m-num">01</span><small>考纲</small></button>
-    <button class="m-nav-btn" data-view="builder"><span class="m-num">02</span><small>组卷</small></button>
-    <button class="m-nav-btn" data-view="wrong"><span class="m-num">03</span><small>错题(<b id="mobWrongCount">0</b>)</small></button>
-    <button class="m-nav-btn" data-view="papers"><span class="m-num">04</span><small>原卷</small></button>
+    <button class="m-nav-btn active" data-view="chapters"><small>考纲</small></button>
+    <button class="m-nav-btn" data-view="builder"><small>组卷</small></button>
+    <button class="m-nav-btn" data-view="wrong"><small>错题(<b id="mobWrongCount">0</b>)</small></button>
+    <button class="m-nav-btn" data-view="papers"><small>原卷</small></button>
   </nav>
 
   <!-- 科目切换弹窗 -->
@@ -355,7 +378,7 @@
     <div class="modal-backdrop" data-close-modal="subjectModal"></div>
     <div class="modal-dialog modal-lg">
       <div class="modal-head">
-        <h3>科目切换与多科目扩展槽位</h3>
+        <h3>切换科目</h3>
         <button class="btn btn-sm btn-ghost" data-close-modal="subjectModal">关闭</button>
       </div>
       <div class="modal-body" id="subjectModalBody"></div>
@@ -377,7 +400,7 @@
             <div>
               <h4 id="aboutAppName">巴比伦</h4>
               <p class="about-archive-label">BABYLON // ARCHIVE · LOG 01</p>
-              <p class="muted-text" style="color:var(--oe-dark-muted);">版本 <strong class="num" id="aboutCurVer" style="color:#fff;">v1.3.2</strong> · <span id="aboutRuntimeMode">网页 / PWA 模式</span></p>
+              <p class="muted-text" style="color:var(--oe-dark-muted);">版本 <strong class="num" id="aboutCurVer" style="color:#fff;">v1.6.0</strong> · <span id="aboutRuntimeMode">网页 / PWA 模式</span></p>
             </div>
           </div>
           <div class="about-links">
@@ -453,8 +476,10 @@
 
   <script defer src="vendor/katex.min.js"></script>
   <script defer src="vendor/auto-render.min.js"></script>
-  <script src="data/subjects.js"></script>
-  <script src="data/auto_control.js"></script>
-  <script src="app.js"></script>
+  <script src="data/subjects.js?v=1.6.0"></script>
+  <script src="data/auto_control.js?v=1.6.0"></script>
+  <script src="data/chapter_guides.js?v=1.6.0"></script>
+  <script src="data/scoring.js?v=1.6.0"></script>
+  <script src="app.js?v=1.6.0"></script>
 </body>
 </html>
