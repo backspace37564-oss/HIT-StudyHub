@@ -4,10 +4,12 @@ import os
 import re
 import shutil
 import socket
+import ssl
 import subprocess
 import sys
 import threading
 import time
+import urllib.error
 import urllib.request
 import webbrowser
 import zipfile
@@ -19,6 +21,41 @@ GITHUB_OWNER = "backspace37564-oss"
 GITHUB_REPO = "HIT-StudyHub"
 PREFERRED_PORT = 18651
 LEGACY_PORT = 18650
+
+_SSL_CONTEXT = None
+
+
+def get_ssl_context():
+    global _SSL_CONTEXT
+    if _SSL_CONTEXT is not None:
+        return _SSL_CONTEXT
+    try:
+        import certifi
+        context = ssl.create_default_context(cafile=certifi.where())
+    except Exception:
+        context = ssl.create_default_context()
+    if os.name == "nt":
+        # Python does not use Windows enterprise / proxy roots by default.
+        # Load only certificates already trusted by the current Windows user.
+        for store_name in ("ROOT", "CA"):
+            try:
+                certificates = ssl.enum_certificates(store_name)
+            except Exception:
+                continue
+            for cert_bytes, encoding_type, _trust in certificates:
+                if encoding_type != "x509_asn":
+                    continue
+                try:
+                    context.load_verify_locations(cadata=cert_bytes)
+                except Exception:
+                    continue
+    _SSL_CONTEXT = context
+    return _SSL_CONTEXT
+
+
+def open_https(req, timeout):
+    return urllib.request.urlopen(req, timeout=timeout, context=get_ssl_context())
+
 
 WEB_ITEMS = [
     "index.html",
@@ -84,6 +121,22 @@ def read_local_version(web_dir):
     return APP_VERSION
 
 
+def fetch_release_via_redirect():
+    release_url = f"https://github.com/{GITHUB_OWNER}/{GITHUB_REPO}/releases/latest"
+    req = urllib.request.Request(release_url, headers={"User-Agent": f"HIT-StudyHub/{APP_VERSION}"})
+    with open_https(req, timeout=12) as resp:
+        final_url = resp.geturl()
+    tag = final_url.rstrip("/").rsplit("/", 1)[-1]
+    if not tag or tag.lower() == "latest":
+        raise RuntimeError("无法从 Release 页面解析最新版本")
+    return {
+        "latestVersion": tag.lstrip("vV"),
+        "tagName": tag,
+        "releaseUrl": final_url,
+        "notes": "",
+    }
+
+
 def fetch_latest_release():
     url = f"https://api.github.com/repos/{GITHUB_OWNER}/{GITHUB_REPO}/releases/latest"
     req = urllib.request.Request(
@@ -93,21 +146,26 @@ def fetch_latest_release():
             "User-Agent": f"HIT-StudyHub/{APP_VERSION}",
         },
     )
-    with urllib.request.urlopen(req, timeout=12) as resp:
-        rel = json.loads(resp.read().decode("utf-8"))
-        tag = rel.get("tag_name", "")
-        return {
-            "latestVersion": tag.lstrip("vV"),
-            "tagName": tag,
-            "releaseUrl": rel.get("html_url", f"https://github.com/{GITHUB_OWNER}/{GITHUB_REPO}/releases"),
-            "notes": rel.get("body", ""),
-        }
+    try:
+        with open_https(req, timeout=12) as resp:
+            rel = json.loads(resp.read().decode("utf-8"))
+            tag = rel.get("tag_name", "")
+            return {
+                "latestVersion": tag.lstrip("vV"),
+                "tagName": tag,
+                "releaseUrl": rel.get("html_url", f"https://github.com/{GITHUB_OWNER}/{GITHUB_REPO}/releases"),
+                "notes": rel.get("body", ""),
+            }
+    except urllib.error.HTTPError as exc:
+        if exc.code not in (403, 429):
+            raise
+    return fetch_release_via_redirect()
 
 
 def do_hot_update(web_dir):
     zip_url = f"https://github.com/{GITHUB_OWNER}/{GITHUB_REPO}/archive/refs/heads/main.zip"
     req = urllib.request.Request(zip_url, headers={"User-Agent": f"HIT-StudyHub/{APP_VERSION}"})
-    with urllib.request.urlopen(req, timeout=30) as resp:
+    with open_https(req, timeout=30) as resp:
         data = resp.read()
     with zipfile.ZipFile(io.BytesIO(data)) as zf:
         names = zf.namelist()

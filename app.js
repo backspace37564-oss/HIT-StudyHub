@@ -1463,7 +1463,7 @@
         }
       }
       if (!data || !data.latestVersion) {
-        if (!silent) msgEl.textContent = '当前已是最新版本。';
+        if (!silent) msgEl.textContent = '未能获取更新信息，请检查网络后重试。';
         return;
       }
       runtime.latestRelease = data;
