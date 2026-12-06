@@ -45,16 +45,19 @@ public final class MainActivity extends Activity {
     private static final String DEFAULT_BACKUP_NAME = "巴比伦_进度备份.json";
     private static final int REQUEST_FILE_CHOOSER = 2001;
     private static final int REQUEST_CREATE_BACKUP = 2002;
+    private static final int REQUEST_SAVE_COURSE_PDF = 2003;
 
     private WebView webView;
     private BabylonUpdater updater;
     private ValueCallback<Uri[]> fileChooserCallback;
     private final AtomicBoolean exportInProgress = new AtomicBoolean(false);
     private File pendingExportFile;
+    private String pendingCoursePdf;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (savedInstanceState != null) pendingCoursePdf = savedInstanceState.getString("coursePdf");
 
         FrameLayout root = new FrameLayout(this);
         root.setLayoutParams(new ViewGroup.LayoutParams(
@@ -174,6 +177,12 @@ public final class MainActivity extends Activity {
             ) {
                 Uri uri = request.getUrl();
                 if (isTrustedAppUri(uri)) {
+                    String path = uri.getPath();
+                    if (request.isForMainFrame() && path != null
+                            && path.matches("/assets/public/assets/course-library/(em|ps)-[0-9]{3}\\.pdf")) {
+                        saveCoursePdf(uri, path.substring("/assets/".length()));
+                        return true;
+                    }
                     return false;
                 }
                 if (APP_HOST.equalsIgnoreCase(uri.getHost())) {
@@ -350,10 +359,54 @@ public final class MainActivity extends Activity {
         return true;
     }
 
+    private void saveCoursePdf(Uri uri, String asset) {
+        if (pendingCoursePdf != null) return;
+        String title = uri.getQueryParameter("title");
+        if (title == null || title.length() > 140 || title.contains("/") || title.contains("\\")
+                || !title.endsWith(".pdf")) {
+            title = uri.getLastPathSegment();
+        }
+        Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT);
+        intent.addCategory(Intent.CATEGORY_OPENABLE);
+        intent.setType("application/pdf");
+        intent.putExtra(Intent.EXTRA_TITLE, title);
+        pendingCoursePdf = asset;
+        try {
+            startActivityForResult(intent, REQUEST_SAVE_COURSE_PDF);
+        } catch (android.content.ActivityNotFoundException error) {
+            pendingCoursePdf = null;
+            showMessage("无法打开系统文件保存界面");
+        }
+    }
+
+    private void exportCoursePdf(String asset, Uri target) {
+        new Thread(() -> {
+            try (InputStream input = getAssets().open(asset);
+                 OutputStream output = getContentResolver().openOutputStream(target, "wt")) {
+                if (output == null) throw new IOException("Unable to open PDF destination");
+                byte[] buffer = new byte[64 * 1024];
+                int size;
+                while ((size = input.read(buffer)) != -1) output.write(buffer, 0, size);
+                runOnUiThread(() -> showMessage("课程 PDF 已保存"));
+            } catch (IOException | SecurityException error) {
+                runOnUiThread(() -> showMessage("课程 PDF 保存失败"));
+            }
+        }, "course-pdf-export").start();
+    }
+
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
         if (updater != null && updater.onActivityResult(requestCode)) return;
+
+        if (requestCode == REQUEST_SAVE_COURSE_PDF) {
+            String asset = pendingCoursePdf;
+            pendingCoursePdf = null;
+            if (asset != null && resultCode == RESULT_OK && data != null && data.getData() != null) {
+                exportCoursePdf(asset, data.getData());
+            }
+            return;
+        }
 
         if (requestCode == REQUEST_FILE_CHOOSER) {
             ValueCallback<Uri[]> callback = fileChooserCallback;
@@ -554,6 +607,7 @@ public final class MainActivity extends Activity {
 
     @Override
     protected void onSaveInstanceState(Bundle outState) {
+        outState.putString("coursePdf", pendingCoursePdf);
         if (webView != null) {
             webView.saveState(outState);
         }

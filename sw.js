@@ -1,9 +1,12 @@
 // Generated from web/service-worker.js by tools/build_web.py
 const CACHE_PREFIX = 'babylon-archive-';
-const CACHE_NAME = CACHE_PREFIX + 'v1.8.3';
+const CACHE_NAME = CACHE_PREFIX + 'v1.8.4';
 const CORE_ASSETS = [
   "./app.js",
   "./assets/app.ico",
+  "./assets/course-library/CC-BY-NC-SA-4.0.txt",
+  "./assets/course-library/em-035.html",
+  "./assets/course-library/ps-007.html",
   "./assets/exam/ps2024-p05.png",
   "./assets/exam/ps2024-p06.png",
   "./assets/exam/ps2025-p05.png",
@@ -71,6 +74,7 @@ const CORE_ASSETS = [
   "./data/auto_control.js",
   "./data/bank.js",
   "./data/chapter_guides.js",
+  "./data/course_library.js",
   "./data/electric_machines.js",
   "./data/electric_machines_guides.js",
   "./data/exam_supplements.js",

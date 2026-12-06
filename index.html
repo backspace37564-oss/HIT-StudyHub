@@ -11,7 +11,7 @@
   <link rel="icon" type="image/png" href="assets/icon-192.png" />
   <link rel="apple-touch-icon" href="assets/icon-192.png" />
   <link rel="stylesheet" href="vendor/katex.min.css" />
-  <link rel="stylesheet" href="styles.css?v=1.8.3" />
+  <link rel="stylesheet" href="styles.css?v=1.8.4" />
 </head>
 <body>
   <!-- 顶部曜石导航栏 -->
@@ -45,7 +45,7 @@
         <button class="btn-dark-outline" id="btnStatsModal">进度</button>
         <button class="btn-dark-outline" id="btnBackupModal">备份</button>
         <button class="btn-dark-outline" id="btnAboutModal">
-          <span class="num" id="navVersionText">v1.8.3</span><span class="update-dot hidden" id="navUpdateDot"></span>
+          <span class="num" id="navVersionText">v1.8.4</span><span class="update-dot hidden" id="navUpdateDot"></span>
         </button>
       </div>
       <div class="window-controls" id="windowControls" role="group" aria-label="窗口控制" hidden>
@@ -368,6 +368,7 @@
         <p>按真实试卷、课件例题集与课程作业分组索引，支持整套顺序刷题。</p>
       </div>
       <div id="papersGrid" class="papers-grid"></div>
+      <div id="courseLibrary" class="hidden"></div>
     </section>
   </main>
 
@@ -406,7 +407,7 @@
             <div>
               <h4 id="aboutAppName">巴比伦</h4>
               <p class="about-archive-label">BABYLON // ARCHIVE · LOG 01</p>
-              <p class="muted-text" style="color:var(--oe-dark-muted);">版本 <strong class="num" id="aboutCurVer" style="color:#fff;">v1.8.3</strong> · <span id="aboutRuntimeMode">网页 / PWA 模式</span></p>
+              <p class="muted-text" style="color:var(--oe-dark-muted);">版本 <strong class="num" id="aboutCurVer" style="color:#fff;">v1.8.4</strong> · <span id="aboutRuntimeMode">网页 / PWA 模式</span></p>
             </div>
           </div>
           <div class="about-links">
@@ -482,15 +483,16 @@
 
   <script defer src="vendor/katex.min.js"></script>
   <script defer src="vendor/auto-render.min.js"></script>
-  <script src="data/subjects.js?v=1.8.3"></script>
-  <script src="data/auto_control.js?v=1.8.3"></script>
-  <script src="data/chapter_guides.js?v=1.8.3"></script>
-  <script src="data/electric_machines.js?v=1.8.3"></script>
-  <script src="data/electric_machines_guides.js?v=1.8.3"></script>
-  <script src="data/power_system_analysis.js?v=1.8.3"></script>
-  <script src="data/power_system_analysis_guides.js?v=1.8.3"></script>
-  <script src="data/exam_supplements.js?v=1.8.3"></script>
-  <script src="data/scoring.js?v=1.8.3"></script>
-  <script src="app.js?v=1.8.3"></script>
+  <script src="data/subjects.js?v=1.8.4"></script>
+  <script src="data/auto_control.js?v=1.8.4"></script>
+  <script src="data/chapter_guides.js?v=1.8.4"></script>
+  <script src="data/electric_machines.js?v=1.8.4"></script>
+  <script src="data/electric_machines_guides.js?v=1.8.4"></script>
+  <script src="data/power_system_analysis.js?v=1.8.4"></script>
+  <script src="data/power_system_analysis_guides.js?v=1.8.4"></script>
+  <script src="data/exam_supplements.js?v=1.8.4"></script>
+  <script src="data/course_library.js?v=1.8.4"></script>
+  <script src="data/scoring.js?v=1.8.4"></script>
+  <script src="app.js?v=1.8.4"></script>
 </body>
 </html>

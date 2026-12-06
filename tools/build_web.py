@@ -53,7 +53,7 @@ def generate(esbuild, check):
         expected[name] = re.sub(pattern, replacement, (ROOT / name).read_text(encoding="utf-8")).encode()
     worker = (ROOT / "web/service-worker.js").read_text(encoding="utf-8")
     expected["sw.js"] = worker.replace("__CACHE_VERSION__", VERSION).replace(
-        "__CORE_ASSETS__", json.dumps(["./" + f for f in files], indent=2)
+        "__CORE_ASSETS__", json.dumps(["./" + f for f in files if not f.startswith("assets/course-library/") or not f.endswith(".pdf")], indent=2)
     ).encode()
     stale = []
     for name, content in expected.items():

@@ -18,7 +18,7 @@ const { SUBJECT_REGISTRY: registry, SUBJECT_BANKS: banks } = browser.window;
 
 test('each bundled subject has its original questions and valid chapter references', () => {
   assert.equal(registry.length, 3);
-  for (const [id, count] of Object.entries({ auto_control: 372, electric_machines: 133, power_system_analysis: 82 })) {
+  for (const [id, count] of Object.entries({ auto_control: 372, electric_machines: 160, power_system_analysis: 82 })) {
     const { bank, questionMap } = openSubject(registry, banks, id);
     validateBank(bank);
     assert.equal(bank.questions.length, count);
@@ -44,7 +44,7 @@ test('exam intake has traceable references, offline figures and valid objective 
       if (question.type === '判断题') assert.deepEqual(Array.from(question.options), ['正确', '错误']);
     }
   }
-  assert.equal(imported, 118);
+  assert.equal(imported, 145);
 });
 
 test('each one-click mock fills its own blueprint without repeated questions or source groups', () => {
@@ -128,7 +128,7 @@ test('all chapters show their questions by default and use the same counts as kn
       }
     }
   }
-  assert.equal(count, 587);
+  assert.equal(count, 614);
 });
 
 test('guide aliases can link a question without the literal point name', () => {
@@ -137,7 +137,7 @@ test('guide aliases can link a question without the literal point name', () => {
   assert.equal(matchesKnowledgePoint(question, '信号流图', guide), true);
   assert.equal(matchesKnowledgePoint(question, '信号流图'), false);
 });
-test('all shared asset entries are installed atomically by the PWA worker', async () => {
+test('PWA caches core resources without preloading the course PDFs', async () => {
   const inventory = JSON.parse(read('data/web-release.json'));
   const handlers = {};
   let requests;
@@ -151,7 +151,7 @@ test('all shared asset entries are installed atomically by the PWA worker', asyn
   let completion;
   handlers.install({ waitUntil: promise => { completion = promise; } });
   await completion;
-  assert.deepEqual(Array.from(requests, item => item.url), inventory.files.map(name => location + name));
+  assert.deepEqual(Array.from(requests, item => item.url), inventory.files.filter(name => !name.startsWith("assets/course-library/") || !name.endsWith(".pdf")).map(name => location + name));
 });
 
 test('Android adapter routes updates to native installer and permits retry after failure', async () => {

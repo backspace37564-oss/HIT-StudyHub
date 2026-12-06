@@ -1,4 +1,4 @@
-import { renderPapers, renderWrongList } from './library-view.mjs';
+import { renderCourseLibrary, renderPapers, renderWrongList } from './library-view.mjs';
 import { escHtml, renderSteps, renderChapterGuide } from './chapter-view.mjs';
 import { checkUpdate, applyUpdate } from './update-platform.mjs';
 import { openSubject } from './subjects.mjs';
@@ -1165,6 +1165,7 @@ import { assembleMock, mockProfile, mockTypeCounts } from './mock-exams.mjs';
 
   function renderPapersView() {
     renderPapers(document.getElementById('papersGrid'), BANK.questions, state.mastered, startPracticeSession);
+    renderCourseLibrary(document.getElementById('courseLibrary'), window.COURSE_LIBRARY?.[activeSubject.id], isAndroidApp);
   }
 
   // ==================== 5. 多科目切换与预留中心 ====================
@@ -1609,6 +1610,7 @@ import { assembleMock, mockProfile, mockTypeCounts } from './mock-exams.mjs';
     initEvents();
     renderChapterView();
     renderBuilderPanel();
+    if (location.hash === '#papers') switchView('papers');
     await detectDesktopHost();
     registerPwa();
     if (isAndroidApp) {

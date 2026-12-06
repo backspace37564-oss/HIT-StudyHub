@@ -89,6 +89,22 @@
       });
     });
   }
+  function renderCourseLibrary(container, resources = [], isAndroid = false) {
+    container.classList.toggle("hidden", resources.length === 0);
+    const groups = /* @__PURE__ */ new Map();
+    for (const resource of resources) {
+      if (!groups.has(resource.category)) groups.set(resource.category, []);
+      groups.get(resource.category).push(resource);
+    }
+    container.innerHTML = resources.length ? `<h2>课程资料</h2>
+    <div class="papers-grid">${Array.from(groups, ([category, items]) => `
+      <div class="paper-card"><h3>${escHtml(category)}</h3><ul>
+        ${items.map(({ title, path, pages, external, source, license }) => {
+      const href = pages && isAndroid ? `${path}?title=${encodeURIComponent(title + ".pdf")}` : path;
+      return `<li><a href="${escHtml(href)}">${escHtml(title)}</a>${pages ? ` · PDF ${pages} 页` : external ? " · 原站" : ""}${source ? ` · <a href="${escHtml(source)}">来源</a> · <a href="assets/course-library/CC-BY-NC-SA-4.0.txt">${escHtml(license)}</a>` : ""}</li>`;
+    }).join("")}
+      </ul></div>`).join("")}</div>` : "";
+  }
   function renderWrongList(container, list, totalWrong, { buildBrowseCardHtml, bindBrowseCardEvents, renderMath }) {
     if (!list.length) {
       container.innerHTML = `<div class="empty-state">${totalWrong ? "当前筛选条件下无匹配错题。" : "错题库为空。在刷题或浏览题库时点击「加入错题库 / 标为错题」即可自动收录。"}</div>`;
@@ -496,7 +512,7 @@
     const APP_CONFIG = window.APP_CONFIG || {
       appName: "巴比伦",
       appSubtitle: "BABYLON // ARCHIVE",
-      version: "1.8.3",
+      version: "1.8.4",
       githubOwner: "backspace37564-oss",
       githubRepo: "HIT-StudyHub",
       author: "backspace37564-oss"
@@ -1581,6 +1597,7 @@
     }
     function renderPapersView() {
       renderPapers(document.getElementById("papersGrid"), BANK.questions, state.mastered, startPracticeSession);
+      renderCourseLibrary(document.getElementById("courseLibrary"), window.COURSE_LIBRARY?.[activeSubject.id], isAndroidApp);
     }
     function openSubjectModal() {
       const body = document.getElementById("subjectModalBody");
@@ -2060,6 +2077,7 @@
       initEvents();
       renderChapterView();
       renderBuilderPanel();
+      if (location.hash === "#papers") switchView("papers");
       await detectDesktopHost();
       registerPwa();
       if (isAndroidApp) {

@@ -18,6 +18,10 @@ def build(jdk, sdk, signing, output):
     source = ROOT / "android" / "app" / "src" / "main"
     props = dict(line.split("=", 1) for line in signing.read_text(encoding="utf-8").splitlines()
                  if line and not line.startswith("#") and "=" in line)
+    store_file = Path(props["storeFile"])
+    adjacent_store = signing.parent / store_file.name
+    if not store_file.is_file() and adjacent_store.is_file():
+        store_file = adjacent_store
     env = {**os.environ, "JAVA_HOME": str(jdk),
            "BABYLON_STORE_PASSWORD": props["storePassword"], "BABYLON_KEY_PASSWORD": props["keyPassword"]}
     native = ".exe" if windows else ""
@@ -59,7 +63,7 @@ def build(jdk, sdk, signing, output):
         run(tools / ("zipalign" + native), "-f", "4", packed, aligned)
         signed = work / "signed.apk"
         signer = tools / ("apksigner" + batch)
-        run(signer, "sign", "--ks", props["storeFile"], "--ks-key-alias", props["keyAlias"],
+        run(signer, "sign", "--ks", store_file, "--ks-key-alias", props["keyAlias"],
             "--ks-pass", "env:BABYLON_STORE_PASSWORD", "--key-pass", "env:BABYLON_KEY_PASSWORD",
             "--out", signed, aligned, private=True)
         run(signer, "verify", "--verbose", "--print-certs", signed)
