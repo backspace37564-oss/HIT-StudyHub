@@ -4313,7 +4313,7 @@ window.SUBJECT_BANKS["auto_control"] = {
       "stem": "设闭环脉冲传递函数为 $\\Phi(z)=\\dfrac{N(z)}{D(z)}$，无重极点。单位阶跃输入时，证明一对共轭复极点 $p_{i,i+1}=a\\pm jb$ 对应的输出瞬态分量可写为 $y_i(kT)=A_i\\lambda_i^k\\cos(k\\theta_i+\\phi_i)$，并说明 $A_i,\\lambda_i,\\theta_i,\\phi_i$ 的确定方法。",
       "options": [],
       "answer": "$\\lambda_i=|p_i|=\\sqrt{a^2+b^2}$，$\\theta_i=\\arg p_i=\\operatorname{atan2}(b,a)$；若部分分式系数为 $C_i=|C_i|e^{j\\phi_i}$，则 $A_i=2|C_i|$。",
-      "solution": "【AI参考解析（作业原题未附文本答案）】对 $\frac{Y(z)}z$ 作部分分式展开，共轭极点对对应项的系数也互为共轭。反变换后，该极点对的分量为 $C_ip_i^k+C_i^*(p_i^*)^k$。令 $p_i=\\lambda_ie^{j\\theta_i}$、$C_i=|C_i|e^{j\\phi_i}$，则 $p_i^k=\\lambda_i^ke^{jk\\theta_i}$，所以 $C_ip_i^k+C_i^*(p_i^*)^k=2|C_i|\\lambda_i^k\\cos(k\\theta_i+\\phi_i)$。因此 $A_i=2|C_i|$，$\\lambda_i=\\sqrt{a^2+b^2}$，$\\theta_i=\\operatorname{atan2}(b,a)$。当 $\\lambda_i<1$ 时分量衰减，$\\lambda_i>1$ 时发散，$\\theta_i$ 决定离散振荡快慢。",
+      "solution": "【AI参考解析（作业原题未附文本答案）】对 $\\frac{Y(z)}{z}$ 作部分分式展开，共轭极点对对应项的系数也互为共轭。反变换后，该极点对的分量为 $C_ip_i^k+C_i^*(p_i^*)^k$。令 $p_i=\\lambda_ie^{j\\theta_i}$、$C_i=|C_i|e^{j\\phi_i}$，则 $p_i^k=\\lambda_i^ke^{jk\\theta_i}$，所以 $C_ip_i^k+C_i^*(p_i^*)^k=2|C_i|\\lambda_i^k\\cos(k\\theta_i+\\phi_i)$。因此 $A_i=2|C_i|$，$\\lambda_i=\\sqrt{a^2+b^2}$，$\\theta_i=\\operatorname{atan2}(b,a)$。当 $\\lambda_i<1$ 时分量衰减，$\\lambda_i>1$ 时发散，$\\theta_i$ 决定离散振荡快慢。",
       "hasOfficialAnswer": false,
       "answerSourceType": "ai",
       "answerSourceLabel": "AI 推导解析（回忆卷未附答案）"

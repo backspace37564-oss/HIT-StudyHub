@@ -1,7 +1,7 @@
 window.APP_CONFIG = {
   appName: "巴比伦",
   appSubtitle: "BABYLON // ARCHIVE",
-  version: "1.6.0",
+  version: "1.7.0",
   githubOwner: "backspace37564-oss",
   githubRepo: "HIT-StudyHub",
   author: "backspace37564-oss"
@@ -24,18 +24,18 @@ window.SUBJECT_REGISTRY = [
     "id": "electric_machines",
     "name": "电机学",
     "code": "ELECTRIC MACHINES",
-    "status": "planned",
+    "status": "ready",
     "dataFile": "data/electric_machines.js",
-    "desc": "变压器、异步电机、同步电机与直流电机。",
-    "defaultExcludedChapters": []
+    "desc": "变压器、直流电机、交流绕组、感应电机、同步电机与实验仿真（7 章 61 题，依据课程大纲与课件整理）",
+    "defaultExcludedChapters": ["ch7"]
   },
   {
     "id": "power_system_analysis",
     "name": "电力系统分析",
     "code": "POWER SYSTEM ANALYSIS",
-    "status": "planned",
+    "status": "ready",
     "dataFile": "data/power_system_analysis.js",
-    "desc": "电力网络等值、潮流计算、短路分析与电力系统稳定性。",
+    "desc": "系统建模、潮流、频率与电压、故障与稳定性（6 章 36 题，依据课程大纲与课件整理）",
     "defaultExcludedChapters": []
   }
 ];

@@ -9,6 +9,7 @@
   const ANS_SRC_SHORT = { original: '原题答案', student: '学生解答', ai: 'AI 推导' };
 
   const CHAPTER_GUIDES = window.CHAPTER_GUIDES || {};
+  const SUBJECT_GUIDES = window.SUBJECT_GUIDES || {};
   const FREQUENCY_FIGURES = [
     { src: 'assets/knowledge/nyquist-path.png', title: 'Nyquist 轮廓与映射',
       credit: '《初学者分题型精讲与分步作图》PDF 第 43 页 · 图 5–1' },
@@ -19,7 +20,7 @@
   const APP_CONFIG = window.APP_CONFIG || {
     appName: '巴比伦',
     appSubtitle: 'BABYLON // ARCHIVE',
-    version: '1.6.0',
+    version: '1.7.0',
     githubOwner: 'backspace37564-oss',
     githubRepo: 'HIT-StudyHub',
     author: 'backspace37564-oss',
@@ -279,6 +280,11 @@
   }
 
   // ==================== 1. 章节与知识点视图 ====================
+  function getChapterGuide(chapterId) {
+    if (activeSubject.id === 'auto_control') return CHAPTER_GUIDES[chapterId] || null;
+    return SUBJECT_GUIDES[activeSubject.id]?.[chapterId] || null;
+  }
+
   function renderChapterSidebar() {
     const container = document.getElementById('chapterNavList');
     document.getElementById('totalQCount').textContent = `${BANK.questions.length} 题`;
@@ -288,7 +294,7 @@
       const wrongCnt = qs.filter(q => state.wrong[q.id]).length;
       const pct = qs.length ? Math.round((masteredCnt / qs.length) * 100) : 0;
       const numStr = String(ch.num).padStart(2, '0');
-    const guide = activeSubject.id === 'auto_control' ? CHAPTER_GUIDES[ch.id] : null;
+    const guide = getChapterGuide(ch.id);
       return `
         <button class="chapter-nav-item ${ch.id === ui.activeChapterId ? 'active' : ''}" data-chid="${ch.id}">
           <div class="ch-nav-top">
@@ -320,7 +326,7 @@
     const wrongCnt = chQs.filter(q => state.wrong[q.id]).length;
     const origAnsCnt = chQs.filter(q => (q.answerSourceType || 'original') !== 'ai').length;
     const numStr = String(ch.num).padStart(2, '0');
-    const guide = activeSubject.id === 'auto_control' ? CHAPTER_GUIDES[ch.id] : null;
+    const guide = getChapterGuide(ch.id);
 
     document.getElementById('chapterHero').innerHTML = `
       <span class="hero-watermark" aria-hidden="true">${numStr}</span>
@@ -425,7 +431,7 @@
       return;
     }
 
-    const figures = ch.id === 'ch5' ? FREQUENCY_FIGURES : [];
+    const figures = activeSubject.id === 'auto_control' && ch.id === 'ch5' ? FREQUENCY_FIGURES : [];
     panel.innerHTML = `
       <div class="guide-header">
         <h3 class="oe-subhead">题型与解题路线</h3>
@@ -465,7 +471,7 @@
   }
 
   function matchesKnowledgePoint(q, name) {
-    const guide = activeSubject.id === 'auto_control' ? CHAPTER_GUIDES[q.chapterId] : null;
+    const guide = getChapterGuide(q.chapterId);
     const names = [name, ...(guide?.points?.[name]?.aliases || [])];
     const normalize = value => value.toLowerCase().replace(/\s+/g, '').replace(/梅森/g, '梅逊');
     const terms = names.map(normalize);

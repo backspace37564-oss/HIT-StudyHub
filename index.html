@@ -11,7 +11,7 @@
   <link rel="icon" type="image/png" href="assets/icon-192.png" />
   <link rel="apple-touch-icon" href="assets/icon-192.png" />
   <link rel="stylesheet" href="vendor/katex.min.css" />
-  <link rel="stylesheet" href="styles.css?v=1.6.0" />
+  <link rel="stylesheet" href="styles.css?v=1.7.0" />
 </head>
 <body>
   <!-- 顶部曜石导航栏 -->
@@ -45,7 +45,7 @@
         <button class="btn-dark-outline" id="btnStatsModal">进度</button>
         <button class="btn-dark-outline" id="btnBackupModal">备份</button>
         <button class="btn-dark-outline" id="btnAboutModal">
-          <span class="num" id="navVersionText">v1.6.0</span><span class="update-dot hidden" id="navUpdateDot"></span>
+          <span class="num" id="navVersionText">v1.7.0</span><span class="update-dot hidden" id="navUpdateDot"></span>
         </button>
       </div>
       <div class="window-controls" id="windowControls" role="group" aria-label="窗口控制" hidden>
@@ -120,6 +120,7 @@
                 <select id="chSourceCatFilter" class="select-input">
                   <option value="all">全部题源</option>
                   <option value="课件例题">课件例题</option>
+                  <option value="课程大纲与课件整理">课程大纲与课件整理</option>
                   <option value="本课作业题">本课作业题</option>
                   <option value="考研真题公开节选">考研真题公开节选</option>
                   <option value="本科真题">本科真题</option>
@@ -243,6 +244,7 @@
                 <div class="chip-row" id="builderSrcCatChips">
                   <button class="chip active" data-srccat="all">全部</button>
                   <button class="chip" data-srccat="课件例题">课件例题</button>
+                  <button class="chip" data-srccat="课程大纲与课件整理">大纲与课件整理</button>
                   <button class="chip" data-srccat="本课作业题">本课作业</button>
                   <button class="chip" data-srccat="考研真题公开节选">801考研</button>
                   <button class="chip" data-srccat="本科真题">本科真题</button>
@@ -400,7 +402,7 @@
             <div>
               <h4 id="aboutAppName">巴比伦</h4>
               <p class="about-archive-label">BABYLON // ARCHIVE · LOG 01</p>
-              <p class="muted-text" style="color:var(--oe-dark-muted);">版本 <strong class="num" id="aboutCurVer" style="color:#fff;">v1.6.0</strong> · <span id="aboutRuntimeMode">网页 / PWA 模式</span></p>
+              <p class="muted-text" style="color:var(--oe-dark-muted);">版本 <strong class="num" id="aboutCurVer" style="color:#fff;">v1.7.0</strong> · <span id="aboutRuntimeMode">网页 / PWA 模式</span></p>
             </div>
           </div>
           <div class="about-links">
@@ -476,10 +478,14 @@
 
   <script defer src="vendor/katex.min.js"></script>
   <script defer src="vendor/auto-render.min.js"></script>
-  <script src="data/subjects.js?v=1.6.0"></script>
-  <script src="data/auto_control.js?v=1.6.0"></script>
-  <script src="data/chapter_guides.js?v=1.6.0"></script>
-  <script src="data/scoring.js?v=1.6.0"></script>
-  <script src="app.js?v=1.6.0"></script>
+  <script src="data/subjects.js?v=1.7.0"></script>
+  <script src="data/auto_control.js?v=1.7.0"></script>
+  <script src="data/chapter_guides.js?v=1.7.0"></script>
+  <script src="data/electric_machines.js?v=1.7.0"></script>
+  <script src="data/electric_machines_guides.js?v=1.7.0"></script>
+  <script src="data/power_system_analysis.js?v=1.7.0"></script>
+  <script src="data/power_system_analysis_guides.js?v=1.7.0"></script>
+  <script src="data/scoring.js?v=1.7.0"></script>
+  <script src="app.js?v=1.7.0"></script>
 </body>
 </html>

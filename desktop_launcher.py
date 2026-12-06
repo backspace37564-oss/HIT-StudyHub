@@ -16,7 +16,7 @@ import zipfile
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 APP_NAME = "巴比伦"
-APP_VERSION = "1.6.0"
+APP_VERSION = "1.7.0"
 GITHUB_OWNER = "backspace37564-oss"
 GITHUB_REPO = "HIT-StudyHub"
 PREFERRED_PORT = 18651

@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'babylon-archive-';
-const CACHE_NAME = CACHE_PREFIX + 'v1.6.0';
+const CACHE_NAME = CACHE_PREFIX + 'v1.7.0';
 const CORE_ASSETS = [
   "./index.html",
   "./styles.css",
@@ -8,6 +8,10 @@ const CORE_ASSETS = [
   "./data/subjects.js",
   "./data/auto_control.js",
   "./data/chapter_guides.js",
+  "./data/electric_machines.js",
+  "./data/electric_machines_guides.js",
+  "./data/power_system_analysis.js",
+  "./data/power_system_analysis_guides.js",
   "./data/scoring.js",
   "./assets/icon-192.png",
   "./assets/icon-512.png",
