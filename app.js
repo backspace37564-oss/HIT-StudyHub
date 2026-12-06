@@ -69,7 +69,8 @@
       const mastered = qs.filter((q) => masteredIds[q.id]).length;
       const aiCnt = qs.filter((q) => q.answerSourceType === "ai").length;
       const examSelection = qs.some((q) => q.examRef);
-      const sourceLabel = examSelection ? "回忆资料或公开预览 · 校勘解析" : aiCnt === qs.length ? "全套 AI 推导解析" : aiCnt === 0 ? "原题/学生配套答案" : `含 ${aiCnt} 题 AI 补解`;
+      const originalPractice = qs.every((q) => q.sourceCategory === "深圳卷型原创练习");
+      const sourceLabel = originalPractice ? "深圳卷型 · 原创练习" : examSelection ? "回忆资料或公开预览 · 校勘解析" : aiCnt === qs.length ? "全套 AI 推导解析" : aiCnt === 0 ? "原题/学生配套答案" : `含 ${aiCnt} 题 AI 补解`;
       return `
       <div class="paper-card">
         <h3>${escHtml(paperName)}</h3>
@@ -84,7 +85,7 @@
     grid.querySelectorAll(".btn-run-paper").forEach((btn) => {
       btn.addEventListener("click", () => {
         const qs = groups[btn.dataset.paper] || [];
-        const mode = qs.some((q) => q.examRef) ? "试题选编" : "原卷模式";
+        const mode = qs.every((q) => q.sourceCategory === "深圳卷型原创练习") ? "原创练习" : qs.some((q) => q.examRef) ? "试题选编" : "原卷模式";
         startPracticeSession(qs.map((q) => q.id), `${mode} · ${btn.dataset.paper}`);
       });
     });
@@ -336,15 +337,40 @@
       minutes: 120,
       sections: [
         section("选择题", Array(6).fill(2)),
-        section("填空题", [2, 2, 2, 2, 2, 4]),
-        section("简答题", [6, 7, 8, 8, 7, 8], [["ch3"], ["ch2"], ["ch4"], ["ch5"], ["ch6"], ["ch3"]], psAnalysis),
+        section("填空题", [2, 1, 1, 3, 3, 4]),
+        section("简答题", [6, 8, 8, 8, 8, 6], [["ch3"], ["ch6"], ["ch4"], ["ch3"], ["ch3"], ["ch5"]], psAnalysis),
         section("计算分析题", [6, 8, 16], [["ch3"], ["ch2"], ["ch5"]])
       ],
       ...shortcuts({ 选择题: 6, 填空题: 6 }, { 简答题: 4, 计算分析题: 3, 作图与设计题: 1 }, "标幺基准、潮流方程、序网连接或关键步骤")
     }
   };
-  function mockProfile(subjectId) {
-    return profiles[subjectId] || profiles.auto_control;
+  var shenzhen2024 = {
+    electric_machines: {
+      ...profiles.electric_machines,
+      label: "电机学 · 深圳 2024 秋卷型",
+      summary: "10 判断 + 10 选择 + 6 大题",
+      evidence: "参考深圳 2024 秋回忆卷，判断 10 分、选择 20 分、大题 70 分。大题分题赋分采用本应用练习配比。",
+      sections: [
+        section("判断题", Array(10).fill(1)),
+        section("选择题", Array(10).fill(2)),
+        profiles.electric_machines.sections[2]
+      ]
+    },
+    power_system_analysis: {
+      ...profiles.power_system_analysis,
+      label: "电分 · 深圳 2024 秋卷型",
+      summary: "5 选择 + 3 填空组 + 5 分析 + 4 计算",
+      evidence: "参考深圳 2024 秋回忆卷及补充解析，选择 10 分、填空 10 分、分析 36 分、计算 44 分。填空按练习配分组卷。",
+      sections: [
+        section("选择题", Array(5).fill(2)),
+        section("填空题", [3, 1, 6]),
+        section("简答题", [9, 6, 8, 6, 7], [["ch6"], ["ch3"], ["ch3"], ["ch5"], ["ch2"]], psAnalysis),
+        section("计算分析题", [7, 8, 13, 16], [["ch1"], ["ch4"], ["ch5"], ["ch5"]])
+      ]
+    }
+  };
+  function mockProfile(subjectId, year = 2025) {
+    return year === 2024 && shenzhen2024[subjectId] || profiles[subjectId] || profiles.auto_control;
   }
   function mockTypeCounts(profile) {
     return Object.fromEntries(profile.sections.map(({ type, scores }) => [type, scores.length]));
@@ -352,12 +378,11 @@
   function assembleMock(profile, questions, chapterIds) {
     const selected = new Set(chapterIds);
     const available = shuffle(questions.filter((q) => selected.has(q.chapterId) && !q.mockExcluded && (!q.needsFigure || q.figureImg)));
-    const examSourcesFirst = profile.minutes ? available.sort((a, b) => Number(!!b.examRef) - Number(!!a.examRef)) : available;
     const slots = profile.sections.flatMap((part) => part.scores.map((points, index) => ({
       type: part.type,
       points,
       chapters: part.chapters[index],
-      pool: examSourcesFirst.filter((q) => part.types.includes(q.type) && (!part.chapters[index] || part.chapters[index].includes(q.chapterId)))
+      pool: available.filter((q) => part.types.includes(q.type) && (!part.chapters[index] || part.chapters[index].includes(q.chapterId)))
     })));
     const used = /* @__PURE__ */ new Map();
     const assigned = [];
@@ -512,7 +537,7 @@
     const APP_CONFIG = window.APP_CONFIG || {
       appName: "巴比伦",
       appSubtitle: "BABYLON // ARCHIVE",
-      version: "1.8.4",
+      version: "1.8.5",
       githubOwner: "backspace37564-oss",
       githubRepo: "HIT-StudyHub",
       author: "backspace37564-oss"
@@ -1086,7 +1111,9 @@
       const profile = currentMock();
       document.getElementById("builderSubjectNote").textContent = profile.evidence || "自定义条件自动记忆。默认排除第 7、9 章，可按题型、来源和难度筛选。";
       document.getElementById("btnPresetMock106").textContent = "载入科目模考配比";
-      document.getElementById("btnInstantMock106").textContent = "一键开卷 · " + profile.summary;
+      const hasYearVariants = activeSubject.id !== "auto_control";
+      document.getElementById("btnInstantMock106").textContent = (hasYearVariants ? "2025 秋卷型 · " : "一键开卷 · ") + profile.summary;
+      document.getElementById("btnInstantMock2024").classList.toggle("hidden", !hasYearVariants);
       document.getElementById("btnPresetObj").textContent = "客观速刷 · " + describeCounts(profile.objective);
       document.getElementById("btnPresetBig").textContent = "大题攻坚 · " + describeCounts(profile.big);
       const extra = document.querySelector('[data-ch-preset="modern"]');
@@ -1208,8 +1235,8 @@
       renderBuilderPanel();
       showToast("已载入配比：" + describeCounts(counts));
     }
-    function startSubjectMock() {
-      const profile = currentMock();
+    function startSubjectMock(year) {
+      const profile = mockProfile(activeSubject.id, year);
       const paper = assembleMock(profile, BANK.questions, defaultChapters());
       if (paper.error) {
         showToast(paper.error);
@@ -1878,7 +1905,8 @@
       });
       document.getElementById("btnResetChFilters").addEventListener("click", () => resetChapterFilters());
       document.getElementById("btnPresetMock106").addEventListener("click", () => applyQuickCounts(mockTypeCounts(currentMock())));
-      document.getElementById("btnInstantMock106").addEventListener("click", startSubjectMock);
+      document.getElementById("btnInstantMock106").addEventListener("click", () => startSubjectMock(2025));
+      document.getElementById("btnInstantMock2024").addEventListener("click", () => startSubjectMock(2024));
       document.getElementById("btnPresetObj").addEventListener("click", () => applyQuickCounts(currentMock().objective));
       document.getElementById("btnPresetBig").addEventListener("click", () => applyQuickCounts(currentMock().big));
       document.getElementById("btnZeroAllCounts").addEventListener("click", () => {

@@ -14,7 +14,9 @@ export function renderPapers(grid, questions, masteredIds, startPracticeSession)
     const mastered = qs.filter(q => masteredIds[q.id]).length;
     const aiCnt = qs.filter(q => q.answerSourceType === 'ai').length;
     const examSelection = qs.some(q => q.examRef);
-    const sourceLabel = examSelection ? '回忆资料或公开预览 · 校勘解析'
+    const originalPractice = qs.every(q => q.sourceCategory === '深圳卷型原创练习');
+    const sourceLabel = originalPractice ? '深圳卷型 · 原创练习'
+      : examSelection ? '回忆资料或公开预览 · 校勘解析'
       : aiCnt === qs.length ? '全套 AI 推导解析' : aiCnt === 0 ? '原题/学生配套答案' : `含 ${aiCnt} 题 AI 补解`;
     return `
       <div class="paper-card">
@@ -30,7 +32,8 @@ export function renderPapers(grid, questions, masteredIds, startPracticeSession)
   grid.querySelectorAll('.btn-run-paper').forEach(btn => {
     btn.addEventListener('click', () => {
       const qs = groups[btn.dataset.paper] || [];
-      const mode = qs.some(q => q.examRef) ? '试题选编' : '原卷模式';
+      const mode = qs.every(q => q.sourceCategory === '深圳卷型原创练习') ? '原创练习'
+      : qs.some(q => q.examRef) ? '试题选编' : '原卷模式';
       startPracticeSession(qs.map(q => q.id), `${mode} · ${btn.dataset.paper}`);
     });
   });

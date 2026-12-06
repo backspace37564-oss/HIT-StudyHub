@@ -1,5 +1,5 @@
 {
-  "version": "1.8.4",
+  "version": "1.8.5",
   "roots": [
     "index.html",
     "bootstrap.html",
@@ -114,6 +114,7 @@
     "data/power_system_analysis.js",
     "data/power_system_analysis_guides.js",
     "data/scoring.js",
+    "data/shenzhen_practice.js",
     "data/subjects.js",
     "data/web-release.json",
     "index.html",

@@ -18,7 +18,7 @@ const { SUBJECT_REGISTRY: registry, SUBJECT_BANKS: banks } = browser.window;
 
 test('each bundled subject has its original questions and valid chapter references', () => {
   assert.equal(registry.length, 3);
-  for (const [id, count] of Object.entries({ auto_control: 372, electric_machines: 160, power_system_analysis: 82 })) {
+  for (const [id, count] of Object.entries({ auto_control: 372, electric_machines: 204, power_system_analysis: 133 })) {
     const { bank, questionMap } = openSubject(registry, banks, id);
     validateBank(bank);
     assert.equal(bank.questions.length, count);
@@ -77,6 +77,55 @@ test('each one-click mock fills its own blueprint without repeated questions or 
     assert.ok(assembleMock(profile, [], chapterIds).error);
   }
 });
+test('both Shenzhen years make complete papers with the right weights and new practice', () => {
+  const years = {
+    electric_machines: { 2024: [10, 20, 70], 2025: [15, 15, 70] },
+    power_system_analysis: { 2024: [10, 10, 36, 44], 2025: [12, 14, 44, 30] },
+  };
+  for (const [id, expectedByYear] of Object.entries(years)) {
+    const { subject, bank, questionMap } = openSubject(registry, banks, id);
+    const chapterIds = Array.from(bank.chapters, chapter => chapter.id)
+      .filter(chapter => !subject.defaultExcludedChapters.includes(chapter));
+    const practice = bank.questions.filter(q => q.sourceCategory === '深圳卷型原创练习');
+    assert.equal(practice.length, id === 'electric_machines' ? 44 : 51);
+    for (const q of practice) {
+      assert.ok(q.source && q.stem && q.solution && q.answer && q.knowledgePoints.length, q.id);
+      assert.equal(q.hasOfficialAnswer, false, q.id);
+      if (q.options.length) {
+        assert.ok(/^[A-D]$/.test(q.answer) && q.answer.charCodeAt(0) - 65 < q.options.length, q.id);
+      } else {
+        assert.ok(q.scoringPoints.length && q.scoringPoints.every(point => point.trim()), q.id);
+      }
+    }
+    for (const year of [2024, 2025]) {
+      const profile = mockProfile(id, year);
+      assert.deepEqual(profile.sections.map(part => part.scores.reduce((a, b) => a + b, 0)), expectedByYear[year]);
+      assert.equal(profile.minutes, 120);
+      const allNew = assembleMock(profile, practice, chapterIds);
+      assert.equal(allNew.error, undefined);
+      assert.equal(Object.values(allNew.points).reduce((a, b) => a + b, 0), 100);
+      const signatures = new Set();
+      for (let i = 0; i < 50; i++) {
+        const paper = assembleMock(profile, bank.questions, chapterIds);
+        assert.equal(paper.error, undefined);
+        assert.equal(new Set(paper.ids).size, paper.ids.length);
+        assert.equal(Object.values(paper.points).reduce((a, b) => a + b, 0), 100);
+        let offset = 0;
+        for (const part of profile.sections) {
+          part.scores.forEach((score, index) => {
+            const question = questionMap[paper.ids[offset++]];
+            assert.ok(part.types.includes(question.type));
+            assert.ok(!part.chapters[index] || part.chapters[index].includes(question.chapterId));
+            assert.equal(paper.points[question.id], score);
+          });
+        }
+        signatures.add([...paper.ids].sort().join());
+      }
+      assert.ok(signatures.size > 40);
+    }
+  }
+});
+
 test('legacy progress migrates and multi-subject backup round-trips without altering progress', () => {
   const { subject, bank } = openSubject(registry, banks, 'auto_control');
   const question = bank.questions[0];
@@ -128,7 +177,7 @@ test('all chapters show their questions by default and use the same counts as kn
       }
     }
   }
-  assert.equal(count, 614);
+  assert.equal(count, 709);
 });
 
 test('guide aliases can link a question without the literal point name', () => {

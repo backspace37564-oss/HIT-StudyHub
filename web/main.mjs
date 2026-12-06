@@ -646,7 +646,9 @@ import { assembleMock, mockProfile, mockTypeCounts } from './mock-exams.mjs';
     document.getElementById('builderSubjectNote').textContent = profile.evidence
       || '自定义条件自动记忆。默认排除第 7、9 章，可按题型、来源和难度筛选。';
     document.getElementById('btnPresetMock106').textContent = '载入科目模考配比';
-    document.getElementById('btnInstantMock106').textContent = '一键开卷 · ' + profile.summary;
+    const hasYearVariants = activeSubject.id !== 'auto_control';
+    document.getElementById('btnInstantMock106').textContent = (hasYearVariants ? '2025 秋卷型 · ' : '一键开卷 · ') + profile.summary;
+    document.getElementById('btnInstantMock2024').classList.toggle('hidden', !hasYearVariants);
     document.getElementById('btnPresetObj').textContent = '客观速刷 · ' + describeCounts(profile.objective);
     document.getElementById('btnPresetBig').textContent = '大题攻坚 · ' + describeCounts(profile.big);
     const extra = document.querySelector('[data-ch-preset="modern"]');
@@ -779,8 +781,8 @@ import { assembleMock, mockProfile, mockTypeCounts } from './mock-exams.mjs';
     showToast('已载入配比：' + describeCounts(counts));
   }
 
-  function startSubjectMock() {
-    const profile = currentMock();
+  function startSubjectMock(year) {
+    const profile = mockProfile(activeSubject.id, year);
     const paper = assembleMock(profile, BANK.questions, defaultChapters());
     if (paper.error) {
       showToast(paper.error);
@@ -1442,7 +1444,8 @@ import { assembleMock, mockProfile, mockTypeCounts } from './mock-exams.mjs';
 
     // 组卷器
     document.getElementById('btnPresetMock106').addEventListener('click', () => applyQuickCounts(mockTypeCounts(currentMock())));
-    document.getElementById('btnInstantMock106').addEventListener('click', startSubjectMock);
+    document.getElementById('btnInstantMock106').addEventListener('click', () => startSubjectMock(2025));
+    document.getElementById('btnInstantMock2024').addEventListener('click', () => startSubjectMock(2024));
     document.getElementById('btnPresetObj').addEventListener('click', () => applyQuickCounts(currentMock().objective));
     document.getElementById('btnPresetBig').addEventListener('click', () => applyQuickCounts(currentMock().big));
     document.getElementById('btnZeroAllCounts').addEventListener('click', () => {
