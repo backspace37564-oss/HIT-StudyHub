@@ -20,7 +20,7 @@
   const APP_CONFIG = window.APP_CONFIG || {
     appName: '巴比伦',
     appSubtitle: 'BABYLON // ARCHIVE',
-    version: '1.7.0',
+    version: '1.7.1',
     githubOwner: 'backspace37564-oss',
     githubRepo: 'HIT-StudyHub',
     author: 'backspace37564-oss',

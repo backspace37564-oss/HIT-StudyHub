@@ -9,6 +9,7 @@ import android.os.Bundle;
 import android.os.Build;
 import android.view.ViewGroup;
 import android.view.WindowInsets;
+import android.util.Log;
 import android.webkit.CookieManager;
 import android.webkit.DownloadListener;
 import android.webkit.ValueCallback;
@@ -20,8 +21,6 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
 import android.widget.Toast;
-
-import androidx.webkit.WebViewAssetLoader;
 
 import java.io.BufferedReader;
 import java.io.ByteArrayInputStream;
@@ -48,7 +47,6 @@ public final class MainActivity extends Activity {
     private static final int REQUEST_CREATE_BACKUP = 2002;
 
     private WebView webView;
-    private WebViewAssetLoader assetLoader;
     private ValueCallback<Uri[]> fileChooserCallback;
     private final AtomicBoolean exportInProgress = new AtomicBoolean(false);
     private File pendingExportFile;
@@ -73,14 +71,6 @@ public final class MainActivity extends Activity {
         applyEdgeToEdgeInsets(root);
 
         configureWebView();
-        assetLoader = new WebViewAssetLoader.Builder()
-                .setDomain(APP_HOST)
-                .addPathHandler(
-                        "/assets/",
-                        new WebViewAssetLoader.AssetsPathHandler(this)
-                )
-                .build();
-
         webView.setWebViewClient(createWebViewClient());
         webView.setWebChromeClient(createWebChromeClient());
         webView.setDownloadListener(createDownloadListener());
@@ -159,16 +149,7 @@ public final class MainActivity extends Activity {
             ) {
                 Uri uri = request.getUrl();
                 if (isTrustedAppUri(uri)) {
-                    WebResourceResponse response =
-                            assetLoader.shouldInterceptRequest(uri);
-                    if (response != null) {
-                        return response;
-                    }
-                    return localResponse(
-                            404,
-                            "Not Found",
-                            "Local asset not found"
-                    );
+                    return openLocalAsset(uri);
                 }
 
                 String scheme = uri.getScheme();
@@ -426,6 +407,56 @@ public final class MainActivity extends Activity {
         deleteQuietly(pendingExportFile);
         pendingExportFile = null;
         exportInProgress.set(false);
+    }
+
+    private WebResourceResponse openLocalAsset(Uri uri) {
+        String path = uri.getPath() == null ? "" : uri.getPath();
+        if (!path.startsWith("/assets/")) {
+            return localResponse(404, "Not Found", "Invalid local asset path: " + path);
+        }
+
+        String relative = Uri.decode(path.substring("/assets/".length()));
+        if (relative.isEmpty()
+                || relative.startsWith("/")
+                || relative.contains("..")
+                || relative.contains("\\")
+                || relative.contains("\0")) {
+            Log.w("Babylon", "Blocked local asset path: " + relative);
+            return localResponse(403, "Forbidden", "Invalid local asset path");
+        }
+
+        try {
+            // The stream must stay open for WebView to consume it.
+            InputStream input = getAssets().open(relative);
+            return new WebResourceResponse(
+                    guessMimeType(relative),
+                    StandardCharsets.UTF_8.name(),
+                    200,
+                    "OK",
+                    java.util.Collections.emptyMap(),
+                    input
+            );
+        } catch (IOException error) {
+            Log.w("Babylon", "Local asset not found: " + relative, error);
+            return localResponse(404, "Not Found", "Local asset not found: " + relative);
+        }
+    }
+
+    private static String guessMimeType(String path) {
+        String lower = path.toLowerCase(Locale.ROOT);
+        if (lower.endsWith(".html") || lower.endsWith(".htm")) return "text/html";
+        if (lower.endsWith(".css")) return "text/css";
+        if (lower.endsWith(".js") || lower.endsWith(".mjs")) return "application/javascript";
+        if (lower.endsWith(".json")) return "application/json";
+        if (lower.endsWith(".png")) return "image/png";
+        if (lower.endsWith(".jpg") || lower.endsWith(".jpeg")) return "image/jpeg";
+        if (lower.endsWith(".gif")) return "image/gif";
+        if (lower.endsWith(".svg")) return "image/svg+xml";
+        if (lower.endsWith(".woff")) return "font/woff";
+        if (lower.endsWith(".woff2")) return "font/woff2";
+        if (lower.endsWith(".ttf")) return "font/ttf";
+        if (lower.endsWith(".ico")) return "image/x-icon";
+        return "application/octet-stream";
     }
 
     private static boolean isTrustedAppUri(Uri uri) {

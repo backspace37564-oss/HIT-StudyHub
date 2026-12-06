@@ -1,6 +1,6 @@
 # Babylon Android
 
-巴比伦 v1.7.0 安装包为 `dist/Babylon_v1.7.0_Android.apk`，支持 Android 8.0 及以上。构建时会把项目根目录中的
+巴比伦 v1.7.1 安装包为 `dist/Babylon_v1.7.1_Android.apk`，支持 Android 8.0 及以上。构建时会把项目根目录中的
 `index.html`、`manifest.json`、`sw.js`、`styles.css`、`app.js`、`data/`、
 `assets/` 和 `vendor/` 同步进 APK，源 Web 文件不会被改写。
 
@@ -8,7 +8,7 @@
 
 - 内置页面地址为 `https://appassets.androidplatform.net/assets/public/index.html`。
 - `WebViewAssetLoader` 从 APK assets 提供本地页面，不依赖 HTTP 服务器。
-- WebView UA 末尾固定追加 `BabylonAndroid/1.7.0`。
+- WebView UA 末尾固定追加 `BabylonAndroid/1.7.1`。
 - 不声明 `INTERNET` 或存储权限。外链通过系统默认浏览器打开。
 - Web 存储属于 Android 应用自己的 HTTPS origin，与 GitHub Pages PWA 分离。
 - Android 返回键优先执行 WebView 历史返回，再退出 Activity。Android 15 以上在原生容器内处理系统栏和键盘留白。

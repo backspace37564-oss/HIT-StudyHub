@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'babylon-archive-';
-const CACHE_NAME = CACHE_PREFIX + 'v1.7.0';
+const CACHE_NAME = CACHE_PREFIX + 'v1.7.1';
 const CORE_ASSETS = [
   "./index.html",
   "./styles.css",

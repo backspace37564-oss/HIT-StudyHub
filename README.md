@@ -1,12 +1,12 @@
 # 巴比伦 · BABYLON
 
-**BABYLON // ARCHIVE · v1.7.0**
+**BABYLON // ARCHIVE · v1.7.1**
 
 面向哈尔滨工业大学（HIT / HITSZ）本科学习与 801 考研备考的离线刷题档案。当前完整收录《自动控制原理》372 题、《电机学》61 题与《电力系统分析》36 题，共 469 题，支持 Windows 安装版、Android 离线 App、手机 PWA、离线 KaTeX 公式、错题复盘、组卷模考和多科目扩展。
 
 - 仓库：https://github.com/backspace37564-oss/HIT-StudyHub
 - 网页和 PWA 使用同一套静态文件。既有 [GitHub Pages 站点](https://backspace37564-oss.github.io/HIT-StudyHub/) 的版本以实际部署为准。
-- Windows 本地安装包为 `dist/Babylon_v1.7.0_Windows_Setup.exe`。免安装版为 `dist/Babylon_v1.7.0_Windows.exe`。
+- Windows 本地安装包为 `dist/Babylon_v1.7.1_Windows_Setup.exe`。免安装版为 `dist/Babylon_v1.7.1_Windows.exe`。
 
 ## 题库范围与答案来源
 
@@ -46,14 +46,14 @@ Windows 安装版与免安装版共用 WebView2 学习数据。Android App、PWA
 
 ## Windows 安装版
 
-1. 运行 `Babylon_v1.7.0_Windows_Setup.exe`。默认按当前用户安装，创建开始菜单入口，可选创建桌面快捷方式。
+1. 运行 `Babylon_v1.7.1_Windows_Setup.exe`。默认按当前用户安装，创建开始菜单入口，可选创建桌面快捷方式。
 2. 程序使用 Microsoft Edge WebView2。安装版与免安装版均可拖动导航品牌区或空白区，双击可在最大化和还原间切换。
 3. 后续版本覆盖安装即可。通过 Windows「已安装的应用」卸载时，学习记录仍保存在当前用户的 `%LOCALAPPDATA%\HIT-StudyHub` 下。
 4. 如需读取 v1.3.2 以前的进度，可运行旧版客户端，或用 `--legacy-window` 打开旧版 Edge 应用窗口，在「备份」中导出 JSON。
 
 ## Android 离线 App
 
-Android 8.0 及以上可安装 `dist/Babylon_v1.7.0_Android.apk`。Android 应用通过系统 WebView 打开 APK 内置的题库与公式资源。构建、签名和本地资源同步见 [Android 构建说明](android/README.md)。
+Android 8.0 及以上可安装 `dist/Babylon_v1.7.1_Android.apk`。Android 应用通过系统 WebView 打开 APK 内置的题库与公式资源。构建、签名和本地资源同步见 [Android 构建说明](android/README.md)。
 
 ## 手机网页与 PWA
 
