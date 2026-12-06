@@ -1,23 +1,14 @@
+// Generated from web/service-worker.js by tools/build_web.py
 const CACHE_PREFIX = 'babylon-archive-';
-const CACHE_NAME = CACHE_PREFIX + 'v1.7.1';
+const CACHE_NAME = CACHE_PREFIX + 'v1.8.3';
 const CORE_ASSETS = [
-  "./index.html",
-  "./styles.css",
   "./app.js",
-  "./manifest.json",
-  "./data/subjects.js",
-  "./data/auto_control.js",
-  "./data/chapter_guides.js",
-  "./data/electric_machines.js",
-  "./data/electric_machines_guides.js",
-  "./data/power_system_analysis.js",
-  "./data/power_system_analysis_guides.js",
-  "./data/scoring.js",
+  "./assets/app.ico",
+  "./assets/exam/ps2024-p05.png",
+  "./assets/exam/ps2024-p06.png",
+  "./assets/exam/ps2025-p05.png",
   "./assets/icon-192.png",
   "./assets/icon-512.png",
-  "./vendor/katex.min.css",
-  "./vendor/katex.min.js",
-  "./vendor/auto-render.min.js",
   "./assets/knowledge/frequency-margins.png",
   "./assets/knowledge/nyquist-path.png",
   "./assets/pages/a4278d8d_p001.png",
@@ -76,6 +67,23 @@ const CORE_ASSETS = [
   "./assets/pages/ky801_p06.png",
   "./assets/pages/ky801_p07.png",
   "./assets/pages/ky801_p08.png",
+  "./bootstrap.html",
+  "./data/auto_control.js",
+  "./data/bank.js",
+  "./data/chapter_guides.js",
+  "./data/electric_machines.js",
+  "./data/electric_machines_guides.js",
+  "./data/exam_supplements.js",
+  "./data/power_system_analysis.js",
+  "./data/power_system_analysis_guides.js",
+  "./data/scoring.js",
+  "./data/subjects.js",
+  "./data/web-release.json",
+  "./index.html",
+  "./manifest.json",
+  "./styles.css",
+  "./sw.js",
+  "./vendor/auto-render.min.js",
   "./vendor/fonts/KaTeX_AMS-Regular.woff2",
   "./vendor/fonts/KaTeX_Main-Italic.woff2",
   "./vendor/fonts/KaTeX_Main-Regular.woff2",
@@ -85,6 +93,8 @@ const CORE_ASSETS = [
   "./vendor/fonts/KaTeX_Size2-Regular.woff2",
   "./vendor/fonts/KaTeX_Size3-Regular.woff2",
   "./vendor/fonts/KaTeX_Size4-Regular.woff2",
+  "./vendor/katex.min.css",
+  "./vendor/katex.min.js"
 ];
 const appIndex = new URL('./index.html', self.registration.scope).href;
 const cachedUrls = new Set(CORE_ASSETS.map(path => new URL(path, self.registration.scope).href));

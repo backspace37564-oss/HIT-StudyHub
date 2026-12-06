@@ -1,22 +1,19 @@
-import io
 import json
 import os
-import re
-import shutil
 import socket
 import ssl
 import subprocess
 import sys
 import threading
 import time
-import urllib.error
 import urllib.request
 import webbrowser
-import zipfile
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import unquote, urlsplit
+
+from desktop_update import WebBundles, inventory, latest_release
 
 APP_NAME = "巴比伦"
-APP_VERSION = "1.7.1"
 GITHUB_OWNER = "backspace37564-oss"
 GITHUB_REPO = "HIT-StudyHub"
 PREFERRED_PORT = 18651
@@ -57,23 +54,13 @@ def open_https(req, timeout):
     return urllib.request.urlopen(req, timeout=timeout, context=get_ssl_context())
 
 
-WEB_ITEMS = [
-    "index.html",
-    "bootstrap.html",
-    "styles.css",
-    "app.js",
-    "manifest.json",
-    "sw.js",
-    "data",
-    "assets",
-    "vendor",
-]
-
-
 def get_bundle_dir():
     if getattr(sys, "frozen", False) and hasattr(sys, "_MEIPASS"):
         return sys._MEIPASS
     return os.path.dirname(os.path.abspath(__file__))
+
+
+APP_VERSION = inventory(get_bundle_dir())["version"]
 
 
 def get_runtime_web_dir(legacy=False):
@@ -83,121 +70,11 @@ def get_runtime_web_dir(legacy=False):
     return web_dir
 
 
-def sync_bundled_web(web_dir):
-    bundle_dir = get_bundle_dir()
-    marker = os.path.join(web_dir, ".bundled_version")
-    existing = ""
-    if os.path.exists(marker):
-        try:
-            existing = open(marker, encoding="utf-8").read().strip()
-        except Exception:
-            existing = ""
-    index_exists = os.path.exists(os.path.join(web_dir, "index.html"))
-    if index_exists and existing == APP_VERSION:
-        return
-    for item in WEB_ITEMS:
-        src = os.path.join(bundle_dir, item)
-        dst = os.path.join(web_dir, item)
-        if not os.path.exists(src):
-            continue
-        if os.path.isdir(src):
-            shutil.copytree(src, dst, dirs_exist_ok=True)
-        else:
-            shutil.copy2(src, dst)
-    with open(marker, "w", encoding="utf-8") as f:
-        f.write(APP_VERSION)
-
-
-def read_local_version(web_dir):
-    subj_js = os.path.join(web_dir, "data", "subjects.js")
-    if os.path.exists(subj_js):
-        try:
-            txt = open(subj_js, encoding="utf-8").read()
-            m = re.search(r'version\s*:\s*"([^"]+)"', txt)
-            if m:
-                return m.group(1)
-        except Exception:
-            pass
-    return APP_VERSION
-
-
-def fetch_release_via_redirect():
-    release_url = f"https://github.com/{GITHUB_OWNER}/{GITHUB_REPO}/releases/latest"
-    req = urllib.request.Request(release_url, headers={"User-Agent": f"HIT-StudyHub/{APP_VERSION}"})
-    with open_https(req, timeout=12) as resp:
-        final_url = resp.geturl()
-    tag = final_url.rstrip("/").rsplit("/", 1)[-1]
-    if not tag or tag.lower() == "latest":
-        raise RuntimeError("无法从 Release 页面解析最新版本")
-    return {
-        "latestVersion": tag.lstrip("vV"),
-        "tagName": tag,
-        "releaseUrl": final_url,
-        "notes": "",
-    }
-
-
-def fetch_latest_release():
-    url = f"https://api.github.com/repos/{GITHUB_OWNER}/{GITHUB_REPO}/releases/latest"
-    req = urllib.request.Request(
-        url,
-        headers={
-            "Accept": "application/vnd.github+json",
-            "User-Agent": f"HIT-StudyHub/{APP_VERSION}",
-        },
-    )
-    try:
-        with open_https(req, timeout=12) as resp:
-            rel = json.loads(resp.read().decode("utf-8"))
-            tag = rel.get("tag_name", "")
-            return {
-                "latestVersion": tag.lstrip("vV"),
-                "tagName": tag,
-                "releaseUrl": rel.get("html_url", f"https://github.com/{GITHUB_OWNER}/{GITHUB_REPO}/releases"),
-                "notes": rel.get("body", ""),
-            }
-    except urllib.error.HTTPError as exc:
-        if exc.code not in (403, 429):
-            raise
-    return fetch_release_via_redirect()
-
-
-def do_hot_update(web_dir):
-    zip_url = f"https://github.com/{GITHUB_OWNER}/{GITHUB_REPO}/archive/refs/heads/main.zip"
-    req = urllib.request.Request(zip_url, headers={"User-Agent": f"HIT-StudyHub/{APP_VERSION}"})
-    with open_https(req, timeout=30) as resp:
-        data = resp.read()
-    with zipfile.ZipFile(io.BytesIO(data)) as zf:
-        names = zf.namelist()
-        if not names:
-            raise RuntimeError("下载的更新包为空")
-        prefix = names[0].split("/")[0] + "/"
-        updated = 0
-        for member in names:
-            if not member.startswith(prefix) or member.endswith("/"):
-                continue
-            rel = member[len(prefix):]
-            parts = re.split(r"[/\\]", rel)
-            if not rel or any(part in ("", ".", "..") for part in parts):
-                continue
-            top = parts[0]
-            if top not in WEB_ITEMS:
-                continue
-            target = os.path.abspath(os.path.join(web_dir, rel.replace("/", os.sep)))
-            if os.path.commonpath([os.path.abspath(web_dir), target]) != os.path.abspath(web_dir):
-                continue
-            os.makedirs(os.path.dirname(target), exist_ok=True)
-            with zf.open(member) as src, open(target, "wb") as dst:
-                shutil.copyfileobj(src, dst)
-            updated += 1
-    new_ver = read_local_version(web_dir)
-    return {"ok": True, "updatedFiles": updated, "version": new_ver, "message": f"已同步 {updated} 个文件（当前版本 v{new_ver}）"}
-
-
-def make_handler(web_dir, lifecycle):
+def make_handler(bundles, lifecycle):
+    update_lock = threading.Lock()
     class StudyHubHandler(SimpleHTTPRequestHandler):
         def __init__(self, *args, **kwargs):
-            super().__init__(*args, directory=web_dir, **kwargs)
+            super().__init__(*args, directory=str(bundles.active()), **kwargs)
 
         def log_message(self, format, *args):
             pass
@@ -220,6 +97,13 @@ def make_handler(web_dir, lifecycle):
             self.send_header("Pragma", "no-cache")
             super().end_headers()
 
+        def send_head(self):
+            path = unquote(urlsplit(self.path).path).lstrip("/") or "index.html"
+            if path not in inventory(self.directory)["files"]:
+                self.send_error(404)
+                return None
+            return super().send_head()
+
         def do_GET(self):
             self._touch()
             if self.path.startswith("/api/ping"):
@@ -229,14 +113,15 @@ def make_handler(web_dir, lifecycle):
                 self._send_json({
                     "mode": "desktop",
                     "appName": APP_NAME,
-                    "version": read_local_version(web_dir),
+                    "version": bundles.version(),
                     "owner": GITHUB_OWNER,
                     "repo": GITHUB_REPO,
                 })
                 return
             if self.path.startswith("/api/check-update"):
                 try:
-                    info = fetch_latest_release()
+                    release = latest_release(open_https)
+                    info = {"latestVersion": release["version"], "currentVersion": bundles.version()}
                     self._send_json(info)
                 except Exception as e:
                     self._send_json({"error": str(e)}, status=502)
@@ -249,10 +134,16 @@ def make_handler(web_dir, lifecycle):
                 self._send_json({"ok": True})
                 return
             self._touch()
-            if self.path.startswith("/api/do-update"):
+            if self.path == "/api/do-update":
                 try:
-                    res = do_hot_update(web_dir)
-                    self._send_json(res)
+                    host = f"127.0.0.1:{self.server.server_port}"
+                    if (self.headers.get("Host") != host or self.headers.get("X-Babylon-Update") != "1"
+                            or self.headers.get("Origin") not in (None, f"http://{host}")):
+                        self._send_json({"ok": False, "error": "请求无效"}, status=403)
+                        return
+                    with update_lock:
+                        version, count = bundles.update(open_https)
+                    self._send_json({"ok": True, "version": version, "message": f"已同步 {count} 个文件（v{version}）"})
                 except Exception as e:
                     self._send_json({"ok": False, "error": str(e)}, status=500)
                 return
@@ -308,7 +199,8 @@ def launch_browser_window(url):
 
 class WindowControls:
     def __init__(self, url):
-        self._url = url
+        start = urlsplit(url)
+        self._origin = start.scheme, start.netloc
         self._window = None
         self._maximized = False
 
@@ -332,8 +224,11 @@ class WindowControls:
 
     def window_action(self, action):
         window = self._window
-        if not window or window.get_current_url() != self._url:
-            return
+        if not window:
+            return False
+        current = urlsplit(window.get_current_url() or "")
+        if (current.scheme, current.netloc) != self._origin or current.path not in ("/", "/bootstrap.html", "/index.html"):
+            return False
         if action == "minimize":
             window.minimize()
         elif action == "maximize":
@@ -343,6 +238,9 @@ class WindowControls:
                 window.maximize()
         elif action == "close":
             window.destroy()
+        else:
+            return False
+        return True
 
 
 def run_native_window(url):
@@ -382,15 +280,9 @@ def main():
     }
 
     try:
-        server = ThreadingHTTPServer(("127.0.0.1", port), make_handler(web_dir, lifecycle))
+        server = ThreadingHTTPServer(("127.0.0.1", port), make_handler(WebBundles(web_dir, get_bundle_dir()), lifecycle))
     except OSError:
         return
-
-    try:
-        sync_bundled_web(web_dir)
-    except Exception:
-        server.server_close()
-        raise
 
     t = threading.Thread(target=server.serve_forever, daemon=True)
     t.start()

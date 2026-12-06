@@ -11,7 +11,7 @@
   <link rel="icon" type="image/png" href="assets/icon-192.png" />
   <link rel="apple-touch-icon" href="assets/icon-192.png" />
   <link rel="stylesheet" href="vendor/katex.min.css" />
-  <link rel="stylesheet" href="styles.css?v=1.7.1" />
+  <link rel="stylesheet" href="styles.css?v=1.8.3" />
 </head>
 <body>
   <!-- 顶部曜石导航栏 -->
@@ -45,7 +45,7 @@
         <button class="btn-dark-outline" id="btnStatsModal">进度</button>
         <button class="btn-dark-outline" id="btnBackupModal">备份</button>
         <button class="btn-dark-outline" id="btnAboutModal">
-          <span class="num" id="navVersionText">v1.7.1</span><span class="update-dot hidden" id="navUpdateDot"></span>
+          <span class="num" id="navVersionText">v1.8.3</span><span class="update-dot hidden" id="navUpdateDot"></span>
         </button>
       </div>
       <div class="window-controls" id="windowControls" role="group" aria-label="窗口控制" hidden>
@@ -95,11 +95,11 @@
                 <button class="btn btn-sm btn-primary" id="btnPracticeThisChapter">刷本章全部题</button>
               </div>
             </div>
-            <nav id="kpQuickNav" class="kp-quick-nav" aria-label="本章知识点快速跳转"></nav>
+            <nav id="kpQuickNav" class="kp-quick-nav" aria-label="选择知识点筛选题目"></nav>
             <div id="kpCardsGrid" class="kp-grid"></div>
           </div>
 
-          <div class="section-block">
+          <div class="section-block" id="chapterQuestionsSection">
             <div class="block-header">
               <h3 class="oe-subhead">
                 对应知识点题库
@@ -124,6 +124,8 @@
                   <option value="本课作业题">本课作业题</option>
                   <option value="考研真题公开节选">考研真题公开节选</option>
                   <option value="本科真题">本科真题</option>
+                  <option value="本科期末回忆题">本科期末回忆题</option>
+                  <option value="本科试卷公开预览">本科试卷公开预览</option>
                   <option value="平时作业精选">HITSZ作业精选</option>
                   <option value="教材经典习题">教材经典习题</option>
                 </select>
@@ -169,7 +171,7 @@
           <div>
             <span class="oe-eyebrow oe-eyebrow-light">02 · EXAM COMPOSER</span>
             <h2>自定义组卷与专项刷题</h2>
-            <p class="muted-text">勾选配置自动记忆保存，首次默认排除第 7、9 章；支持分题型设定题量与答案来源过滤。</p>
+            <p class="muted-text" id="builderSubjectNote">自定义条件自动记忆，也可按当前科目的考试结构直接开卷。</p>
           </div>
           <div class="match-counter">
             <span class="match-label">PLANNED ITEMS</span>
@@ -181,10 +183,10 @@
         <div class="preset-bar">
           <div class="preset-bar-left">
             <span class="preset-label">快捷配比</span>
-            <button class="btn btn-sm btn-primary" id="btnPresetMock106">标准模考（10选择 + 6大题）</button>
-            <button class="btn btn-sm btn-crimson" id="btnInstantMock106">直接开刷（10选择 + 6大题）</button>
-            <button class="btn btn-sm btn-outline" id="btnPresetObj">客观速刷（15选择 + 10填空）</button>
-            <button class="btn btn-sm btn-outline" id="btnPresetBig">大题攻坚（4计算 + 2作图）</button>
+            <button class="btn btn-sm btn-primary" id="btnPresetMock106">载入模考配比</button>
+            <button class="btn btn-sm btn-crimson" id="btnInstantMock106">一键开卷</button>
+            <button class="btn btn-sm btn-outline" id="btnPresetObj">客观速刷</button>
+            <button class="btn btn-sm btn-outline" id="btnPresetBig">大题攻坚</button>
           </div>
           <button class="link-btn" id="btnResetBuilderDefaults">恢复默认配置</button>
         </div>
@@ -194,7 +196,7 @@
             <div class="builder-box-head">
               <h3>01 · 选择考查章节</h3>
               <div class="quick-links">
-                <button class="link-btn" data-ch-preset="default">默认(不含7/9章)</button>
+                <button class="link-btn" data-ch-preset="default">科目默认范围</button>
                 <button class="link-btn" data-ch-preset="all">全选</button>
                 <button class="link-btn" data-ch-preset="classic">1–6章</button>
                 <button class="link-btn" data-ch-preset="modern">7–9章</button>
@@ -248,6 +250,8 @@
                   <button class="chip" data-srccat="本课作业题">本课作业</button>
                   <button class="chip" data-srccat="考研真题公开节选">801考研</button>
                   <button class="chip" data-srccat="本科真题">本科真题</button>
+                  <button class="chip" data-srccat="本科期末回忆题">本科期末回忆题</button>
+                  <button class="chip" data-srccat="本科试卷公开预览">本科试卷公开预览</button>
                   <button class="chip" data-srccat="平时作业精选">HITSZ作业</button>
                   <button class="chip" data-srccat="教材经典习题">教材习题</button>
                 </div>
@@ -402,7 +406,7 @@
             <div>
               <h4 id="aboutAppName">巴比伦</h4>
               <p class="about-archive-label">BABYLON // ARCHIVE · LOG 01</p>
-              <p class="muted-text" style="color:var(--oe-dark-muted);">版本 <strong class="num" id="aboutCurVer" style="color:#fff;">v1.7.1</strong> · <span id="aboutRuntimeMode">网页 / PWA 模式</span></p>
+              <p class="muted-text" style="color:var(--oe-dark-muted);">版本 <strong class="num" id="aboutCurVer" style="color:#fff;">v1.8.3</strong> · <span id="aboutRuntimeMode">网页 / PWA 模式</span></p>
             </div>
           </div>
           <div class="about-links">
@@ -478,14 +482,15 @@
 
   <script defer src="vendor/katex.min.js"></script>
   <script defer src="vendor/auto-render.min.js"></script>
-  <script src="data/subjects.js?v=1.7.1"></script>
-  <script src="data/auto_control.js?v=1.7.1"></script>
-  <script src="data/chapter_guides.js?v=1.7.1"></script>
-  <script src="data/electric_machines.js?v=1.7.1"></script>
-  <script src="data/electric_machines_guides.js?v=1.7.1"></script>
-  <script src="data/power_system_analysis.js?v=1.7.1"></script>
-  <script src="data/power_system_analysis_guides.js?v=1.7.1"></script>
-  <script src="data/scoring.js?v=1.7.1"></script>
-  <script src="app.js?v=1.7.1"></script>
+  <script src="data/subjects.js?v=1.8.3"></script>
+  <script src="data/auto_control.js?v=1.8.3"></script>
+  <script src="data/chapter_guides.js?v=1.8.3"></script>
+  <script src="data/electric_machines.js?v=1.8.3"></script>
+  <script src="data/electric_machines_guides.js?v=1.8.3"></script>
+  <script src="data/power_system_analysis.js?v=1.8.3"></script>
+  <script src="data/power_system_analysis_guides.js?v=1.8.3"></script>
+  <script src="data/exam_supplements.js?v=1.8.3"></script>
+  <script src="data/scoring.js?v=1.8.3"></script>
+  <script src="app.js?v=1.8.3"></script>
 </body>
 </html>

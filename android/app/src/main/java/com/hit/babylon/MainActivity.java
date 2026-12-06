@@ -47,6 +47,7 @@ public final class MainActivity extends Activity {
     private static final int REQUEST_CREATE_BACKUP = 2002;
 
     private WebView webView;
+    private BabylonUpdater updater;
     private ValueCallback<Uri[]> fileChooserCallback;
     private final AtomicBoolean exportInProgress = new AtomicBoolean(false);
     private File pendingExportFile;
@@ -78,6 +79,8 @@ public final class MainActivity extends Activity {
                 new BabylonBackupBridge(this),
                 BRIDGE_NAME
         );
+        updater = new BabylonUpdater(this);
+        webView.addJavascriptInterface(updater, "BabylonUpdater");
 
         if (savedInstanceState == null || webView.restoreState(savedInstanceState) == null) {
             webView.loadUrl(APP_URL);
@@ -350,6 +353,7 @@ public final class MainActivity extends Activity {
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
+        if (updater != null && updater.onActivityResult(requestCode)) return;
 
         if (requestCode == REQUEST_FILE_CHOOSER) {
             ValueCallback<Uri[]> callback = fileChooserCallback;
@@ -427,22 +431,13 @@ public final class MainActivity extends Activity {
 
         try {
             // The stream must stay open for WebView to consume it.
-            InputStream input;
-            try {
-                input = getAssets().open(relative);
-            } catch (IOException slashPathError) {
-                // Some Windows-built APKs contain literal backslashes in the
-                // compressed asset entry names. Keep compatibility with those
-                // packages while new builds use the canonical slash path.
-                String legacyRelative = relative.replace('/', '\\');
-                if (legacyRelative.equals(relative)) {
-                    throw slashPathError;
-                }
-                input = getAssets().open(legacyRelative);
-            }
+            InputStream input = getAssets().open(relative);
+            String mime = guessMimeType(relative);
+            String encoding = mime.startsWith("text/") || mime.equals("application/javascript")
+                    || mime.equals("application/json") ? StandardCharsets.UTF_8.name() : null;
             return new WebResourceResponse(
-                    guessMimeType(relative),
-                    StandardCharsets.UTF_8.name(),
+                    mime,
+                    encoding,
                     200,
                     "OK",
                     java.util.Collections.emptyMap(),
@@ -576,6 +571,7 @@ public final class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        if (updater != null) updater.close();
         cleanupPendingExport();
         if (fileChooserCallback != null) {
             fileChooserCallback.onReceiveValue(null);

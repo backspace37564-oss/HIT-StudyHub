@@ -1,0 +1,173 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { runInNewContext } from 'node:vm';
+import { openSubject, validateBank } from '../web/subjects.mjs';
+import { STORAGE_KEY, loadAllState, ensureSubjectState, importBackup } from '../web/state.mjs';
+import { getEligiblePoolForType, pickFromPool, matchesKnowledgePoint, filterChapterQuestions } from '../web/quiz.mjs';
+import { assembleMock, mockProfile } from '../web/mock-exams.mjs';
+import { checkUpdate, applyUpdate } from '../web/update-platform.mjs';
+
+const read = name => readFileSync(new URL(`../${name}`, import.meta.url), 'utf8');
+const browser = { window: {} };
+const html = read('index.html');
+for (const [, path] of html.matchAll(/src="(data\/[^"?]+)\?v=[^"]+"/g)) {
+  runInNewContext(read(path), browser, { filename: path });
+}
+const { SUBJECT_REGISTRY: registry, SUBJECT_BANKS: banks } = browser.window;
+
+test('each bundled subject has its original questions and valid chapter references', () => {
+  assert.equal(registry.length, 3);
+  for (const [id, count] of Object.entries({ auto_control: 372, electric_machines: 133, power_system_analysis: 82 })) {
+    const { bank, questionMap } = openSubject(registry, banks, id);
+    validateBank(bank);
+    assert.equal(bank.questions.length, count);
+    assert.equal(Object.keys(questionMap).length, count);
+  }
+});
+
+test('exam intake has traceable references, offline figures and valid objective keys', () => {
+  const assetList = new Set(JSON.parse(read('data/web-release.json')).files);
+  let imported = 0;
+  for (const bank of Object.values(banks)) {
+    for (const question of bank.questions.filter(q => q.examRef)) {
+      imported++;
+      const { page, question: originalId, url } = question.examRef;
+      assert.equal(page, question.sourcePage);
+      assert.ok(originalId && url.startsWith('https://'));
+      assert.equal(question.hasOfficialAnswer, false);
+      assert.ok(question.stem.trim() && question.answer.trim() && question.solution.trim(), question.id);
+      assert.ok([1, 2, 3, 4, 5].includes(question.difficulty), question.id);
+      if (question.needsFigure) assert.ok(assetList.has(question.figureImg), question.id);
+      if (question.options.length) assert.ok(/^[A-D]$/.test(question.answer)
+        && question.answer.charCodeAt(0) - 65 < question.options.length, question.id);
+      if (question.type === '判断题') assert.deepEqual(Array.from(question.options), ['正确', '错误']);
+    }
+  }
+  assert.equal(imported, 118);
+});
+
+test('each one-click mock fills its own blueprint without repeated questions or source groups', () => {
+  for (const [id, expected] of Object.entries({ auto_control: 16, electric_machines: 31, power_system_analysis: 21 })) {
+    const { subject, bank, questionMap } = openSubject(registry, banks, id);
+    const chapterIds = Array.from(bank.chapters, chapter => chapter.id)
+      .filter(chapter => !subject.defaultExcludedChapters.includes(chapter));
+    const profile = mockProfile(id);
+    for (let round = 0; round < 60; round++) {
+      const paper = assembleMock(profile, bank.questions, chapterIds);
+      assert.equal(paper.error, undefined);
+      assert.equal(paper.ids.length, expected);
+      assert.equal(new Set(paper.ids).size, expected);
+      assert.equal(new Set(paper.ids.map(qid => questionMap[qid].mockGroup || qid)).size, expected);
+      assert.ok(paper.ids.every(qid => chapterIds.includes(questionMap[qid].chapterId)));
+      let cursor = 0;
+      for (const section of profile.sections) {
+        section.scores.forEach((points, i) => {
+          const question = questionMap[paper.ids[cursor++]];
+          assert.ok(section.types.includes(question.type));
+          assert.equal(paper.points[question.id], points);
+          if (section.chapters[i]) assert.ok(section.chapters[i].includes(question.chapterId));
+        });
+      }
+      if (profile.minutes) {
+        assert.equal(profile.minutes, 120);
+        assert.equal(Object.values(paper.points).reduce((a, b) => a + b, 0), 100);
+      }
+    }
+    assert.ok(assembleMock(profile, [], chapterIds).error);
+  }
+});
+test('legacy progress migrates and multi-subject backup round-trips without altering progress', () => {
+  const { subject, bank } = openSubject(registry, banks, 'auto_control');
+  const question = bank.questions[0];
+  const legacy = { mastered: { [question.id]: true }, wrong: {}, drafts: { [question.id]: '演算' } };
+  const state = loadAllState({ getItem: key => key === STORAGE_KEY ? null : JSON.stringify(legacy) });
+  const progress = ensureSubjectState(state, subject.id, subject, bank);
+  progress.scoringReviews[question.id] = { earned: 1 };
+  progress.builderPrefs.pool = 'wrong_only';
+  state.bySubject.electric_machines = { wrong: { sample: { note: '复盘' } } };
+  const exported = JSON.stringify(state);
+  assert.deepEqual(importBackup(exported, {}, subject, bank), JSON.parse(exported));
+  assert.throws(() => importBackup('{"bySubject":[]}', state, subject, bank));
+  assert.equal(progress.drafts[question.id], '演算');
+});
+
+test('quiz and chapter filters honor wrong-only and chapter selections', () => {
+  const { subject, bank } = openSubject(registry, banks, 'auto_control');
+  const q = bank.questions[0];
+  const state = ensureSubjectState({ bySubject: {} }, subject.id, subject, bank);
+  state.wrong[q.id] = { note: '复习' };
+  const prefs = { ...state.builderPrefs, pool: 'wrong_only', selChapters: [q.chapterId] };
+  const pool = getEligiblePoolForType(bank.questions, prefs, state, q.type);
+  assert.deepEqual(Array.from(pickFromPool(pool, 2, prefs.pool, state), item => item.id), [q.id]);
+  const ui = { activeChapterId: q.chapterId, chSearch: '', chType: 'all', chSourceCat: 'all',
+    chAnsSrc: 'all', chCalcLoad: 'all', chDiff: 'all', chStatus: 'wrong' };
+  assert.deepEqual(Array.from(filterChapterQuestions(bank.questions, ui, state), item => item.id), [q.id]);
+});
+
+test('all chapters show their questions by default and use the same counts as knowledge cards', () => {
+  const state = { wrong: {}, mastered: {} };
+  let count = 0;
+  for (const [id, bank] of Object.entries(banks)) {
+    const guides = id === 'auto_control'
+      ? browser.window.CHAPTER_GUIDES : browser.window.SUBJECT_GUIDES[id];
+    for (const chapter of bank.chapters) {
+      const ui = {
+        activeChapterId: chapter.id, chSearch: '', chType: 'all', chSourceCat: 'all',
+        chAnsSrc: 'all', chCalcLoad: 'all', chDiff: 'all', chStatus: 'all',
+      };
+      const guide = guides[chapter.id];
+      const expected = bank.questions.filter(question => question.chapterId === chapter.id);
+      assert.ok(expected.length, `${id} ${chapter.id}`);
+      assert.deepEqual(filterChapterQuestions(bank.questions, ui, state, guide), expected);
+      count += expected.length;
+      for (const point of chapter.points) {
+        const cardMatches = expected.filter(question => matchesKnowledgePoint(question, point.name, guide));
+        const filtered = filterChapterQuestions(bank.questions, { ...ui, activeKp: point.name }, state, guide);
+        assert.deepEqual(filtered, cardMatches, point.name);
+      }
+    }
+  }
+  assert.equal(count, 587);
+});
+
+test('guide aliases can link a question without the literal point name', () => {
+  const question = { stem: '计算梅森公式', knowledgePoints: [] };
+  const guide = { points: { 信号流图: { aliases: ['梅逊公式'] } } };
+  assert.equal(matchesKnowledgePoint(question, '信号流图', guide), true);
+  assert.equal(matchesKnowledgePoint(question, '信号流图'), false);
+});
+test('all shared asset entries are installed atomically by the PWA worker', async () => {
+  const inventory = JSON.parse(read('data/web-release.json'));
+  const handlers = {};
+  let requests;
+  const location = 'https://example.org/HIT-StudyHub/';
+  class TestRequest { constructor(path) { this.url = new URL(path, location).href; } }
+  runInNewContext(read('sw.js'), {
+    URL, Request: TestRequest,
+    self: { registration: { scope: location }, addEventListener: (name, fn) => { handlers[name] = fn; } },
+    caches: { open: async () => ({ addAll: async items => { requests = items; } }) },
+  });
+  let completion;
+  handlers.install({ waitUntil: promise => { completion = promise; } });
+  await completion;
+  assert.deepEqual(Array.from(requests, item => item.url), inventory.files.map(name => location + name));
+});
+
+test('Android adapter routes updates to native installer and permits retry after failure', async () => {
+  let snapshot;
+  const platform = { isAndroid: true, isDesktop: false };
+  globalThis.window = { BabylonUpdater: {
+    checkUpdate() { snapshot = { status: 'available', latestVersion: '1.8.1' }; },
+    applyUpdate() { snapshot = { status: 'error', message: '安装未完成，可重试。' }; },
+    snapshot() { return JSON.stringify(snapshot); },
+  } };
+  try {
+    assert.equal((await checkUpdate(platform)).latestVersion, '1.8.1');
+    await assert.rejects(() => applyUpdate(platform, () => {}), /可重试/);
+    window.BabylonUpdater.applyUpdate = () => { snapshot = { status: 'current', message: '安装完成。' }; };
+    assert.equal(await applyUpdate(platform, () => {}), '安装完成。');
+  } finally {
+    delete globalThis.window;
+  }
+});

@@ -1,16 +1,18 @@
 # 巴比伦 · BABYLON
 
-**BABYLON // ARCHIVE · v1.7.1**
+**BABYLON // ARCHIVE**
 
-面向哈尔滨工业大学（HIT / HITSZ）本科学习与 801 考研备考的离线刷题档案。当前完整收录《自动控制原理》372 题、《电机学》61 题与《电力系统分析》36 题，共 469 题，支持 Windows 安装版、Android 离线 App、手机 PWA、离线 KaTeX 公式、错题复盘、组卷模考和多科目扩展。
+面向哈尔滨工业大学（HIT / HITSZ）本科学习与 801 考研备考的离线刷题档案。《自动控制原理》372 题、《电机学》133 题、《电力系统分析》82 题，共 587 题。支持 Windows 安装版、Android 离线 App、手机 PWA、离线公式、错题复盘和组卷。
 
 - 仓库：https://github.com/backspace37564-oss/HIT-StudyHub
 - 网页和 PWA 使用同一套静态文件。既有 [GitHub Pages 站点](https://backspace37564-oss.github.io/HIT-StudyHub/) 的版本以实际部署为准。
-- Windows 本地安装包为 `dist/Babylon_v1.7.1_Windows_Setup.exe`。免安装版为 `dist/Babylon_v1.7.1_Windows.exe`。
+- 本地安装包及便携版输出至 `dist/`，文件名包含当前构建版本。
 
 ## 题库范围与答案来源
 
-当前题库共 **9 章、372 题**，每题均有答案、解析与来源标注。覆盖选择题 61 题、填空题 56 题、简答题 20 题、计算分析题 166 题、作图与设计题 69 题。
+自控题库共 **9 章、372 题**，每题均有答案、解析与来源标注。覆盖选择题 61 题、填空题 56 题、简答题 20 题、计算分析题 166 题、作图与设计题 69 题。
+
+电机学和电分新增的 118 题来自可读的本科试卷公开预览与期末回忆版。题面记录来源、页码、原题位置和校勘说明。收录范围、排除项和组卷依据见 [本科期末题入库记录](docs/exam-intake.md)。
 
 题目来自已整理的 2022–2024 年 HIT 801 考研真题公开节选、2020 春本科《自动控制理论(2)》期末、2019–2025 年本部 / 深圳本科期中期末试题、历年试题汇编、课件例题、教材习题与作业资料。具体出处以每题的 `sourceFile`、来源标签和题面记录为准，不用汇编名称替代原始出处。
 
@@ -27,7 +29,7 @@
 ## 核心功能
 
 - **章节考纲**：按 9 章查看 54 个知识点、30 条题型路线、关键公式、易错点与关联题目。左侧考纲在桌面端可收起，手机端使用默认关闭的抽屉目录；知识点支持快速跳转。频域章节可放大查看两份参考讲义的原图。
-- **自定义组卷**：按章节、题型、题量与计算量筛选；支持顺序刷题、随机组卷和标准模考预设。
+- **自定义组卷与一键开卷**：自控沿用原配比，电机学和电分参考各自 2025 秋回忆卷，按题型、章节及分值抽题。自定义筛选与一键开卷各用自己的范围。
 - **逐题训练**：答案默认折叠，选择题即时判分，答错自动收入错题库；主观题提供草稿与计时。各入口揭晓答案后同时显示参考踩分点，供练习自查。
 - **错题与进度**：错因标签、复盘笔记、掌握进度、JSON 导入 / 导出备份。
 - **历年原卷**：集中查看带原始出处的试卷题目与附图。
@@ -46,14 +48,14 @@ Windows 安装版与免安装版共用 WebView2 学习数据。Android App、PWA
 
 ## Windows 安装版
 
-1. 运行 `Babylon_v1.7.1_Windows_Setup.exe`。默认按当前用户安装，创建开始菜单入口，可选创建桌面快捷方式。
+1. 运行对应发行版的 `Babylon_v<版本>_Windows_Setup.exe`。默认按当前用户安装，创建开始菜单入口，可选创建桌面快捷方式。
 2. 程序使用 Microsoft Edge WebView2。安装版与免安装版均可拖动导航品牌区或空白区，双击可在最大化和还原间切换。
 3. 后续版本覆盖安装即可。通过 Windows「已安装的应用」卸载时，学习记录仍保存在当前用户的 `%LOCALAPPDATA%\HIT-StudyHub` 下。
 4. 如需读取 v1.3.2 以前的进度，可运行旧版客户端，或用 `--legacy-window` 打开旧版 Edge 应用窗口，在「备份」中导出 JSON。
 
 ## Android 离线 App
 
-Android 8.0 及以上可安装 `dist/Babylon_v1.7.1_Android.apk`。Android 应用通过系统 WebView 打开 APK 内置的题库与公式资源。构建、签名和本地资源同步见 [Android 构建说明](android/README.md)。
+Android 8.0 及以上可安装发行版的 APK。首次从旧版升级需手动覆盖安装。支持更新功能的版本可在「关于与更新」中检查新版、下载 APK，并在 Android 系统界面确认安装。题库和公式随 APK 离线使用。参见 [Android 构建说明](android/README.md)。
 
 ## 手机网页与 PWA
 
@@ -76,32 +78,37 @@ Android 8.0 及以上可安装 `dist/Babylon_v1.7.1_Android.apk`。Android 应�
    ```
 
 2. 在 `data/subjects.js` 的 `window.SUBJECT_REGISTRY` 中登记科目 `id`、`name`、`dataFile` 与默认排除章节，并将 `status` 设为 `ready`。
-3. 在 `index.html` 和 `sw.js` 中登记新增数据文件，重新构建客户端或发布 Pages。
+3. 在 `index.html` 登记新增脚本，然后运行共享构建。PWA 缓存和安装包资源清单随构建一并更新。
 
 每题沿用现有的章节、题型、知识点、题面、答案、解析、来源与附图字段即可复用刷题、组卷和错题功能。
 
 ## 本地构建
 
-Windows 构建需要 Python 3.11+、PyInstaller、pywebview、Pillow 与 Inno Setup 6。进入项目根目录执行：
+共享构建需要 Python 3.11+ 和 esbuild 0.25.12。更新 `release-config.json` 后，在项目根目录生成 Web 产物。Windows 打包另需 PyInstaller、pywebview、Pillow 与 Inno Setup 6。
 
 ```powershell
+npm install --global esbuild@0.25.12
+python tools/build_web.py
 python -m pip install "PyInstaller==6.22.3" "pywebview==6.1" Pillow
 .\installer\build_windows.ps1
 ```
 
 Windows 安装包与免安装版写入 `dist/`。脚本可用 `-Iscc` 指定 Inno Setup 编译器。
 
+修改共享业务代码时编辑 `web/`，重新生成根目录的 `app.js` 和 `sw.js`。用 `python tools/build_web.py --check`、`node --test tools/web.test.mjs` 和 `python -m unittest discover -s tools` 验证。两端安装包生成并通过验收后，运行 `python tools/build_web.py --release dist` 生成 Web 更新包与发布清单。GitHub Release 使用与清单一致的版本标签，上传全部产物后再公开。
+
 ## 项目结构
 
 ```text
 index.html             页面结构与弹窗
 styles.css             Obsidian Editorial 与档案视觉样式
-app.js                 刷题、组卷、错题、备份和更新逻辑
+web/                   共享科目、进度、组卷、页面组件和更新接口
+app.js                 共享 Web 入口的生成产物，供旧版 Windows 等客户端加载
 desktop_launcher.py    Windows 本地服务与独立窗口启动器
 installer/             Windows 安装脚本与构建入口
 android/               Android 应用工程与构建说明
 manifest.json          PWA 品牌与安装信息
-sw.js                  离线缓存
+sw.js                  从共享资源清单生成的离线缓存入口
 assets/                应用图标与原卷图示
 vendor/                本地 KaTeX 运行资源
 data/subjects.js       应用配置与科目注册表

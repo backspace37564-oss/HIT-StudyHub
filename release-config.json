@@ -1,0 +1,15 @@
+{
+  "version": "1.8.3",
+  "androidVersionCode": 10803,
+  "webRoots": [
+    "index.html",
+    "bootstrap.html",
+    "styles.css",
+    "app.js",
+    "manifest.json",
+    "sw.js",
+    "data",
+    "assets",
+    "vendor"
+  ]
+}

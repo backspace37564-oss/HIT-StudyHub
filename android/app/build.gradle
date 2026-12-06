@@ -86,30 +86,18 @@ android {
     }
 }
 
-dependencies {
-    implementation "androidx.webkit:webkit:1.12.1"
-}
-
 def webProjectRoot = rootProject.projectDir.parentFile
+def webInventory = new groovy.json.JsonSlurper().parse(new File(webProjectRoot, "data/web-release.json"))
 
 tasks.register("syncWebAssets", Sync) {
     from(webProjectRoot) {
-        include "index.html"
-        include "manifest.json"
-        include "sw.js"
-        include "styles.css"
-        include "app.js"
-        include "data/**"
-        include "assets/**"
-        include "vendor/**"
+        include webInventory.files
     }
     into layout.buildDirectory.dir("generated/webAssets/public")
-}
-
-tasks.named("syncWebAssets").configure {
-    // Do not let stale generated files mask a changed source tree.
     doFirst {
-        delete(layout.buildDirectory.dir("generated/webAssets"))
+        if (webInventory.version != appVersionName || webInventory.files.any { !new File(webProjectRoot, it).isFile() }) {
+            throw new GradleException("Web inventory is stale. Run tools/build_web.py before building.")
+        }
     }
 }
 

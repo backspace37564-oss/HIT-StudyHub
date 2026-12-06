@@ -1310,6 +1310,9 @@ kbd {
 }
 .kp-quick-link .num { color: var(--oe-crimson); font-size: .68rem; }
 .kp-quick-link:hover, .kp-quick-link:focus-visible { border-color: var(--oe-crimson-line); background: var(--oe-crimson-soft); }
+.kp-quick-link.active { border-color: var(--oe-crimson); background: var(--oe-crimson); color: #fff; }
+.kp-quick-link.active .num { color: #fff; }
+#chapterQuestionsSection { scroll-margin-top: 84px; }
 .kp-card { scroll-margin-top: 92px; outline-offset: 3px; }
 .kp-card:focus { border-color: var(--oe-slate-line); }
 .kp-formula-item, .study-steps .katex-display { scrollbar-width: thin; }
