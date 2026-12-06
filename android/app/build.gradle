@@ -69,6 +69,9 @@ android {
 
     sourceSets {
         main {
+            // Keep the URL path and APK asset path identical:
+            // https://appassets.androidplatform.net/assets/public/index.html
+            // -> APK assets/public/index.html
             assets.srcDirs += file("$buildDir/generated/webAssets")
         }
     }
@@ -101,6 +104,13 @@ tasks.register("syncWebAssets", Sync) {
         include "vendor/**"
     }
     into layout.buildDirectory.dir("generated/webAssets/public")
+}
+
+tasks.named("syncWebAssets").configure {
+    // Do not let stale generated files mask a changed source tree.
+    doFirst {
+        delete(layout.buildDirectory.dir("generated/webAssets"))
+    }
 }
 
 tasks.named("preBuild").configure {

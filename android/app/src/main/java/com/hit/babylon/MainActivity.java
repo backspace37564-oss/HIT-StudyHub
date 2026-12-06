@@ -427,7 +427,19 @@ public final class MainActivity extends Activity {
 
         try {
             // The stream must stay open for WebView to consume it.
-            InputStream input = getAssets().open(relative);
+            InputStream input;
+            try {
+                input = getAssets().open(relative);
+            } catch (IOException slashPathError) {
+                // Some Windows-built APKs contain literal backslashes in the
+                // compressed asset entry names. Keep compatibility with those
+                // packages while new builds use the canonical slash path.
+                String legacyRelative = relative.replace('/', '\\');
+                if (legacyRelative.equals(relative)) {
+                    throw slashPathError;
+                }
+                input = getAssets().open(legacyRelative);
+            }
             return new WebResourceResponse(
                     guessMimeType(relative),
                     StandardCharsets.UTF_8.name(),
