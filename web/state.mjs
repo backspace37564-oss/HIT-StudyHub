@@ -50,14 +50,28 @@ export function isPlainRecord(value) {
   return !!value && typeof value === 'object' && !Array.isArray(value);
 }
 
+function validateSubjectStateShape(value) {
+  if (!isPlainRecord(value)) throw new Error('Invalid subject state');
+  for (const key of ['mastered', 'wrong', 'drafts', 'scoringReviews']) {
+    if (value[key] !== undefined && !isPlainRecord(value[key])) throw new Error(`Invalid ${key} state`);
+  }
+  if (value.builderPrefs !== undefined && !isPlainRecord(value.builderPrefs)) {
+    throw new Error('Invalid builder preferences');
+  }
+}
+
 export function importBackup(text, rootState, subject, bank) {
   const parsed = JSON.parse(text);
   if (!isPlainRecord(parsed)) throw new Error('Invalid backup root');
   if (parsed.bySubject !== undefined) {
     if (!isPlainRecord(parsed.bySubject)) throw new Error('Invalid subject state');
-    return { activeSubjectId: subject.id, bySubject: parsed.bySubject };
+    Object.values(parsed.bySubject).forEach(validateSubjectStateShape);
+    const candidate = { activeSubjectId: subject.id, bySubject: parsed.bySubject };
+    ensureSubjectState(candidate, subject.id, subject, bank);
+    return candidate;
   }
-  return {
+  validateSubjectStateShape(parsed);
+  const candidate = {
     ...rootState,
     bySubject: {
       ...rootState.bySubject,
@@ -70,6 +84,8 @@ export function importBackup(text, rootState, subject, bank) {
       },
     },
   };
+  ensureSubjectState(candidate, subject.id, subject, bank);
+  return candidate;
 }
 
 function normalizeBuilderPrefs(rawPrefs, activeSubject, BANK) {
@@ -97,7 +113,13 @@ function normalizeBuilderPrefs(rawPrefs, activeSubject, BANK) {
   Object.entries(allowedValues).forEach(([key, values]) => {
     if (!values.includes(prefs[key])) prefs[key] = defaults[key];
   });
-  if (typeof prefs.srcCat !== 'string' || !prefs.srcCat) prefs.srcCat = 'all';
+  const validSourceCategories = new Set(BANK.questions.map(q => q.sourceCategory || '本科真题'));
+  if (Array.isArray(prefs.srcCat)) {
+    prefs.srcCat = [...new Set(prefs.srcCat.filter(value => validSourceCategories.has(value)))];
+    if (!prefs.srcCat.length) prefs.srcCat = 'all';
+  } else if (prefs.srcCat !== 'all' && !validSourceCategories.has(prefs.srcCat)) {
+    prefs.srcCat = 'all';
+  }
   return prefs;
 }
 

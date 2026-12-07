@@ -138,6 +138,15 @@ test('legacy progress migrates and multi-subject backup round-trips without alte
   const exported = JSON.stringify(state);
   assert.deepEqual(importBackup(exported, {}, subject, bank), JSON.parse(exported));
   assert.throws(() => importBackup('{"bySubject":[]}', state, subject, bank));
+  for (const malformed of [
+    '{"bySubject":{"auto_control":{"mastered":[]}}}',
+    '{"bySubject":{"auto_control":{"builderPrefs":[]}}}',
+  ]) {
+    const previous = { activeSubjectId: 'auto_control', bySubject: { auto_control: { mastered: { Q001: true }, wrong: {} } } };
+    const before = JSON.stringify(previous);
+    assert.throws(() => importBackup(malformed, previous, subject, bank));
+    assert.equal(JSON.stringify(previous), before);
+  }
   assert.equal(progress.drafts[question.id], '演算');
 });
 
@@ -152,6 +161,62 @@ test('quiz and chapter filters honor wrong-only and chapter selections', () => {
   const ui = { activeChapterId: q.chapterId, chSearch: '', chType: 'all', chSourceCat: 'all',
     chAnsSrc: 'all', chCalcLoad: 'all', chDiff: 'all', chStatus: 'wrong' };
   assert.deepEqual(Array.from(filterChapterQuestions(bank.questions, ui, state), item => item.id), [q.id]);
+});
+
+test('builder source filters support multi-select, unrestricted empty selections and legacy strings', () => {
+  const questions = [
+    { id: 'a', chapterId: 'ch1', type: '选择题', sourceCategory: '课件例题' },
+    { id: 'b', chapterId: 'ch1', type: '选择题', sourceCategory: '本科真题' },
+    { id: 'c', chapterId: 'ch1', type: '选择题', sourceCategory: '教材经典习题' },
+  ];
+  const prefs = { selChapters: ['ch1'], srcCat: ['课件例题', '教材经典习题'],
+    ansSrc: 'all', diff: 'all', pool: 'all', bigCalcLoad: 'all' };
+  const state = { wrong: {}, mastered: {} };
+  assert.deepEqual(Array.from(getEligiblePoolForType(questions, prefs, state, '选择题'), q => q.id), ['a', 'c']);
+  for (const unrestricted of ['all', []]) {
+    assert.equal(getEligiblePoolForType(questions, { ...prefs, srcCat: unrestricted }, state, '选择题').length, 3);
+  }
+  assert.deepEqual(Array.from(getEligiblePoolForType(questions, { ...prefs, srcCat: '本科真题' }, state, '选择题'), q => q.id), ['b']);
+
+  const { subject, bank } = openSubject(registry, banks, 'auto_control');
+  const valid = bank.questions[0].sourceCategory || '本科真题';
+  const root = { bySubject: { auto_control: { builderPrefs: { srcCat: [valid, valid, '不存在的来源'] } } } };
+  const normalized = ensureSubjectState(root, subject.id, subject, bank);
+  assert.deepEqual(normalized.builderPrefs.srcCat, [valid]);
+});
+
+test('multi-source builder preferences survive backup import and normalization', () => {
+  const { subject, bank } = openSubject(registry, banks, 'auto_control');
+  const categories = [...new Set(bank.questions.map(q => q.sourceCategory || '本科真题'))].slice(0, 2);
+  const root = { bySubject: { auto_control: { builderPrefs: {
+    srcCat: categories, selChapters: bank.chapters.map(chapter => chapter.id),
+  } } } };
+  const restored = importBackup(JSON.stringify(root), {}, subject, bank);
+  const normalized = ensureSubjectState(restored, subject.id, subject, bank);
+  assert.deepEqual(normalized.builderPrefs.srcCat, categories);
+  const pool = [...new Set(bank.questions.map(q => q.type))].flatMap(type =>
+    getEligiblePoolForType(bank.questions, normalized.builderPrefs, normalized, type));
+  assert.ok(pool.length);
+  assert.ok(pool.every(q => categories.includes(q.sourceCategory || '本科真题')));
+});
+
+test('all question figures and local course-library documents are packaged', () => {
+  const packaged = new Set(JSON.parse(read('data/web-release.json')).files);
+  let figureCount = 0;
+  for (const bank of Object.values(banks)) {
+    for (const question of bank.questions.filter(q => q.figureImg)) {
+      assert.ok(packaged.has(question.figureImg), `${question.id}: ${question.figureImg}`);
+      figureCount++;
+    }
+  }
+  let documentCount = 0;
+  for (const entries of Object.values(browser.window.COURSE_LIBRARY || {})) {
+    for (const entry of entries.filter(item => !item.external)) {
+      assert.ok(packaged.has(entry.path), entry.path);
+      documentCount++;
+    }
+  }
+  assert.ok(figureCount > 0 && documentCount > 0);
 });
 
 test('all chapters show their questions by default and use the same counts as knowledge cards', () => {

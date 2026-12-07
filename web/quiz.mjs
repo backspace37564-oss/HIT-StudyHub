@@ -4,12 +4,19 @@ export function questionTypesFor(subjectId) {
 }
 export const BIG_TYPES = new Set(['计算分析题', '作图与设计题', '简答题']);
 
+export function selectedSourceCategories(prefs) {
+  const value = prefs?.srcCat;
+  if (Array.isArray(value)) return [...new Set(value.filter(item => typeof item === 'string' && item && item !== 'all'))];
+  return typeof value === 'string' && value && value !== 'all' ? [value] : [];
+}
+
 export function getEligiblePoolForType(questions, prefs, state, typeName) {
   const selChSet = new Set(prefs.selChapters);
   return questions.filter(q => {
     if (q.type !== typeName) return false;
     if (!selChSet.has(q.chapterId)) return false;
-    if (prefs.srcCat !== 'all' && (q.sourceCategory || '本科真题') !== prefs.srcCat) return false;
+    const sourceCategories = selectedSourceCategories(prefs);
+    if (sourceCategories.length && !sourceCategories.includes(q.sourceCategory || '本科真题')) return false;
     if (prefs.ansSrc !== 'all' && (q.answerSourceType || 'original') !== prefs.ansSrc) return false;
     if (prefs.diff !== 'all' && String(q.difficulty) !== prefs.diff) return false;
     if (prefs.pool === 'wrong_only' && !state.wrong[q.id]) return false;

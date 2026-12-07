@@ -885,7 +885,10 @@ kbd {
 .modal {
   position: fixed; inset: 0; z-index: 999;
   display: flex; align-items: center; justify-content: center; padding: 20px;
+  opacity: 1; transition: opacity 180ms ease;
 }
+.modal.modal-closing { opacity: 0; pointer-events: none; }
+.modal:not(.hidden) .modal-dialog { animation: oe-view-in var(--oe-motion); }
 .modal-backdrop { position: absolute; inset: 0; background: rgba(14, 15, 18, 0.72); }
 .modal-dialog {
   position: relative; background: var(--oe-white); border: 1px solid var(--oe-paper-line);
@@ -928,12 +931,16 @@ kbd {
 }
 
 .toast {
-  position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%);
+  position: fixed; bottom: 26px; left: 50%; transform: translate(-50%, 8px);
   background: var(--oe-obsidian); color: var(--oe-dark-text);
   border-left: 3px solid var(--oe-crimson);
   padding: 9px 18px; font-family: var(--oe-font-sans);
   font-size: 0.84rem; font-weight: 700; z-index: 2000;
+  opacity: 0; pointer-events: none;
+  transition: opacity 220ms ease, transform 220ms ease;
 }
+.toast.toast-visible { opacity: 1; transform: translate(-50%, 0); }
+.toast.toast-leaving { opacity: 0; transform: translate(-50%, 6px); }
 
 .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; }
 .stats-ch-row {

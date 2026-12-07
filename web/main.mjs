@@ -3,7 +3,7 @@ import { escHtml, renderSteps, renderChapterGuide } from './chapter-view.mjs';
 import { checkUpdate, applyUpdate } from './update-platform.mjs';
 import { openSubject } from './subjects.mjs';
 import { STORAGE_KEY, loadAllState, getDefaultBuilderPrefs, ensureSubjectState, importBackup } from './state.mjs';
-import { questionTypesFor, BIG_TYPES, matchesKnowledgePoint, filterChapterQuestions, getEligiblePoolForType, pickFromPool, shuffle } from './quiz.mjs';
+import { questionTypesFor, BIG_TYPES, matchesKnowledgePoint, filterChapterQuestions, getEligiblePoolForType, pickFromPool, shuffle, selectedSourceCategories } from './quiz.mjs';
 import { assembleMock, mockProfile, mockTypeCounts } from './mock-exams.mjs';
 
 (() => {
@@ -32,6 +32,13 @@ import { assembleMock, mockProfile, mockTypeCounts } from './mock-exams.mjs';
   };
   const SUBJECTS = window.SUBJECT_REGISTRY || [];
   const SUBJECT_BANKS = window.SUBJECT_BANKS || {};
+
+  let toastTimer = null;
+  let toastHideTimer = null;
+  let toastRevision = 0;
+  const modalTimers = new Map();
+  const modalFocus = new Map();
+  const modalStack = [];
 
   const isAndroidApp = navigator.userAgent.includes('BabylonAndroid/');
   let runtime = { isDesktopHost: false, latestRelease: null };
@@ -133,10 +140,80 @@ import { assembleMock, mockProfile, mockTypeCounts } from './mock-exams.mjs';
 
   function showToast(msg) {
     const el = document.getElementById('toast');
-    el.textContent = msg;
-    el.classList.remove('hidden');
+    const revision = ++toastRevision;
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.add('hidden'), 2300);
+    clearTimeout(toastHideTimer);
+    el.textContent = msg;
+    el.classList.remove('hidden', 'toast-leaving');
+    void el.offsetWidth;
+    el.classList.add('toast-visible');
+    toastTimer = setTimeout(() => {
+      if (revision !== toastRevision) return;
+      el.classList.remove('toast-visible');
+      el.classList.add('toast-leaving');
+      toastHideTimer = setTimeout(() => {
+        if (revision !== toastRevision) return;
+        el.classList.add('hidden');
+        el.classList.remove('toast-leaving');
+      }, 220);
+    }, 2300);
+  }
+
+  function syncModalIsolation() {
+    const activeId = modalStack[modalStack.length - 1] || null;
+    document.querySelectorAll('.modal').forEach(modal => {
+      if (modal.id !== activeId) modal.inert = true;
+    });
+    [...document.body.children].forEach(element => {
+      if (element.classList.contains('modal') || element.tagName === 'SCRIPT') return;
+      element.inert = Boolean(activeId);
+    });
+  }
+
+  function setModalVisibility(id, visible) {
+    const modal = document.getElementById(id);
+    if (!modal) return;
+    clearTimeout(modalTimers.get(id));
+    if (visible) {
+      if (!modalStack.includes(id)) modalFocus.set(id, document.activeElement);
+      const stackIndex = modalStack.indexOf(id);
+      if (stackIndex >= 0) modalStack.splice(stackIndex, 1);
+      modalStack.push(id);
+      modal.inert = false;
+      modal.setAttribute('aria-hidden', 'false');
+      modal.classList.remove('hidden', 'modal-closing');
+      syncModalIsolation();
+      const focusTarget = modal.querySelector('button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex="0"]');
+      requestAnimationFrame(() => {
+        if (modalStack[modalStack.length - 1] === id) focusTarget?.focus({ preventScroll: true });
+      });
+      return;
+    }
+    if (modal.classList.contains('hidden')) return;
+    const stackIndex = modalStack.indexOf(id);
+    if (stackIndex >= 0) modalStack.splice(stackIndex, 1);
+    const previousFocus = modalFocus.get(id);
+    modalFocus.delete(id);
+    modal.inert = true;
+    modal.setAttribute('aria-hidden', 'true');
+    modal.classList.add('modal-closing');
+    syncModalIsolation();
+    if (previousFocus?.isConnected) previousFocus.focus({ preventScroll: true });
+    const delay = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 180;
+    modalTimers.set(id, setTimeout(() => {
+      modal.classList.add('hidden');
+      modal.classList.remove('modal-closing');
+      modalTimers.delete(id);
+    }, delay));
+  }
+
+  function resetPracticeAndRefreshCurrentView() {
+    stopSessionTimer();
+    ui.session = null;
+    document.getElementById('runnerPanel').classList.add('hidden');
+    document.getElementById('summaryPanel').classList.add('hidden');
+    document.getElementById('builderPanel').classList.remove('hidden');
+    switchView(ui.view);
   }
 
   function diffLabel(d) {
@@ -325,7 +402,17 @@ import { assembleMock, mockProfile, mockTypeCounts } from './mock-exams.mjs';
     document.getElementById('chapterQuestionsSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
+  function syncChapterFilterControls() {
+    document.getElementById('chSourceCatFilter').value = ui.chSourceCat;
+    document.getElementById('chAnsSrcFilter').value = ui.chAnsSrc;
+    document.getElementById('chCalcLoadFilter').value = ui.chCalcLoad;
+    document.getElementById('chDiffFilter').value = ui.chDiff;
+    document.getElementById('chStatusFilter').value = ui.chStatus;
+    document.getElementById('chSearchInput').value = ui.chSearch;
+  }
+
   function renderChapterQuestions() {
+    syncChapterFilterControls();
     const list = getFilteredChapterQuestions();
     document.getElementById('filteredListCount').textContent = `${list.length} 题`;
     document.querySelectorAll('#kpQuickNav .kp-quick-link').forEach(btn => {
@@ -733,7 +820,12 @@ import { assembleMock, mockProfile, mockTypeCounts } from './mock-exams.mjs';
     document.querySelectorAll('#builderOrderChips .chip').forEach(c => c.classList.toggle('active', c.dataset.order === prefs.orderMode));
     document.querySelectorAll('#builderCalcChips .chip').forEach(c => c.classList.toggle('active', c.dataset.calc === prefs.bigCalcLoad));
     document.querySelectorAll('#builderAnsSrcChips .chip').forEach(c => c.classList.toggle('active', c.dataset.anssrc === prefs.ansSrc));
-    document.querySelectorAll('#builderSrcCatChips .chip').forEach(c => c.classList.toggle('active', c.dataset.srccat === prefs.srcCat));
+    const selectedSources = new Set(selectedSourceCategories(prefs));
+    document.querySelectorAll('#builderSrcCatChips .chip').forEach(c => {
+      const active = c.dataset.srccat === 'all' ? !selectedSources.size : selectedSources.has(c.dataset.srccat);
+      c.classList.toggle('active', active);
+      c.setAttribute('aria-pressed', String(active));
+    });
     document.querySelectorAll('#builderDiffChips .chip').forEach(c => c.classList.toggle('active', c.dataset.diff === prefs.diff));
     document.querySelectorAll('#builderPoolChips .chip').forEach(c => c.classList.toggle('active', c.dataset.pool === prefs.pool));
 
@@ -1088,7 +1180,8 @@ import { assembleMock, mockProfile, mockTypeCounts } from './mock-exams.mjs';
     document.querySelectorAll('#builderSrcCatChips [data-srccat]').forEach(button => {
       button.hidden = button.dataset.srccat !== 'all' && !categories.has(button.dataset.srccat);
     });
-    if (!categories.has(state.builderPrefs.srcCat)) state.builderPrefs.srcCat = 'all';
+    const validSources = selectedSourceCategories(state.builderPrefs).filter(category => categories.has(category));
+    state.builderPrefs.srcCat = validSources.length ? validSources : 'all';
   }
 
   function getFilteredWrongQuestions() {
@@ -1204,18 +1297,19 @@ import { assembleMock, mockProfile, mockTypeCounts } from './mock-exams.mjs';
           openSubject(SUBJECTS, SUBJECT_BANKS, sid));
         state = normalizeSubjectState(sid);
         ui.activeChapterId = BANK.chapters[0]?.id || 'ch1';
-        ui.activeKp = null;
-        ui.chType = 'all';
+        Object.assign(ui, {
+          activeKp: null, chType: 'all', chSourceCat: 'all', chAnsSrc: 'all',
+          chCalcLoad: 'all', chDiff: 'all', chStatus: 'all', chSearch: '',
+        });
         saveState();
         refreshHeaderMeta();
         initWrongFilters();
-        renderChapterView();
-        renderBuilderPanel();
-        document.getElementById('subjectModal').classList.add('hidden');
+        resetPracticeAndRefreshCurrentView();
+        setModalVisibility('subjectModal', false);
         showToast(`已切换科目：${activeSubject.name}`);
       });
     });
-    document.getElementById('subjectModal').classList.remove('hidden');
+    setModalVisibility('subjectModal', true);
   }
 
   // ==================== 6. 检查更新与一键热更新 ====================
@@ -1305,7 +1399,7 @@ import { assembleMock, mockProfile, mockTypeCounts } from './mock-exams.mjs';
   function openLightbox(src, caption) {
     document.getElementById('lightboxImg').src = src;
     document.getElementById('lightboxCaption').textContent = caption || '原卷高清图示';
-    document.getElementById('lightboxModal').classList.remove('hidden');
+    setModalVisibility('lightboxModal', true);
   }
 
   function openStatsModal() {
@@ -1338,7 +1432,7 @@ import { assembleMock, mockProfile, mockTypeCounts } from './mock-exams.mjs';
       <h4 style="margin:14px 0 10px;color:var(--oe-ink);font-size:0.9rem;">各章节掌握进度</h4>
       ${chRows}
     `;
-    document.getElementById('statsModal').classList.remove('hidden');
+    setModalVisibility('statsModal', true);
   }
 
   function refreshHeaderMeta() {
@@ -1369,12 +1463,20 @@ import { assembleMock, mockProfile, mockTypeCounts } from './mock-exams.mjs';
   }
 
   function initEvents() {
+    document.querySelectorAll('.modal').forEach(modal => {
+      modal.setAttribute('role', 'dialog');
+      modal.setAttribute('aria-modal', 'true');
+      if (modal.classList.contains('hidden')) {
+        modal.inert = true;
+        modal.setAttribute('aria-hidden', 'true');
+      }
+    });
     document.querySelectorAll('.nav-tab, .m-nav-btn').forEach(btn => {
       btn.addEventListener('click', () => switchView(btn.dataset.view));
     });
 
     document.getElementById('btnSubjectModal').addEventListener('click', openSubjectModal);
-    document.getElementById('btnAboutModal').addEventListener('click', () => document.getElementById('aboutModal').classList.remove('hidden'));
+    document.getElementById('btnAboutModal').addEventListener('click', () => setModalVisibility('aboutModal', true));
     document.getElementById('btnCheckUpdate').addEventListener('click', () => checkUpdates(false));
     document.getElementById('btnDoUpdate').addEventListener('click', performOneClickUpdate);
 
@@ -1393,6 +1495,31 @@ import { assembleMock, mockProfile, mockTypeCounts } from './mock-exams.mjs';
     if (chapterSidebarMedia.addEventListener) chapterSidebarMedia.addEventListener('change', handleSidebarMediaChange);
     else chapterSidebarMedia.addListener(handleSidebarMediaChange);
     document.addEventListener('keydown', event => {
+      const activeModal = modalStack.length ? document.getElementById(modalStack[modalStack.length - 1]) : null;
+      if (event.key === 'Escape' && activeModal) {
+        event.preventDefault();
+        setModalVisibility(activeModal.id, false);
+        return;
+      }
+      if (event.key === 'Tab' && activeModal) {
+        const focusable = [...activeModal.querySelectorAll('button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href], [tabindex="0"]')]
+          .filter(element => element.getClientRects().length > 0);
+        if (!focusable.length) {
+          event.preventDefault();
+          return;
+        }
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        const active = document.activeElement;
+        if (event.shiftKey && (active === first || !activeModal.contains(active))) {
+          event.preventDefault();
+          last.focus({ preventScroll: true });
+        } else if (!event.shiftKey && (active === last || !activeModal.contains(active))) {
+          event.preventDefault();
+          first.focus({ preventScroll: true });
+        }
+        return;
+      }
       if (event.key === 'Tab' && chapterSidebarMedia.matches && ui.chapterSidebarMobileOpen) {
         const sidebar = document.getElementById('chapterSidebar');
         const focusable = [...sidebar.querySelectorAll('button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')]
@@ -1481,7 +1608,20 @@ import { assembleMock, mockProfile, mockTypeCounts } from './mock-exams.mjs';
       btn.addEventListener('click', () => { getPrefs().ansSrc = btn.dataset.anssrc; saveState(); renderBuilderPanel(); });
     });
     document.querySelectorAll('#builderSrcCatChips .chip').forEach(btn => {
-      btn.addEventListener('click', () => { getPrefs().srcCat = btn.dataset.srccat; saveState(); renderBuilderPanel(); });
+      btn.addEventListener('click', () => {
+        const prefs = getPrefs();
+        const category = btn.dataset.srccat;
+        if (category === 'all') {
+          prefs.srcCat = 'all';
+        } else {
+          const selected = new Set(selectedSourceCategories(prefs));
+          if (selected.has(category)) selected.delete(category);
+          else selected.add(category);
+          prefs.srcCat = selected.size ? [...selected] : 'all';
+        }
+        saveState();
+        renderBuilderPanel();
+      });
     });
     document.querySelectorAll('#builderDiffChips .chip').forEach(btn => {
       btn.addEventListener('click', () => { getPrefs().diff = btn.dataset.diff; saveState(); renderBuilderPanel(); });
@@ -1529,10 +1669,10 @@ import { assembleMock, mockProfile, mockTypeCounts } from './mock-exams.mjs';
     document.getElementById('btnStatsModal').addEventListener('click', openStatsModal);
     document.getElementById('btnBackupModal').addEventListener('click', () => {
       document.getElementById('backupMsg').textContent = '';
-      document.getElementById('backupModal').classList.remove('hidden');
+      setModalVisibility('backupModal', true);
     });
     document.querySelectorAll('[data-close-modal]').forEach(el => {
-      el.addEventListener('click', () => document.getElementById(el.dataset.closeModal).classList.add('hidden'));
+      el.addEventListener('click', () => setModalVisibility(el.dataset.closeModal, false));
     });
 
     // 备份导入导出
@@ -1552,8 +1692,9 @@ import { assembleMock, mockProfile, mockTypeCounts } from './mock-exams.mjs';
         try {
           rootState = importBackup(reader.result, rootState, activeSubject, BANK);
           state = normalizeSubjectState(activeSubject.id);
-          saveState(); renderChapterView(); renderBuilderPanel();
-          if (ui.view === 'wrong') renderWrongView();
+          saveState();
+          initWrongFilters();
+          resetPracticeAndRefreshCurrentView();
           document.getElementById('backupMsg').textContent = '导入成功，已恢复进度、错题、自评与组卷设置。';
         } catch (err) {
           document.getElementById('backupMsg').textContent = '文件格式无效，请选择合法的备份 JSON。';
@@ -1566,7 +1707,7 @@ import { assembleMock, mockProfile, mockTypeCounts } from './mock-exams.mjs';
 
     // 快捷键
     document.addEventListener('keydown', e => {
-      if (ui.view !== 'builder' || !ui.session) return;
+      if (modalStack.length || ui.view !== 'builder' || !ui.session) return;
       const tag = (e.target.tagName || '').toLowerCase();
       if (['textarea', 'input', 'button', 'select'].includes(tag) || e.target.closest('.scoring-review')) return;
       const qid = ui.session.ids[ui.session.idx];

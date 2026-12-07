@@ -11,7 +11,7 @@
   <link rel="icon" type="image/png" href="assets/icon-192.png" />
   <link rel="apple-touch-icon" href="assets/icon-192.png" />
   <link rel="stylesheet" href="vendor/katex.min.css" />
-  <link rel="stylesheet" href="styles.css?v=1.8.5" />
+  <link rel="stylesheet" href="styles.css?v=1.8.7" />
 </head>
 <body>
   <!-- 顶部曜石导航栏 -->
@@ -45,7 +45,7 @@
         <button class="btn-dark-outline" id="btnStatsModal">进度</button>
         <button class="btn-dark-outline" id="btnBackupModal">备份</button>
         <button class="btn-dark-outline" id="btnAboutModal">
-          <span class="num" id="navVersionText">v1.8.5</span><span class="update-dot hidden" id="navUpdateDot"></span>
+          <span class="num" id="navVersionText">v1.8.7</span><span class="update-dot hidden" id="navUpdateDot"></span>
         </button>
       </div>
       <div class="window-controls" id="windowControls" role="group" aria-label="窗口控制" hidden>
@@ -126,6 +126,7 @@
                   <option value="本科真题">本科真题</option>
                   <option value="本科期末回忆题">本科期末回忆题</option>
                   <option value="本科试卷公开预览">本科试卷公开预览</option>
+                  <option value="深圳卷型原创练习">深圳卷型原创练习</option>
                   <option value="平时作业精选">HITSZ作业精选</option>
                   <option value="教材经典习题">教材经典习题</option>
                 </select>
@@ -243,8 +244,8 @@
                 </div>
               </div>
               <div class="opt-row">
-                <label>题目来源</label>
-                <div class="chip-row" id="builderSrcCatChips">
+                <label>题目来源（可多选）</label>
+                <div class="chip-row" id="builderSrcCatChips" role="group" aria-label="题目来源，可多选">
                   <button class="chip active" data-srccat="all">全部</button>
                   <button class="chip" data-srccat="课件例题">课件例题</button>
                   <button class="chip" data-srccat="课程大纲与课件整理">大纲与课件整理</button>
@@ -253,6 +254,7 @@
                   <button class="chip" data-srccat="本科真题">本科真题</button>
                   <button class="chip" data-srccat="本科期末回忆题">本科期末回忆题</button>
                   <button class="chip" data-srccat="本科试卷公开预览">本科试卷公开预览</button>
+                  <button class="chip" data-srccat="深圳卷型原创练习">深圳原创练习</button>
                   <button class="chip" data-srccat="平时作业精选">HITSZ作业</button>
                   <button class="chip" data-srccat="教材经典习题">教材习题</button>
                 </div>
@@ -408,7 +410,7 @@
             <div>
               <h4 id="aboutAppName">巴比伦</h4>
               <p class="about-archive-label">BABYLON // ARCHIVE · LOG 01</p>
-              <p class="muted-text" style="color:var(--oe-dark-muted);">版本 <strong class="num" id="aboutCurVer" style="color:#fff;">v1.8.5</strong> · <span id="aboutRuntimeMode">网页 / PWA 模式</span></p>
+              <p class="muted-text" style="color:var(--oe-dark-muted);">版本 <strong class="num" id="aboutCurVer" style="color:#fff;">v1.8.7</strong> · <span id="aboutRuntimeMode">网页 / PWA 模式</span></p>
             </div>
           </div>
           <div class="about-links">
@@ -480,21 +482,21 @@
     </div>
   </div>
 
-  <div id="toast" class="toast hidden"></div>
+  <div id="toast" class="toast hidden" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <script defer src="vendor/katex.min.js"></script>
   <script defer src="vendor/auto-render.min.js"></script>
-  <script src="data/subjects.js?v=1.8.5"></script>
-  <script src="data/auto_control.js?v=1.8.5"></script>
-  <script src="data/chapter_guides.js?v=1.8.5"></script>
-  <script src="data/electric_machines.js?v=1.8.5"></script>
-  <script src="data/electric_machines_guides.js?v=1.8.5"></script>
-  <script src="data/power_system_analysis.js?v=1.8.5"></script>
-  <script src="data/power_system_analysis_guides.js?v=1.8.5"></script>
-  <script src="data/exam_supplements.js?v=1.8.5"></script>
-  <script src="data/shenzhen_practice.js?v=1.8.5"></script>
-  <script src="data/course_library.js?v=1.8.5"></script>
-  <script src="data/scoring.js?v=1.8.5"></script>
-  <script src="app.js?v=1.8.5"></script>
+  <script src="data/subjects.js?v=1.8.7"></script>
+  <script src="data/auto_control.js?v=1.8.7"></script>
+  <script src="data/chapter_guides.js?v=1.8.7"></script>
+  <script src="data/electric_machines.js?v=1.8.7"></script>
+  <script src="data/electric_machines_guides.js?v=1.8.7"></script>
+  <script src="data/power_system_analysis.js?v=1.8.7"></script>
+  <script src="data/power_system_analysis_guides.js?v=1.8.7"></script>
+  <script src="data/exam_supplements.js?v=1.8.7"></script>
+  <script src="data/shenzhen_practice.js?v=1.8.7"></script>
+  <script src="data/course_library.js?v=1.8.7"></script>
+  <script src="data/scoring.js?v=1.8.7"></script>
+  <script src="app.js?v=1.8.7"></script>
 </body>
 </html>
