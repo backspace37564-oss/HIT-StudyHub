@@ -49,8 +49,12 @@ class WindowControlsTest(unittest.TestCase):
 
 
 class Asset(io.BytesIO):
+    def __init__(self, value, url="https://release-assets.githubusercontent.com/download"):
+        super().__init__(value)
+        self.url = url
+
     def geturl(self):
-        return "https://release-assets.githubusercontent.com/download"
+        return self.url
 
 
 class DesktopUpdateTest(unittest.TestCase):
@@ -84,6 +88,8 @@ class DesktopUpdateTest(unittest.TestCase):
         }}}
 
         def open_asset(request, _timeout):
+            if request.full_url.endswith("/releases/latest"):
+                return Asset(b"", f"https://github.com/backspace37564-oss/HIT-StudyHub/releases/tag/v{version}")
             if request.full_url.endswith("/babylon-release.json"):
                 return Asset(json.dumps(release).encode())
             if interrupted:

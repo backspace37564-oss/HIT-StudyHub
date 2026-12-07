@@ -8,7 +8,7 @@ import shutil
 import tempfile
 import zipfile
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 from urllib.request import Request
 
 RELEASES = "https://github.com/backspace37564-oss/HIT-StudyHub/releases"
@@ -27,16 +27,21 @@ def inventory(directory):
 
 
 def open_release_asset(open_https, path, timeout):
-    response = open_https(Request(f"{RELEASES}/{path}", headers={"User-Agent": "Babylon"}), timeout)
+    target = path if path.startswith("https://") else f"{RELEASES}/{path}"
+    response = open_https(Request(target, headers={"User-Agent": "Babylon"}), timeout)
     url = urlsplit(response.geturl())
-    if url.scheme != "https" or url.hostname not in {"github.com", "release-assets.githubusercontent.com", "objects.githubusercontent.com"}:
+    if url.scheme != "https" or url.hostname not in {"github.com", "api.github.com", "release-assets.githubusercontent.com", "objects.githubusercontent.com"}:
         response.close()
         raise ValueError("发布资产来源无效")
     return response
 
 
 def latest_release(open_https):
-    with open_release_asset(open_https, "latest/download/babylon-release.json", 15) as response:
+    with open_release_asset(open_https, "latest", 15) as response:
+        tag = unquote(urlsplit(response.geturl()).path.rstrip("/").rsplit("/", 1)[-1])
+    if not re.fullmatch(r"v\d{1,6}\.\d{1,6}\.\d{1,6}", tag):
+        raise ValueError("最新发布标签无效")
+    with open_release_asset(open_https, f"download/{tag}/babylon-release.json", 15) as response:
         payload = response.read(65537)
     if len(payload) > 65536:
         raise ValueError("发布清单超过大小限制")
