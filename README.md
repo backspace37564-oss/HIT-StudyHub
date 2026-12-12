@@ -69,6 +69,7 @@ Android 8.0 及以上可安装发行版的 APK。首次从旧版升级需手动�
 2. iPhone 在 Safari 中使用「分享 → 添加到主屏幕」，并打开「作为网页 App 打开」。Android 也可从支持安装 PWA 的浏览器菜单添加。
 3. 选项靠页面竖向滚动浏览，超长公式可在卡片内单独横滑。题号栏支持左右滑动。
 4. 新版本完成缓存后，关闭所有旧版页面再打开。也可在「关于与更新」中手动检查网页更新。
+5. 从 v1.9.1 起，网页与 PWA 直接核对当前站点的 `data/web-release.json`。检查更新时绕过离线副本，避免 GitHub 匿名 API 限流或旧缓存干扰。离线时仍可刷题，联网后再检查更新。自托管请同步部署完整 Web 包，保留清单的相对路径。
 
 ## 多科目扩展
 
@@ -111,11 +112,11 @@ npm install --no-save --no-package-lock jsdom@26.1.0
 node --test tools/ui.test.mjs
 ```
 
-将同版本 Windows 安装包、免安装版与签名 APK 放在同一目录。以 `dist/v1.9.0` 为例，生成更新包并在临时目录模拟一次 Windows 离线升级和重复检查。
+将同版本 Windows 安装包、免安装版与签名 APK 放在同一目录。以 `dist/v1.9.1` 为例，生成更新包并在临时目录模拟一次 Windows 离线升级和重复检查。
 
 ```powershell
-python tools/build_web.py --release dist/v1.9.0
-python tools/verify_release.py dist/v1.9.0
+python tools/build_web.py --release dist/v1.9.1
+python tools/verify_release.py dist/v1.9.1
 ```
 
 构建会检查 APK、Web 压缩包及其解压后的资源是否分别满足 128 MiB 的更新限制。校验脚本会核对发布清单、文件哈希和三个平台的共享资源。GitHub Release 使用与清单一致的版本标签，上传全部五个文件并校验后再公开。

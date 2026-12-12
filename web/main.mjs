@@ -1632,7 +1632,13 @@ import { assembleMock, mockProfile, mockTypeCounts } from './mock-exams.mjs';
     try {
       const data = await checkUpdate(platform());
       const current = data.currentVersion || APP_CONFIG.version;
-      const available = isAndroidApp ? data.status === 'available' : data.latestVersion && compareSemver(data.latestVersion, current) > 0;
+      const comparison = compareSemver(data.latestVersion, current);
+      const available = isAndroidApp ? data.status === 'available' : comparison > 0;
+      if (!isAndroidApp && comparison < 0) {
+        status.textContent = '查询到的版本低于本机 v' + current + '，版本信息可能仍在同步，请稍后重试。';
+        dot.classList.add('hidden');
+        return;
+      }
       if (available) {
         status.textContent = '发现新版本 v' + data.latestVersion + '（当前 v' + current + '）';
         apply.textContent = isAndroidApp ? '下载并安装' : '一键更新到最新版';

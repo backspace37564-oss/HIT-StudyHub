@@ -503,3 +503,68 @@ test('web release checks reject missing tags, invalid JSON and transient failure
     globalThis.fetch = original;
   }
 });
+
+test('hosted PWA looks up the deployable site inventory even when the public GitHub API is rate-limited', async () => {
+  const saved = globalThis.fetch;
+  const query = () => checkUpdate({ protocol: 'https:', isDesktop: false, owner: 'test', repo: 'demo' });
+  const inventory = JSON.parse(read('data/web-release.json'));
+  try {
+    let calls = [];
+    globalThis.fetch = async (url, { cache }) => {
+      calls.push(url);
+      assert.equal(cache, 'no-store');
+      if (url.includes('api.github.com')) return { ok: false, status: 403 };
+      return { ok: true, json: async () => inventory };
+    };
+    assert.equal((await query()).latestVersion, inventory.version);
+    assert.deepEqual(calls, ['./data/web-release.json']);
+    for (const invalid of [null, { version: '1.0.0' }, { ...inventory, version: 'X' }, { ...inventory, files: [] }]) {
+      globalThis.fetch = async () => ({ ok: true, json: async () => invalid });
+      await assert.rejects(query(), /清单|版本号/);
+    }
+    globalThis.fetch = async () => ({ ok: false, status: 403 });
+    await assert.rejects(query(), /网页版本清单.*403/);
+  } finally { globalThis.fetch = saved; }
+});
+
+test('service worker bypasses the offline copy only for explicit online version lookups', async () => {
+  const handlers = {};
+  const scope = 'https://example.org/a/subpath/';
+  const cacheKeys = [];
+  runInNewContext(read('sw.js'), {
+    URL,
+    self: { registration: { scope }, addEventListener: (name, fn) => { handlers[name] = fn; } },
+    caches: { open: async () => ({ match: async key => { cacheKeys.push(key); return 'cached'; } }) },
+  });
+  const get = async (path, cache) => {
+    let response;
+    handlers.fetch({ request: { url: scope + path, method: 'GET', cache }, respondWith: value => { response = value; } });
+    return response;
+  };
+  assert.equal(await get('data/web-release.json', 'no-store'), undefined);
+  assert.equal(await get('data/web-release.json?fresh=1', 'no-store'), undefined);
+  assert.deepEqual(cacheKeys, []);
+  assert.equal(await get('data/web-release.json', 'default'), 'cached');
+  assert.equal(await get('app.js?v=123', 'no-store'), 'cached');
+  assert.deepEqual(cacheKeys, [scope + 'data/web-release.json', scope + 'app.js']);
+});
+
+test('Windows classifies known manifest and network failures without displaying raw local exception text', async () => {
+  const saved = globalThis.fetch;
+  try {
+    const query = () => checkUpdate({ isDesktop: true, protocol: 'http:' });
+    for (const [error, expected] of [
+      ['最新版本标签与发布清单不一致，请稍后重试', /同步/],
+      ['<urlopen error timed out>', /超时/],
+      ['HTTP Error 404: Not Found', /清单.*404/],
+      ['HTTP Error 429: Too Many Requests', /限制/],
+      ['<urlopen error unknown sensitive detail>', /Windows 发布清单.*502/],
+    ]) {
+      globalThis.fetch = async path => {
+        assert.equal(path, '/api/check-update');
+        return { ok: false, status: 502, json: async () => ({ error }) };
+      };
+      await assert.rejects(query, err => expected.test(err.message) && !err.message.includes('sensitive'));
+    }
+  } finally { globalThis.fetch = saved; }
+});

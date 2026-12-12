@@ -118,7 +118,22 @@
 
   // web/update-platform.mjs
   var delay = () => new Promise((resolve) => setTimeout(resolve, 350));
-  async function checkUpdate({ isAndroid, isDesktop, owner, repo }) {
+  async function desktopFailure(response) {
+    let detail;
+    try {
+      detail = (await response.json())?.error;
+    } catch {
+      return "";
+    }
+    if (typeof detail !== "string") return "";
+    if (detail.includes("标签与发布清单不一致")) return "版本标签与 Windows 发布清单尚未同步，请稍后重试。";
+    if (/timed? ?out|超时/i.test(detail)) return "读取 Windows 发布清单超时，请检查网络后重试。";
+    if (/HTTP Error (403|429)\b/.test(detail)) return "GitHub 暂时限制了版本查询，请稍后重试。";
+    if (/HTTP Error 404\b/.test(detail)) return "暂未找到 Windows 发布清单（HTTP 404），请稍后重试。";
+    if (/证书|CERTIFICATE_VERIFY_FAILED/i.test(detail)) return "无法验证更新服务的证书，请检查系统时间和网络。";
+    return "";
+  }
+  async function checkUpdate({ isAndroid, isDesktop, owner, repo, protocol = globalThis.location?.protocol }) {
     if (isAndroid) {
       const bridge = window.BabylonUpdater;
       if (!bridge) throw new Error("Android 更新服务不可用，请从 GitHub 下载新版。");
@@ -133,29 +148,35 @@
     }
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), isDesktop ? 35e3 : 12e3);
-    const url = isDesktop ? "/api/check-update" : `https://api.github.com/repos/${owner}/${repo}/releases/latest`;
+    const hosted = !isDesktop && (protocol === "https:" || protocol === "http:");
+    const useGitHub = !isDesktop && !hosted;
+    const url = isDesktop ? "/api/check-update" : hosted ? "./data/web-release.json" : `https://api.github.com/repos/${owner}/${repo}/releases/latest`;
     try {
       const response = await fetch(url, {
         signal: controller.signal,
         cache: "no-store",
-        headers: { Accept: isDesktop ? "application/json" : "application/vnd.github+json" }
+        headers: { Accept: useGitHub ? "application/vnd.github+json" : "application/json" }
       });
-      if (!isDesktop && [403, 429].includes(response.status)) {
+      if (useGitHub && [403, 429].includes(response.status)) {
         throw new Error("GitHub 暂时限制了版本查询，请稍后重试。");
       }
       if (!response.ok) {
-        const label = isDesktop ? "Windows 发布清单" : "GitHub 版本信息";
-        throw new Error(`暂时无法读取${label}（HTTP ${response.status}），请检查网络后重试。`);
+        const reason = isDesktop && await desktopFailure(response);
+        const label = isDesktop ? "Windows 发布清单" : hosted ? "网页版本清单" : "GitHub 版本信息";
+        throw new Error(reason || `暂时无法读取${label}（HTTP ${response.status}），请检查网络后重试。`);
       }
       const data = await response.json();
-      const version = isDesktop ? data.latestVersion : data.tag_name;
+      if (hosted && (!Array.isArray(data?.files) || !["index.html", "app.js", "sw.js"].every((file) => data.files.includes(file)))) {
+        throw new Error("网页版本清单不完整，请稍后重试。");
+      }
+      const version = isDesktop ? data?.latestVersion : hosted ? data.version : data?.tag_name;
       if (typeof version !== "string" || !/^v?\d{1,6}\.\d{1,6}\.\d{1,6}$/i.test(version)) {
         throw new Error("发布信息缺少有效版本号，请稍后重试。");
       }
       return {
         latestVersion: version.replace(/^v/i, ""),
         currentVersion: isDesktop ? data.currentVersion : void 0,
-        notes: isDesktop ? data.notes || "" : data.body || ""
+        notes: isDesktop ? data.notes || "" : hosted ? "" : data.body || ""
       };
     } catch (error) {
       if (controller.signal.aborted) throw new Error("检查更新超时，请稍后重试。");
@@ -199,7 +220,7 @@
     }
     if (!registration.waiting) await registration.update();
     const worker = registration.waiting || registration.installing;
-    if (!worker) return "网页已是当前版本。";
+    if (!worker) return "暂未发现新的网页缓存。若站点刚刚更新，请稍后重试。";
     return new Promise((resolve, reject) => {
       const controllerChanged = () => location.reload();
       const activate = () => {
@@ -925,7 +946,7 @@
     const APP_CONFIG = window.APP_CONFIG || {
       appName: "巴比伦",
       appSubtitle: "BABYLON // ARCHIVE",
-      version: "1.9.0",
+      version: "1.9.1",
       githubOwner: "backspace37564-oss",
       githubRepo: "HIT-StudyHub",
       author: "backspace37564-oss"
@@ -2421,7 +2442,13 @@
       try {
         const data = await checkUpdate(platform());
         const current = data.currentVersion || APP_CONFIG.version;
-        const available = isAndroidApp ? data.status === "available" : data.latestVersion && compareSemver(data.latestVersion, current) > 0;
+        const comparison = compareSemver(data.latestVersion, current);
+        const available = isAndroidApp ? data.status === "available" : comparison > 0;
+        if (!isAndroidApp && comparison < 0) {
+          status.textContent = "查询到的版本低于本机 v" + current + "，版本信息可能仍在同步，请稍后重试。";
+          dot.classList.add("hidden");
+          return;
+        }
         if (available) {
           status.textContent = "发现新版本 v" + data.latestVersion + "（当前 v" + current + "）";
           apply.textContent = isAndroidApp ? "下载并安装" : "一键更新到最新版";

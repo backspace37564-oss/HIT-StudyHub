@@ -12,12 +12,12 @@ const read = name => readFileSync(new URL('../' + name, import.meta.url), 'utf8'
 const html = read('index.html');
 const sources = [...html.matchAll(/<script[^>]+src="([^"?]+)/g)].map(([, path]) => [path, read(path)]);
 
-async function app(t, { saved, math = false, narrow = false, refuseWrite = false } = {}) {
+async function app(t, { saved, math = false, narrow = false, refuseWrite = false, hosted = false } = {}) {
   const errors = [];
   const events = new VirtualConsole();
   for (const name of ['error', 'jsdomError']) events.on(name, e => errors.push(e.message || String(e)));
   const dom = new JSDOM(html, {
-    runScripts: 'outside-only', url: 'http://127.0.0.1:18651/index.html',
+    runScripts: 'outside-only', url: hosted ? 'https://example.org/HIT-StudyHub/' : 'http://127.0.0.1:18651/index.html',
     pretendToBeVisual: true, virtualConsole: events,
   });
   const w = dom.window, d = w.document;
@@ -30,7 +30,8 @@ async function app(t, { saved, math = false, narrow = false, refuseWrite = false
   w.scrollTo = () => {};
   w.HTMLElement.prototype.scrollIntoView = () => {};
   w.fetch = async path => ({
-    ok: true, json: async () => path === '/api/info' ? { mode: 'desktop' }
+    ok: true, json: async () => hosted ? JSON.parse(read('data/web-release.json'))
+      : path === '/api/info' ? { mode: 'desktop' }
       : { currentVersion: w.APP_CONFIG.version, latestVersion: w.APP_CONFIG.version },
   });
   if (saved != null) w.localStorage.setItem(STORAGE_KEY, typeof saved === 'string' ? saved : JSON.stringify(saved));
@@ -650,4 +651,39 @@ test('chapter drawer, empty results, inactive quiz shortcuts and all six subject
       assert.equal(current().practice, undefined);
     }
   }
+});
+
+test('PWA checks its own deployment, reports failures and clears stale availability after retry', async t => {
+  const { $, w, click, visible } = await app(t, { hosted: true });
+  const step = () => new Promise(resolve => setImmediate(resolve));
+  click('#btnAboutModal');
+  const status = () => $('#updateStatusMsg').textContent;
+  assert.match(status(), /最新版本/);
+  const inventory = JSON.parse(read('data/web-release.json'));
+  const calls = [];
+  w.fetch = async (path, options) => {
+    calls.push([new URL(path, w.location.href).href, options.cache]);
+    return { ok: true, json: async () => ({ ...inventory, version: '3.0.0' }) };
+  };
+  click('#btnCheckUpdate');
+  await step();
+  assert.deepEqual(calls, [['https://example.org/HIT-StudyHub/data/web-release.json', 'no-store']]);
+  assert.ok(visible('#btnDoUpdate'));
+  assert.match(status(), /3\.0\.0/);
+  w.fetch = async () => { throw new w.TypeError('offline'); };
+  click('#btnCheckUpdate');
+  await step();
+  assert.match(status(), /网络/);
+  assert.ok(!visible('#btnDoUpdate'));
+  assert.ok(!visible('#navUpdateDot'));
+  w.fetch = async () => ({ ok: true, json: async () => ({ ...inventory, version: '1.0.0' }) });
+  click('#btnCheckUpdate');
+  await step();
+  assert.match(status(), /同步/);
+  assert.ok(!visible('#btnDoUpdate'));
+  w.fetch = async () => ({ ok: true, json: async () => inventory });
+  click('#btnCheckUpdate');
+  await step();
+  assert.match(status(), /最新版本/);
+  assert.equal($('#btnCheckUpdate').disabled, false);
 });

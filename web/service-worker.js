@@ -3,6 +3,7 @@ const CACHE_PREFIX = 'babylon-archive-';
 const CACHE_NAME = CACHE_PREFIX + 'v__CACHE_VERSION__';
 const CORE_ASSETS = __CORE_ASSETS__;
 const appIndex = new URL('./index.html', self.registration.scope).href;
+const versionManifest = new URL('./data/web-release.json', self.registration.scope).href;
 const cachedUrls = new Set(CORE_ASSETS.map(path => new URL(path, self.registration.scope).href));
 
 self.addEventListener('install', event => {
@@ -30,6 +31,8 @@ self.addEventListener('fetch', event => {
   const isAppNavigation = event.request.mode === 'navigate' &&
     (url.origin + url.pathname === self.registration.scope || url.origin + url.pathname === appIndex);
   const key = isAppNavigation ? appIndex : url.origin + url.pathname;
+  // A live version check must never succeed using an old offline manifest.
+  if (key === versionManifest && event.request.cache === 'no-store') return;
   if (!cachedUrls.has(key)) return;
 
   event.respondWith(
