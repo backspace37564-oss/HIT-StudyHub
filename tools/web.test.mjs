@@ -2,9 +2,16 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
+import { createRequire } from 'node:module';
 import { openSubject, validateBank } from '../web/subjects.mjs';
-import { STORAGE_KEY, loadAllState, ensureSubjectState, importBackup } from '../web/state.mjs';
-import { getEligiblePoolForType, pickFromPool, matchesKnowledgePoint, filterChapterQuestions } from '../web/quiz.mjs';
+import { STORAGE_KEY, openProgress, loadAllState, ensureSubjectState, importBackup } from '../web/state.mjs';
+import {
+  getEligiblePoolForType, pickFromPool, matchesKnowledgePoint, filterChapterQuestions, hasPracticed, toggleSource,
+} from '../web/quiz.mjs';
+import {
+  newPractice, restorePractice, answerKey, summarizePractice, resultFor,
+  recordAttempt, dueForReview, dueQuestionIds, filterWrongQuestions,
+} from '../web/practice.mjs';
 import { assembleMock, mockProfile } from '../web/mock-exams.mjs';
 import { checkUpdate, applyUpdate } from '../web/update-platform.mjs';
 
@@ -283,5 +290,216 @@ test('Android adapter routes updates to native installer and permits retry after
     assert.equal(await applyUpdate(platform, () => {}), '安装完成。');
   } finally {
     delete globalThis.window;
+  }
+});
+
+test('all bundled objective answers identify one available choice, including old annotated keys', () => {
+  const questions = Object.values(banks).flatMap(b => [...b.questions]).filter(q => q.options?.length);
+  assert.equal(questions.length, 167);
+  for (const q of questions) {
+    assert.ok(answerKey(q), q.id);
+    assert.equal(answerKey(q), q.answer.trim()[0], q.id);
+  }
+  const options = ['1', '2'];
+  assert.equal(answerKey({ options, answer: 'B. 错误。' }), 'B');
+  for (const answer of ['AC', '选B', 'C', '正确', '']) assert.equal(answerKey({ options, answer }), null);
+});
+
+test('fresh rounds, early reveals and a second attempt are independent of long-term flags', () => {
+  const map = { a: { id: 'a', answer: 'A', options: ['yes', 'no'] },
+    b: { id: 'b', answer: 'B', options: ['yes', 'no'] }, c: { id: 'c' }, d: { id: 'd' } };
+  const s = newPractice(Object.keys(map), 'test');
+  s.selectedOpt.a = 'A';
+  s.peeked.b = true;
+  s.revealed.b = false;
+  s.selfCheck.c = 'wrong';
+  s.flagged.c = true;
+  assert.deepEqual(summarizePractice(s, map), {
+    correct: ['a'], wrong: ['c'], pending: ['b', 'd'], flagged: ['c'], viewed: 1,
+    answered: 2, objective: 1, objectiveCorrect: 1,
+  });
+  assert.equal(resultFor(newPractice(['a'], '重做'), map.a), 'unanswered');
+});
+
+test('resume keeps original order, cursor, answer state and weighted paper across all subjects', () => {
+  for (const subject of registry) {
+    const bank = banks[subject.id];
+    const ids = Array.from(bank.questions.slice(0, 6), q => q.id).reverse();
+    const session = newPractice(ids, '续练', { minutes: 120, points: Object.fromEntries(ids.map(id => [id, 2])) });
+    Object.assign(session, { idx: 2, paused: true, seconds: 4010 });
+    session.flagged[ids[0]] = true;
+    for (const id of ids) {
+      const q = bank.questions.find(q => q.id === id);
+      const key = answerKey(q);
+      if (key) session.selectedOpt[id] = key;
+      else session.selfCheck[id] = 'correct';
+      session.revealed[id] = true;
+    }
+    const exported = JSON.stringify({ bySubject: { [subject.id]: { practice: session } } });
+    const imported = importBackup(exported, {}, subject, bank);
+    assert.deepEqual(imported.bySubject[subject.id].practice, session);
+    const shorter = restorePractice(session, { questions: bank.questions.filter(q => q.id !== ids[2]) });
+    assert.equal(shorter.ids[shorter.idx], ids[3]);
+    assert.equal(shorter.paper, null);
+    assert.ok(!Object.hasOwn(shorter.revealed, ids[2]));
+    assert.equal(restorePractice(session, { questions: [] }), null);
+  }
+});
+
+test('review calendar advances only when due, preserves notes, and resets after a miss', () => {
+  const state = { attempted: {}, wrong: { q: { note: '先画图', tag: '计算粗心' } } };
+  const entry = state.wrong.q;
+  let now = new Date(2026, 11, 30, 23, 54).getTime();
+  assert.equal(dueForReview(entry, now), true);
+  for (const days of [1, 3, 7, 14, 14]) {
+    recordAttempt(state, 'q', true, now);
+    const expected = new Date(now);
+    expected.setDate(expected.getDate() + days);
+    expected.setHours(0, 0, 0, 0);
+    assert.equal(entry.dueAt, expected.getTime());
+    assert.equal(dueForReview(entry, entry.dueAt - 1), false);
+    recordAttempt(state, 'q', true, now + 1000);
+    assert.equal(entry.dueAt, expected.getTime());
+    now = entry.dueAt;
+    assert.equal(dueForReview(entry, now), true);
+  }
+  recordAttempt(state, 'q', false, now);
+  assert.equal(entry.streak, 0);
+  assert.equal(entry.note, '先画图');
+  assert.equal(entry.tag, '计算粗心');
+  assert.deepEqual(dueQuestionIds([{ id: 'q' }, { id: 'new' }], state.wrong, now), ['q']);
+  recordAttempt(state, 'new', true, now);
+  assert.ok(!state.wrong.new);
+  assert.ok(hasPracticed(state, 'new'));
+  assert.equal(pickFromPool([{ id: 'new' }, { id: 'fresh' }], 1, 'unseen_first',
+    { ...state, mastered: {} })[0].id, 'fresh');
+});
+
+test('chapter and builder source unions support deselect, all, and old preferences', () => {
+  for (const bank of Object.values(banks)) {
+    const types = [...new Set(bank.questions.map(q => q.sourceCategory))];
+    const source = toggleSource(types[0], types[1]);
+    assert.deepEqual(source, types.slice(0, 2));
+    assert.equal(toggleSource(source, 'all'), 'all');
+    assert.equal(toggleSource(toggleSource(source, types[1]), types[0]), 'all');
+    for (const chapter of bank.chapters) {
+      const ui = { activeChapterId: chapter.id, chSearch: '', chType: 'all', chSourceCat: source,
+        chAnsSrc: 'all', chCalcLoad: 'all', chDiff: 'all', chStatus: 'all' };
+      const filtered = filterChapterQuestions(bank.questions, ui, { mastered: {}, wrong: {} });
+      const expected = bank.questions.filter(q => q.chapterId === chapter.id && source.includes(q.sourceCategory));
+      assert.deepEqual(filtered, expected);
+    }
+  }
+});
+
+test('wrong practice applies the entire filter, including notes, due time, tag and scoring category', () => {
+  const bank = [{ id: 'a', chapterId: 'one', type: '题', stem: '' }, { id: 'b', chapterId: 'one', type: '题' }];
+  const wrong = { a: { strengthening: 'ABC' }, b: { note: 'abc', dueAt: 200 } };
+  const filters = { chapter: 'one', type: '题', tag: 'untagged', keyword: 'abc', category: '判据', dueOnly: true };
+  const filter = (changes, now = 100) => filterWrongQuestions(bank, wrong, { ...filters, ...changes }, (q, c) => c === '判据', now);
+  assert.deepEqual(filter({}), [bank[0]]);
+  assert.equal(filter({ dueOnly: false }).length, 2);
+  assert.equal(filter({}, 200).length, 2);
+  for (const name of ['chapter', 'type', 'tag', 'keyword', 'category']) assert.deepEqual(filter({ [name]: 'other' }), []);
+});
+
+test('broken localStorage, stale tabs and rejected writes never overwrite earlier progress', () => {
+  let raw = '{', rejected = false;
+  const storage = { getItem: () => raw, setItem(key, value) {
+    if (rejected) throw new Error('no space');
+    raw = value;
+  } };
+  const progress = openProgress(() => storage);
+  assert.equal(progress.error, 'invalid');
+  assert.equal(progress.commit(progress.state), false);
+  assert.equal(raw, '{');
+  const good = { bySubject: { auto_control: { drafts: { Q001: 'draft' } } } };
+  rejected = true;
+  assert.equal(progress.commit(good, true), false);
+  rejected = false;
+  assert.equal(progress.commit(progress.state), false);
+  assert.equal(raw, '{');
+  assert.ok(progress.commit(good, true));
+  const second = openProgress(() => storage);
+  progress.commit({ bySubject: { auto_control: { wrong: {} } } });
+  const latest = raw;
+  assert.equal(second.commit(good), false);
+  assert.equal(second.error, 'conflict');
+  assert.equal(raw, latest);
+  const inaccessible = openProgress(() => { throw new Error('blocked'); });
+  assert.equal(inaccessible.error, 'read');
+  assert.equal(inaccessible.commit(good), false);
+});
+
+test('partial backups keep other subjects; malformed records and lookalike JSON are rejected before replacement', () => {
+  const subject = registry[0], bank = banks[subject.id];
+  const old = { activeSubjectId: subject.id, bySubject: {
+    auto_control: { wrong: { Q001: { note: '旧笔记' } } }, electric_machines: { mastered: { EM001: true } },
+  } };
+  const original = JSON.stringify(old);
+  const result = importBackup('{"bySubject":{"auto_control":{"drafts":{"Q002":"new"}}}}', old, subject, bank);
+  assert.deepEqual(result.bySubject.electric_machines, old.bySubject.electric_machines);
+  assert.equal(result.bySubject.auto_control.drafts.Q002, 'new');
+  for (const bad of [{}, { version: 2 }, { bySubject: {} }, { bySubject: { auto_control: {} } },
+    { wrong: { a: 1 } }, { wrong: { a: { note: [] } } }, { wrong: { a: { streak: -1 } } },
+    { drafts: { x: 42 } }, { mastered: { x: {} } }, { scoringReviews: { q: { passed: false } } },
+    { bySubject: { electric_machines: { wrong: { a: null } } } }, { practice: { ids: [] } },
+    { builderPrefs: { typeCounts: 'all' } }, { builderPrefs: { srcCat: [0] } }]) {
+    assert.throws(() => importBackup(JSON.stringify(bad), old, subject, bank), JSON.stringify(bad));
+  }
+  const legacy = loadAllState({ getItem: key => key === STORAGE_KEY ? null : '{"drafts":{"Q002":"旧草稿"}}' });
+  assert.equal(legacy.bySubject.auto_control.drafts.Q002, '旧草稿');
+  assert.equal(JSON.stringify(old), original);
+});
+
+test('offline KaTeX parses the bank, answer explanations, scoring points and chapter formulas', () => {
+  const katex = createRequire(import.meta.url)('../vendor/katex.min.js');
+  let count = 0;
+  function checkText(id, text) {
+    if (Array.isArray(text)) return text.forEach(item => checkText(id, item));
+    if (typeof text !== 'string') return;
+    for (const match of text.matchAll(/\$\$([\s\S]+?)\$\$|\$([^$\n]+?)\$|\\\(([\s\S]+?)\\\)|\\\[([\s\S]+?)\\\]/g)) {
+      const formula = match.slice(1).find(Boolean);
+      assert.doesNotThrow(() => katex.renderToString(formula, { strict: false, throwOnError: true }), id);
+      count++;
+    }
+  }
+  for (const bank of Object.values(banks)) {
+    for (const q of bank.questions) {
+      checkText(q.id, [q.stem, q.answer, q.options, q.solution, browser.window.getQuestionScoringPoints(q)]);
+    }
+    for (const ch of bank.chapters) {
+      for (const point of ch.points || []) {
+        checkText(ch.id, [point.coreNotes, point.commonPitfalls, (point.keyFormulas || []).map(x => '$$' + x + '$$')]);
+      }
+    }
+  }
+  assert.ok(count >= 9900, 'unexpected drop in parsed formula count: ' + count);
+});
+
+test('web release checks reject missing tags, invalid JSON and transient failures, then accept a retry', async () => {
+  const original = globalThis.fetch;
+  const query = () => checkUpdate({ isAndroid: false, isDesktop: false, owner: 'test', repo: 'test' });
+  try {
+    globalThis.fetch = async () => ({ ok: true, json: async () => ({ tag_name: 'not-a-version' }) });
+    await assert.rejects(query, /版本号/);
+    globalThis.fetch = async () => ({ ok: true, json: async () => JSON.parse('{') });
+    await assert.rejects(query, /解析/);
+    for (const status of [403, 429, 502]) {
+      globalThis.fetch = async () => ({ ok: false, status });
+      await assert.rejects(query, status === 502 ? /502/ : /限制/);
+    }
+    globalThis.fetch = async () => { throw new TypeError('Failed to fetch'); };
+    await assert.rejects(query, /网络/);
+    globalThis.fetch = async (url, options) => {
+      assert.equal(options.cache, 'no-store');
+      assert.ok(url.endsWith('/test/test/releases/latest'));
+      return { ok: true, json: async () => ({ tag_name: 'v1.9.0', body: '更新说明' }) };
+    };
+    const release = await query();
+    assert.equal(release.latestVersion, '1.9.0');
+    assert.equal(release.notes, '更新说明');
+  } finally {
+    globalThis.fetch = original;
   }
 });

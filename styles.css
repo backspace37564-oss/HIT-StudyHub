@@ -1372,3 +1372,118 @@ kbd {
 @media (prefers-reduced-motion: reduce) {
   .chapter-sidebar { transition: none; }
 }
+
+/* 续练与到期复习 */
+[hidden] { display: none !important; }
+.study-shelf, .storage-warning, .shelf-progress, .shelf-actions, .shelf-review,
+.runner-navigator, .runner-tools, .wrong-filter-actions, .due-switch, .confirm-actions,
+.self-check, .summary-actions, .reveal-bar {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 10px;
+}
+.study-shelf, .storage-warning {
+  margin-bottom: 16px; border: 1px solid var(--oe-paper-line);
+  border-left: 3px solid var(--oe-crimson); background: var(--oe-white);
+  font-family: var(--oe-font-sans); padding: 14px 18px; gap: 16px;
+}
+.storage-warning {
+  background: var(--oe-gold-soft); border-color: var(--oe-gold-line);
+  color: var(--oe-gold-text); font-size: .88rem; font-weight: 700;
+}
+.storage-warning span { flex: 1 1 280px; }
+.shelf-progress { flex: 2 1 430px; min-width: 0; justify-content: space-between; }
+.shelf-copy { min-width: 0; display: grid; gap: 3px; flex: 1 1 230px; }
+.shelf-copy strong { font-size: 1rem; line-height: 1.5; overflow-wrap: anywhere; }
+.shelf-copy > span:last-child { font-size: .78rem; color: var(--oe-muted); }
+.shelf-kicker { color: var(--oe-crimson-dark); font-size: .76rem; font-weight: 800; letter-spacing: .04em; }
+.shelf-review { flex: 1 0 208px; justify-content: space-between; font-size: .9rem; }
+.shelf-progress + .shelf-review { border-left: 1px solid var(--oe-paper-line); padding-left: 18px; }
+.shelf-actions .link-btn { color: var(--oe-muted); }
+.short-qty .type-qty-avail, .builder-plan-summary.short-plan { color: var(--oe-crimson-dark); font-weight: 700; }
+.type-qty-name small { color: var(--oe-muted); font-weight: 500; }
+.qty-btn:disabled, .link-btn:disabled { opacity: .5; cursor: default; text-decoration: none; }
+#wrongReviewHint { max-width: 64ch; }
+.wrong-filter-actions { padding-top: 9px; border-top: 1px solid var(--oe-paper-line); font-size: .83rem; }
+#btnPracticeFilteredWrong { margin-left: auto; }
+.due-switch { font-weight: 700; gap: 6px; cursor: pointer; }
+.due-switch input { width: 16px; height: 16px; accent-color: var(--oe-crimson); }
+.review-time { font-weight: 700; font-size: .8rem; color: var(--oe-gold-text); padding-right: 8px; border-right: 1px solid var(--oe-gold-line); }
+#wrongMatchCount, .runner-tally { font-variant-numeric: tabular-nums; font-weight: 700; }
+.confirm-actions { justify-content: flex-end; margin-top: 15px; }
+#confirmText, #backupDetail { white-space: pre-line; overflow-wrap: anywhere; font-size: .9rem; line-height: 1.75; }
+.backup-preview { padding: 12px; margin-top: 12px; background: var(--oe-paper); }
+#confirmModal { z-index: 1050; }
+
+/* 练习答题卡：题号只表达本轮进展，星标独立于对错。 */
+.runner-left { flex: 1 1 270px; min-width: 0; }
+.runner-left .btn { flex: none; }
+.runner-title { overflow-wrap: anywhere; }
+.runner-right { flex-wrap: wrap; }
+.runner-navigator { justify-content: space-between; margin: 0 0 8px; font-size: .83rem; }
+.runner-tools { gap: 16px; }
+.runner-tools .link-btn { min-height: 28px; }
+.runner-dots { gap: 6px; }
+.dot-btn { position: relative; width: 36px; height: 36px; font-size: .8rem; }
+.dot-btn.correct { background: var(--oe-slate-soft); color: var(--oe-slate); border-color: var(--oe-slate-line); }
+.dot-btn.viewed { background: var(--oe-gold-soft); color: var(--oe-gold-text); border-color: var(--oe-gold-line); }
+.dot-btn::after { content: attr(data-symbol); position: absolute; right: 1px; bottom: 0; font-size: 9px; line-height: 1; }
+.dot-btn.flagged::before { content: '★'; position: absolute; top: 1px; left: 1px; color: var(--oe-gold-text); font-size: 10px; line-height: 1; }
+.dot-btn.current { outline: 2px solid var(--oe-obsidian); outline-offset: 1px; }
+.dot-btn.current.flagged.unanswered::before { color: var(--oe-gold-line); }
+.runner-card:focus, .summary-card:focus { outline: none; }
+.runner-card:focus-visible, .dot-btn:focus-visible, .summary-card:focus-visible {
+  outline: 2px solid var(--oe-crimson); outline-offset: 3px;
+}
+.reveal-bar, .self-check, .summary-actions { justify-content: center; }
+.answer-outcome { font-size: .9rem; font-weight: 700; color: var(--oe-slate); }
+.answer-outcome.wrong { color: var(--oe-crimson-dark); }
+.answer-outcome.viewed { color: var(--oe-gold-text); }
+.self-check { padding: 14px 10px; margin: 16px 0; background: var(--oe-paper); font-size: .86rem; font-weight: 700; }
+#btnRunFlag[aria-pressed="true"], #btnToggleTimer[aria-pressed="true"] {
+  background: var(--oe-gold-soft); border-color: var(--oe-gold-line); color: var(--oe-gold-text);
+}
+[data-self="correct"][aria-pressed="true"] { background: var(--oe-slate); border-color: var(--oe-slate); color: #fff; }
+[data-self="wrong"][aria-pressed="true"] { background: var(--oe-crimson-dark); border-color: var(--oe-crimson-dark); color: #fff; }
+.summary-card h2 { margin: 8px 0 5px; font-size: 1.4rem; overflow-wrap: anywhere; }
+.summary-stats .stat-box:nth-child(2) .stat-val { color: var(--oe-crimson-on-dark); }
+.summary-note { margin: 0 auto 20px; max-width: 56ch; color: var(--oe-dark-muted); font-size: .86rem; line-height: 1.7; }
+
+@media (max-width: 768px) {
+  .study-shelf, .storage-warning { padding: 12px; gap: 12px; margin-bottom: 12px; }
+  .shelf-progress + .shelf-review { border: 0; border-top: 1px solid var(--oe-paper-line); padding: 10px 0 0; }
+  .shelf-review { flex-basis: 100%; }
+  .shelf-actions, .runner-right { width: 100%; justify-content: space-between; }
+  .runner-right { gap: 5px; }
+  .runner-right .btn, .runner-left .btn { padding: 5px 8px; min-height: 36px; }
+  .runner-navigator { gap: 4px; }
+  .runner-tools { gap: 12px; }
+  .runner-tools .link-btn, .shelf-actions .btn, .self-check .btn { min-height: 36px; }
+  .runner-tally { font-size: .77rem; }
+  .reveal-bar { gap: 7px; }
+  .reveal-bar .btn { font-size: .82rem; padding: 9px; min-height: 40px; white-space: normal; }
+  .self-check span { flex-basis: 100%; text-align: center; }
+  .summary-card { padding: 22px 14px; }
+  .summary-card h2 { font-size: 1.15rem; }
+  .summary-stats { gap: 8px; margin: 16px 0; }
+  .summary-card .stat-box { padding: 10px 4px; }
+  .summary-actions .btn { flex: 1 1 140px; }
+  .wrong-filter-actions { gap: 9px; }
+  .filter-row-2 > * { max-width: 100%; }
+  .filter-row-2 .text-input { min-width: min(160px, 100%); }
+  .wrong-filter-actions .btn { flex: 1 1 100%; }
+  #chSourceCatFilter .chip, #builderSrcCatChips .chip { min-height: 34px; }
+}
+@media (max-width: 380px) {
+  .runner-right .timer-pill { padding: 4px 6px; }
+  .runner-right .progress-text { font-size: .78rem; }
+  .runner-right .btn { padding: 5px; }
+  .shelf-actions { gap: 6px; }
+}
+
+.card-status { display: contents; }
+
+.stats-practice {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 10px;
+  padding: 12px; margin-top: 12px; background: var(--oe-paper); font-size: .88rem;
+}
+.stats-practice span { margin-right: auto; }
+.stats-practice b { color: var(--oe-crimson-dark); }

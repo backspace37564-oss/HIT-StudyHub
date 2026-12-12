@@ -12,11 +12,21 @@ from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 from desktop_launcher import WindowControls, make_handler
-from desktop_update import INVENTORY, WebBundles
+from desktop_update import INVENTORY, MAX_WEB_BYTES, WebBundles
+from tools.build_web import UPDATE_LIMIT, check_update_size
 
 
 ROOTS = ["index.html", "bootstrap.html", "app.js", "styles.css", "data"]
 FILES = [*ROOTS[:-1], "data/subjects.js", INVENTORY]
+
+
+class ReleaseSizeTest(unittest.TestCase):
+    def test_release_guard_enforces_legacy_update_limit(self):
+        self.assertLessEqual(UPDATE_LIMIT, MAX_WEB_BYTES)
+        check_update_size("web", UPDATE_LIMIT)
+        for bad in [0, UPDATE_LIMIT + 1]:
+            with self.assertRaises(SystemExit):
+                check_update_size("web", bad)
 
 
 class WindowControlsTest(unittest.TestCase):
@@ -97,6 +107,20 @@ class DesktopUpdateTest(unittest.TestCase):
             return Asset(data)
 
         return open_asset
+
+    def test_stale_manifest_does_not_install_or_report_current(self):
+        old_release = self.remote("1.8.1")
+
+        def mismatched(request, timeout):
+            if request.full_url.endswith("/releases/latest"):
+                return Asset(b"", "https://github.com/backspace37564-oss/HIT-StudyHub/releases/tag/v1.9.0")
+            self.assertTrue(request.full_url.endswith("/download/v1.9.0/babylon-release.json"))
+            return old_release(request, timeout)
+
+        before = self.bundles.version()
+        with self.assertRaisesRegex(ValueError, "不一致"):
+            self.bundles.update(mismatched)
+        self.assertEqual(self.bundles.version(), before)
 
     def test_update_is_atomic_and_previous_bundle_survives(self):
         version, count = self.bundles.update(self.remote())

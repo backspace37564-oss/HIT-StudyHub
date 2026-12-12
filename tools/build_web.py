@@ -15,6 +15,13 @@ VERSION = CONFIG["version"]
 WEB_ROOTS = CONFIG["webRoots"]
 INVENTORY = "data/web-release.json"
 ESBUILD_VERSION = "0.25.12"
+# Compatibility limit in previously shipped desktop and Android updaters.
+UPDATE_LIMIT = 128 * 1024 * 1024
+
+
+def check_update_size(label, size):
+    if not 0 < size <= UPDATE_LIMIT:
+        raise SystemExit(f"{label} is {size} bytes, outside the existing updater limit ({UPDATE_LIMIT})")
 
 
 def web_files():
@@ -66,9 +73,11 @@ def generate(esbuild, check):
             path.write_bytes(content)
     if stale:
         raise SystemExit("Generated files out of date: " + ", ".join(stale))
+    check_update_size("Expanded web files", sum((ROOT / f).stat().st_size for f in files))
 
 
 def verify_apk(path):
+    check_update_size("Android APK", path.stat().st_size)
     with zipfile.ZipFile(path) as apk:
         names = apk.namelist()
         if any("\\" in name for name in names) or len(names) != len(set(names)):
@@ -84,9 +93,14 @@ def release(directory):
     apk = directory / f"{prefix}_Android.apk"
     verify_apk(apk)
     web_zip = directory / f"{prefix}_Web.zip"
+    files = web_files()
+    expanded = sum((ROOT / f).stat().st_size for f in files)
+    check_update_size("Expanded web files", expanded)
     with zipfile.ZipFile(web_zip, "w", zipfile.ZIP_DEFLATED) as package:
-        for name in web_files():
+        for name in files:
             package.write(ROOT / name, name)
+    check_update_size("Web ZIP", web_zip.stat().st_size)
+    print(f"Expanded web files: {expanded} bytes; updater headroom: {UPDATE_LIMIT - expanded} bytes")
     assets = {}
     for key, path in {
         "android": apk,

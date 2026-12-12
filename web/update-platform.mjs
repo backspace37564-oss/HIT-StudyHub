@@ -13,16 +13,36 @@ export async function checkUpdate({ isAndroid, isDesktop, owner, repo }) {
     }
     throw new Error('检查更新超时，请稍后重试。');
   }
-  if (isDesktop) {
-    const response = await fetch('/api/check-update', { cache: 'no-store' });
-    if (!response.ok) throw new Error('无法读取 Windows 发布清单。');
-    return response.json();
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), isDesktop ? 35000 : 12000);
+  const url = isDesktop ? '/api/check-update' : `https://api.github.com/repos/${owner}/${repo}/releases/latest`;
+  try {
+    const response = await fetch(url, {
+      signal: controller.signal, cache: 'no-store',
+      headers: { Accept: isDesktop ? 'application/json' : 'application/vnd.github+json' },
+    });
+    if (!isDesktop && [403, 429].includes(response.status)) {
+      throw new Error('GitHub 暂时限制了版本查询，请稍后重试。');
+    }
+    if (!response.ok) {
+      const label = isDesktop ? 'Windows 发布清单' : 'GitHub 版本信息';
+      throw new Error(`暂时无法读取${label}（HTTP ${response.status}），请检查网络后重试。`);
+    }
+    const data = await response.json();
+    const version = isDesktop ? data.latestVersion : data.tag_name;
+    if (typeof version !== 'string' || !/^v?\d{1,6}\.\d{1,6}\.\d{1,6}$/i.test(version)) {
+      throw new Error('发布信息缺少有效版本号，请稍后重试。');
+    }
+    return { latestVersion: version.replace(/^v/i, ''), currentVersion: isDesktop ? data.currentVersion : undefined,
+      notes: isDesktop ? data.notes || '' : data.body || '' };
+  } catch (error) {
+    if (controller.signal.aborted) throw new Error('检查更新超时，请稍后重试。');
+    if (error instanceof SyntaxError) throw new Error('无法解析发布信息，请稍后重试。');
+    if (error instanceof TypeError) throw new Error('未能连接更新服务，请检查网络后重试。');
+    throw error;
+  } finally {
+    clearTimeout(timeout);
   }
-  const url = `https://api.github.com/repos/${owner}/${repo}/releases/latest`;
-  const response = await fetch(url, { headers: { Accept: 'application/vnd.github+json' } });
-  if (!response.ok) throw new Error('无法读取 GitHub 版本信息。');
-  const release = await response.json();
-  return { latestVersion: (release.tag_name || '').replace(/^v/i, ''), notes: release.body || '' };
 }
 
 export async function applyUpdate({ isAndroid, isDesktop }, onStatus) {

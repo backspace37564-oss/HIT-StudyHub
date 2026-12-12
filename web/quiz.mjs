@@ -10,12 +10,24 @@ export function selectedSourceCategories(prefs) {
   return typeof value === 'string' && value && value !== 'all' ? [value] : [];
 }
 
+export function toggleSource(value, category) {
+  if (category === 'all') return 'all';
+  const selected = new Set(selectedSourceCategories({ srcCat: value }));
+  if (selected.has(category)) selected.delete(category);
+  else selected.add(category);
+  return selected.size ? [...selected] : 'all';
+}
+
+export function hasPracticed(state, id) {
+  return Boolean(state.attempted?.[id] || state.scoringReviews?.[id] || state.mastered[id] || state.wrong[id]);
+}
+
 export function getEligiblePoolForType(questions, prefs, state, typeName) {
   const selChSet = new Set(prefs.selChapters);
+  const sourceCategories = selectedSourceCategories(prefs);
   return questions.filter(q => {
     if (q.type !== typeName) return false;
     if (!selChSet.has(q.chapterId)) return false;
-    const sourceCategories = selectedSourceCategories(prefs);
     if (sourceCategories.length && !sourceCategories.includes(q.sourceCategory || '本科真题')) return false;
     if (prefs.ansSrc !== 'all' && (q.answerSourceType || 'original') !== prefs.ansSrc) return false;
     if (prefs.diff !== 'all' && String(q.difficulty) !== prefs.diff) return false;
@@ -40,8 +52,8 @@ export function pickFromPool(pool, count, poolMode, state) {
   if (!count || !pool.length) return [];
   let ordered;
   if (poolMode === 'unseen_first') {
-    const unseen = shuffle(pool.filter(q => !state.mastered[q.id] && !state.wrong[q.id]));
-    const seen = shuffle(pool.filter(q => state.mastered[q.id] || state.wrong[q.id]));
+    const unseen = shuffle(pool.filter(q => !hasPracticed(state, q.id)));
+    const seen = shuffle(pool.filter(q => hasPracticed(state, q.id)));
     ordered = [...unseen, ...seen];
   } else {
     ordered = shuffle(pool);
@@ -62,19 +74,20 @@ export function matchesKnowledgePoint(q, name, guide) {
 
 export function filterChapterQuestions(questions, ui, state, guide) {
   const kw = ui.chSearch.trim().toLowerCase();
+  const sources = selectedSourceCategories({ srcCat: ui.chSourceCat });
   return questions.filter(q => {
     if (q.chapterId !== ui.activeChapterId) return false;
     if (ui.activeKp && !matchesKnowledgePoint(q, ui.activeKp, guide)) return false;
     if (ui.chType !== 'all' && q.type !== ui.chType) return false;
-    if (ui.chSourceCat !== 'all' && (q.sourceCategory || '本科真题') !== ui.chSourceCat) return false;
+    if (sources.length && !sources.includes(q.sourceCategory || '本科真题')) return false;
     if (ui.chAnsSrc !== 'all' && (q.answerSourceType || 'original') !== ui.chAnsSrc) return false;
     if (ui.chCalcLoad !== 'all' && q.calcLoad !== ui.chCalcLoad) return false;
     if (ui.chDiff !== 'all' && String(q.difficulty) !== ui.chDiff) return false;
-    if (ui.chStatus === 'unseen' && (state.mastered[q.id] || state.wrong[q.id])) return false;
+    if (ui.chStatus === 'unseen' && hasPracticed(state, q.id)) return false;
     if (ui.chStatus === 'mastered' && !state.mastered[q.id]) return false;
     if (ui.chStatus === 'wrong' && !state.wrong[q.id]) return false;
     if (kw) {
-      const hay = `${q.stem} ${(q.knowledgePoints || []).join(' ')} ${q.source} ${q.type} ${q.answerSourceLabel || ''}`.toLowerCase();
+      const hay = `${q.id} ${q.stem} ${(q.knowledgePoints || []).join(' ')} ${q.source} ${q.type} ${q.answerSourceLabel || ''}`.toLowerCase();
       if (!hay.includes(kw)) return false;
     }
     return true;

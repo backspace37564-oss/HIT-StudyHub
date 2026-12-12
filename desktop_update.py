@@ -48,6 +48,8 @@ def latest_release(open_https):
     release = json.loads(payload)
     version = release["version"]
     version_key(version)
+    if tag != f"v{version}":
+        raise ValueError("最新版本标签与发布清单不一致，请稍后重试")
     asset = release["assets"]["windowsWeb"]
     if (asset["name"] != f"Babylon_v{version}_Web.zip"
             or type(asset["size"]) is not int or not 0 < asset["size"] <= MAX_WEB_BYTES
