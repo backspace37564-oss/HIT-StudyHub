@@ -13,7 +13,7 @@
 进入「章节考纲」，点「电机学速通」里的「七章总览」。也可以[直接打开讲义](https://backspace37564-oss.github.io/HIT-StudyHub/assets/emstudy/index.html)，或阅读[通读版](https://backspace37564-oss.github.io/HIT-StudyHub/assets/emstudy/plain.html)。选中电机学后，每章都有「本章视频」「先练」和「保存 PDF」。
 
 - 七章包含基础理论、变压器、直流电机、交流绕组、感应电机、同步电机、特种电机。题库把变压器拆成两章，显示的占比为两章合计。卷面占比和得分难度仅供复习取舍，实际以课程要求为准。
-- 视频按主线和选看排列。点「打开 B 站」后才跳转，页面标明分集和起止时间。外部应用若没有定位到起点，可照提示手动调整。视频需要联网。
+- 视频按主线和选看排列。点视频按钮才会跳转。电脑打开 B 站网页，手机和平板优先打开 B 站 App。未安装或系统限制跳转时可使用网页。页面标明分集和起止时间。外部应用若没有定位到起点，可照提示手动调整。视频需要联网。
 - 看完一章，先用「只看题目」做题，再展开讲解或答案。卡住时可按题号回看。通读版可直接滚动，窄屏长公式可左右滑动。讲义跟随系统深浅色，阅读位置仅保存在当前设备和浏览器。
 - Android 和 Windows 安装包内含讲义、题图及 161 页 PDF。网页和 PWA 首次使用需要联网。缓存成功后可离线阅读，出发前可点「保存 PDF」留一份本地副本。[下载 PDF](https://backspace37564-oss.github.io/HIT-StudyHub/assets/course-library/em-161.pdf)
 
@@ -121,11 +121,11 @@ npm install --no-save --no-package-lock jsdom@26.1.0
 node --test tools/ui.test.mjs tools/study.test.cjs
 ```
 
-将同版本 Windows 安装包、免安装版与签名 APK 放在同一目录。以 `dist/v1.9.3` 为例，生成更新包并在临时目录模拟一次 Windows 离线升级和重复检查。
+将同版本 Windows 安装包、免安装版与签名 APK 放在同一目录。以 `dist/v1.9.4` 为例，生成更新包并在临时目录模拟一次 Windows 离线升级和重复检查。
 
 ```powershell
-python tools/build_web.py --release dist/v1.9.3
-python tools/verify_release.py dist/v1.9.3
+python tools/build_web.py --release dist/v1.9.4
+python tools/verify_release.py dist/v1.9.4
 ```
 
 构建会检查 APK、Web 压缩包及其解压后的资源是否分别满足 128 MiB 的更新限制。校验脚本会核对发布清单、文件哈希和三个平台的共享资源。GitHub Release 使用与清单一致的版本标签，上传全部五个文件并校验后再公开。

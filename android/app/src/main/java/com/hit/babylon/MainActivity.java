@@ -290,8 +290,8 @@ public final class MainActivity extends Activity {
                     if (request.isForMainFrame() && "https".equalsIgnoreCase(uri.getScheme())
                             && "www.bilibili.com".equalsIgnoreCase(uri.getHost())
                             && uri.getUserInfo() == null && (uri.getPort() == -1 || uri.getPort() == 443)
-                            && uri.getPath() != null && uri.getPath().startsWith("/video/")) {
-                        openExternally(uri);
+                            && uri.getEncodedPath() != null && uri.getEncodedPath().matches("/video/BV[A-Za-z0-9]{10}/?")) {
+                        openStudyVideo(uri);
                     }
                     return true;
                 }
@@ -411,6 +411,20 @@ public final class MainActivity extends Activity {
         }
     }
 
+    private void openStudyVideo(Uri uri) {
+        // Keep the original BV, episode and start time for every handler.
+        for (String app : new String[]{"tv.danmaku.bili", "tv.danmaku.bilibilihd", "com.bilibili.app.in"}) {
+            try {
+                startActivity(new Intent(Intent.ACTION_VIEW, uri)
+                        .addCategory(Intent.CATEGORY_BROWSABLE).setPackage(app));
+                return;
+            } catch (ActivityNotFoundException | SecurityException unavailable) {
+                // No package enumeration or extra permissions needed.
+            }
+        }
+        openExternally(uri);
+    }
+
     private void openExternally(Uri uri) {
         String scheme = uri.getScheme();
         if (!"http".equalsIgnoreCase(scheme)
@@ -424,7 +438,7 @@ public final class MainActivity extends Activity {
         intent.addCategory(Intent.CATEGORY_BROWSABLE);
         try {
             startActivity(intent);
-        } catch (ActivityNotFoundException error) {
+        } catch (ActivityNotFoundException | SecurityException error) {
             showMessage("没有可打开此链接的应用");
         }
     }

@@ -84,10 +84,8 @@ export function bindElectricStudy(panel, android) {
         return;
       }
       const link = new URL(anchor.href);
-      if (link.origin === 'https://www.bilibili.com') {
-        anchor.target = '_blank';
-        anchor.rel = 'noopener noreferrer';
-      } else if (allowed(link)) {
+      // External links keep the device-specific target chosen inside the reader.
+      if (allowed(link)) {
         // A single host history entry covers all internal reading and anchor changes.
         event.preventDefault();
         frame.contentWindow.location.replace(link.href);

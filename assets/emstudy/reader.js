@@ -243,7 +243,7 @@ function showLesson(k,n,skip=false){
  const next=inMain&&n+1<d.mainLen?button('下一段 →','next','s-main'):readBtn('去练 '+d.first.toUpperCase(),d.first,'s-main','quiz');
  const out=readBtn('去读本章',d.firstId,'s-lt');
  const actions='<div class="s-flex s-act"><div class="s-pair">'+prev+next+'</div>'+out+'</div>';
- const more='<div class="s-go"><span>点「打开 B 站」才会跳转。若没有定位，请按上面的分集和起点拖动。返回后可继续下一段或做题。</span>' + '</div>'+
+ const more='<div class="s-go"><span>点击上方按钮才会跳转。<a id="padWeb" hidden target="_blank" rel="noopener noreferrer">打不开？用网页版</a> 若没有定位，请按上面的分集和起点拖动。返回后可继续下一段或做题。</span>' + '</div>'+
  (k==='T'&&n===1?'<div class="s-area">'+button(skip?'从 P5 开头看':'略过三相波形，跳到 P5 36:23',skip?'noskip':'skip','s-lt')+'</div>':'');
  const test='<div class="s-focus"><div class="s-card"><h3>'+(d.share?'先拿':'按需')+' · '+en(d.focus)+'</h3><p>'+en(d.easy)+'</p>'+readBtn('闭卷练 '+d.first.toUpperCase(),d.first,'s-lt','quiz')+'</div>'+
  '<div class="s-card"><h3>易错 · '+en(d.trap)+'</h3><p>'+en(d.care)+'</p>'+readBtn('看例题 '+d.second.toUpperCase(),d.second,'s-lt')+'</div></div>';
@@ -259,6 +259,7 @@ function showLesson(k,n,skip=false){
  const sidebar='<div class="s-card s-playlist"><h2>'+en(d.name)+'</h2><div class="s-meta"><b>'+badge+'</b><span>原速约 '+en(d.duration)+'</span></div>'+navlist+
  readBtn('本章连续详解',d.firstId,'s-read')+backup+syllabus+jumpNext+'</div>';
  surface('video',nav+'<div class="s-wrap s-pad s-stem"><div>'+info+head+cinema+hint+actions+more+test+scope+'</div>'+sidebar+'</div>');
+ window.prepareStudyVideo?.($('padBili'));
  try{history.replaceState(null,'','#'+k+'-'+(n+1)+(skip?'-2183':''))}catch{}
  document.title=o.stopHint+' · '+o.name+' · 电机学';
  $('padPick').onchange=e=>{ fromQuestion='';showLesson(e.target.value) };

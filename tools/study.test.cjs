@@ -6,7 +6,7 @@ const fs = require('node:fs');
 const { JSDOM, VirtualConsole } = require('jsdom');
 const folder = path.resolve(__dirname, '../assets/emstudy');
 const read = name => fs.readFileSync(path.join(folder, name), 'utf8');
-const source = read('index.html').replace(/<script src="(reader|zoom)\.js"><\/script>/g,
+const source = read('index.html').replace(/<script src="(open-video|reader|zoom)\.js"><\/script>/g,
   (_, name) => '<script>' + read(name + '.js') + '</script>');
 const errors=[],stats={};
 function open(hash='',isFile=true,mem={}){
@@ -125,4 +125,53 @@ test('seven chapters, every video link, score estimates, all exercises and resum
   assert.deepEqual(errors, []);
   assert.equal(stats.topicReturns, 62);
   assert.equal(stats.clips, 65);
+});
+
+test('device routing preserves all 128 static video links and the P5 timestamp', async () => {
+  const variants = [
+    ['Windows NT 10.0', 'Win32', 10, 'desktop'],
+    ['Macintosh', 'MacIntel', 0, 'desktop'],
+    ['iPhone', 'iPhone', 5, 'apple'],
+    ['Macintosh', 'MacIntel', 5, 'apple'],
+    ['Android 16; iQOO', 'Linux armv8l', 5, 'intent'],
+    ['Android 15; SM-X820', 'Linux armv8l', 10, 'intent'],
+    ['X11; Linux x86_64', 'Linux armv8l', 10, 'intent'],
+    ['Android 15; SM-X820 BabylonAndroid/1.9', 'Linux armv8l', 10, 'native']
+  ];
+  const plain = read('plain.html');
+  const videos = plain.match(/<a [^>]*href="https:\/\/www\.bilibili\.com\/video\/[^"]+"[^>]*>/g);
+  assert.equal(videos.length,128);
+  assert.ok(plain.includes('<script src="open-video.js"></script>'));
+  function setDevice(w,ua,platform,touch){
+    for(const [key,value] of Object.entries({userAgent:ua,platform,maxTouchPoints:touch}))
+      Object.defineProperty(w.navigator,key,{value,configurable:true});
+  }
+  function verify(a,web,mode){
+    if(mode==='intent'){
+      assert.equal(a.href,web.replace('https:', 'intent:') +
+        '#Intent;scheme=https;package=tv.danmaku.bili;S.browser_fallback_url='+encodeURIComponent(web)+';end');
+    }else assert.equal(a.href,web);
+    assert.equal(a.target,mode==='native'?'':mode==='desktop'?'_blank':'_top');
+  }
+  for(const [ua,platform,touch,mode] of variants){
+    const w=new JSDOM(videos.join('</a>')+'</a>',{runScripts:'outside-only'}).window;
+    const links=[...w.document.links], original=links.map(a=>a.href);
+    setDevice(w,ua,platform,touch);
+    w.eval(read('open-video.js'));
+    links.forEach((a,i)=>verify(a,original[i],mode));
+    assert.equal(w.location.href,'about:blank');
+    w.close();
+  }
+  const x=open('#T-2-2183');
+  const web=x.el('padBili').href;
+  setDevice(x.w,...variants[5].slice(0,3));
+  x.w.eval(read('open-video.js'));
+  verify(x.el('padBili'),web,'intent');
+  assert.equal(x.el('padWeb').href,web);
+  assert.equal(x.el('padWeb').hidden,false);
+  x.testClick('[data-do="noskip"]');
+  verify(x.el('padBili'),x.el('padWeb').href,'intent');
+  assert.notEqual(x.el('padWeb').href,web);
+  assert.equal(x.d.querySelectorAll('iframe').length,0);
+  await settle();x.w.close();
 });
