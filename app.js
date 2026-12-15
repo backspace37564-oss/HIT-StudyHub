@@ -1,5 +1,141 @@
 // Generated from web/main.mjs by tools/build_web.py
 (() => {
+  // web/electric-study.mjs
+  var readerHome = "assets/emstudy/index.html";
+  var filename = "电机学_平板版_分值与视频详解.pdf";
+  var pdfUrl = "assets/course-library/em-161.pdf?title=" + encodeURIComponent(filename);
+  var chapters = {
+    ch1: ["T-1", "t06", "变压器原理", "两章合计约 25%", "中等"],
+    ch2: ["T-2", "t10", "变压器运行", "两章合计约 25%", "中等"],
+    ch3: ["D-1", "d03", "直流电机", "约 25%", "中等"],
+    ch4: ["W-1", "a01", "交流绕组", "约 10%", "较易"],
+    ch5: ["I-1", "i01", "感应电机", "约 25%", "偏难"],
+    ch6: ["S-1", "s05", "同步电机", "约 15%", "偏难"],
+    ch7: ["K-1", "x02", "特种电机", "暂不单列", "较易"]
+  };
+  function renderElectricStudy(panel, android, subject, chapterId) {
+    if (!panel) return;
+    const electric = subject === "electric_machines";
+    const [part, exercise, title, share, level] = chapters[chapterId] || chapters.ch1;
+    panel.hidden = false;
+    panel.classList.toggle("em-active", electric);
+    const hint = electric ? title + " · 卷面预估" + share + " · 得分" + level : "七章视频、例题详解与闭卷练习";
+    panel.innerHTML = `<div class="em-intro"><b>电机学速通</b><span>${hint}</span></div>
+    <div class="em-entry-actions">
+      <a class="em-start" id="emOpen" href="${readerHome}">七章总览</a>
+      ${electric ? `<a id="emVideo" href="${readerHome}#${part}">本章视频</a>
+        <a id="emQuestion" href="${readerHome}#quiz-${exercise}">先练 ${exercise.toUpperCase()}</a>
+        <a id="emExport" href="${pdfUrl}" ${android ? "" : 'download="' + filename + '"'}>保存 PDF</a>` : ""}
+    </div>`;
+  }
+  function bindElectricStudy(panel, android) {
+    if (!panel || android) return;
+    let frame, layer, previousFocus, historyEntry = false;
+    const readerPath = new URL(readerHome, location.href);
+    const plainPath = new URL("plain.html", readerPath);
+    const allowed = (url) => url.origin === readerPath.origin && [readerPath.pathname, plainPath.pathname].includes(url.pathname);
+    const body = document.body;
+    const host = document.querySelector(".main-container");
+    const topbar = document.querySelector(".topbar");
+    const locked = [];
+    function updateInset() {
+      if (!layer) return;
+      const height = body.classList.contains("native-window") ? topbar?.getBoundingClientRect().bottom : 0;
+      layer.style.top = Math.max(0, height || 0) + "px";
+    }
+    function dismiss(back = true) {
+      if (!layer) return;
+      window.removeEventListener("resize", updateInset);
+      window.removeEventListener("pywebviewready", updateInset);
+      layer.remove();
+      layer = frame = null;
+      body.classList.remove("em-reading");
+      while (locked.length) locked.pop().removeAttribute("inert");
+      previousFocus?.focus({ preventScroll: true });
+      previousFocus = null;
+      if (back && historyEntry && history.state?.babylonStudy) history.back();
+      historyEntry = false;
+    }
+    function onKey(event) {
+      if (!frame || event.key !== "Escape" || event.defaultPrevented) return;
+      event.preventDefault();
+      event.stopPropagation();
+      if (!frame.contentWindow?.babylonReaderBack?.()) dismiss();
+    }
+    function frameReady() {
+      const child = frame?.contentDocument;
+      const exit = child?.getElementById("bbReturn");
+      if (!exit || !allowed(new URL(child.URL))) return;
+      layer.querySelector(".em-load").hidden = true;
+      const save = child.getElementById("bbExport");
+      if (save) save.download = filename;
+      child.addEventListener("keydown", onKey);
+      child.addEventListener("click", (event) => {
+        const anchor = event.target.closest?.("a[href]");
+        if (!anchor || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        if (anchor === exit) {
+          event.preventDefault();
+          dismiss();
+          return;
+        }
+        const link = new URL(anchor.href);
+        if (link.origin === "https://www.bilibili.com") {
+          anchor.target = "_blank";
+          anchor.rel = "noopener noreferrer";
+        } else if (allowed(link)) {
+          event.preventDefault();
+          frame.contentWindow.location.replace(link.href);
+        }
+      });
+      frame.focus({ preventScroll: true });
+    }
+    function open(anchor) {
+      if (layer) return;
+      previousFocus = anchor;
+      layer = document.createElement("div");
+      layer.className = "em-reader";
+      layer.setAttribute("role", "dialog");
+      layer.setAttribute("aria-modal", "true");
+      layer.setAttribute("aria-label", "电机学速通");
+      layer.innerHTML = `<div class="em-load"><button type="button">返回题库</button>
+      <a target="_blank" rel="noopener" href="${anchor.href}">单独打开讲义</a>
+      <a href="${pdfUrl}" download="${filename}">保存 PDF</a></div>`;
+      layer.querySelector("button").addEventListener("click", () => dismiss());
+      frame = document.createElement("iframe");
+      frame.title = "电机学速通 · 七章视频与练习";
+      frame.referrerPolicy = "no-referrer";
+      frame.addEventListener("load", frameReady);
+      frame.src = anchor.href;
+      layer.append(frame);
+      body.classList.add("em-reading");
+      for (const el of [host, ...topbar.querySelectorAll(".subject-switcher-btn, nav, .topbar-actions")]) {
+        if (el && !el.hasAttribute("inert")) {
+          el.setAttribute("inert", "");
+          locked.push(el);
+        }
+      }
+      try {
+        history.pushState({ babylonStudy: true }, "", location.href);
+        historyEntry = true;
+      } catch {
+        historyEntry = false;
+      }
+      updateInset();
+      body.append(layer);
+      window.addEventListener("resize", updateInset);
+      window.addEventListener("pywebviewready", updateInset);
+      layer.querySelector("button").focus({ preventScroll: true });
+    }
+    panel.addEventListener("click", (event) => {
+      const anchor = event.target.closest?.("a[href]");
+      if (!anchor || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !allowed(new URL(anchor.href))) return;
+      event.preventDefault();
+      open(anchor);
+    });
+    document.addEventListener("keydown", onKey, true);
+    window.addEventListener("popstate", () => dismiss(false));
+  }
+
   // web/chapter-view.mjs
   function escHtml(str) {
     return String(str ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -479,11 +615,11 @@
   }
 
   // web/mock-exams.mjs
-  var section = (type, scores, chapters = [], types = [type]) => ({
+  var section = (type, scores, chapters2 = [], types = [type]) => ({
     type,
     types,
     scores,
-    chapters
+    chapters: chapters2
   });
   var emLong = ["计算分析题", "作图与设计题"];
   var psAnalysis = ["简答题", "作图与设计题"];
@@ -946,7 +1082,7 @@
     const APP_CONFIG = window.APP_CONFIG || {
       appName: "巴比伦",
       appSubtitle: "BABYLON // ARCHIVE",
-      version: "1.9.1",
+      version: "1.9.3",
       githubOwner: "backspace37564-oss",
       githubRepo: "HIT-StudyHub",
       author: "backspace37564-oss"
@@ -1274,6 +1410,7 @@
     `;
     }
     function renderChapterView() {
+      renderElectricStudy(document.getElementById("emStudyEntry"), isAndroidApp, activeSubject.id, ui.activeChapterId);
       renderChapterHeader();
       const ch = CHAPTER_MAP[ui.activeChapterId];
       if (!ch) return;
@@ -2265,11 +2402,11 @@
       return total;
     }
     function renderScoringAnalysis() {
-      const chapters = document.getElementById("wrongChapterFilter").value;
+      const chapters2 = document.getElementById("wrongChapterFilter").value;
       const type = document.getElementById("wrongTypeFilter").value;
       const counts = Object.fromEntries((window.SCORING_CATEGORIES || []).map((category) => [category, { total: 0, missed: 0 }]));
       for (const q of BANK.questions) {
-        if (!state.scoringReviews[q.id] || chapters !== "all" && q.chapterId !== chapters || type !== "all" && q.type !== type) continue;
+        if (!state.scoringReviews[q.id] || chapters2 !== "all" && q.chapterId !== chapters2 || type !== "all" && q.type !== type) continue;
         for (const point of scoringPoints(q)) {
           if (!point.assessed || !counts[point.category]) continue;
           const count = counts[point.category];
@@ -2994,6 +3131,7 @@
       updateWrongBadge();
       initWrongFilters();
       initEvents();
+      bindElectricStudy(document.getElementById("emStudyEntry"), isAndroidApp);
       renderChapterView();
       renderBuilderPanel();
       refreshShelf();

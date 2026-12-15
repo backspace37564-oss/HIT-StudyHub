@@ -1,0 +1,128 @@
+// In-memory DOM tests only. Load the packaged local scripts, never a video or remote script.
+const assert = require('node:assert/strict');
+const test = require('node:test');
+const path = require('node:path');
+const fs = require('node:fs');
+const { JSDOM, VirtualConsole } = require('jsdom');
+const folder = path.resolve(__dirname, '../assets/emstudy');
+const read = name => fs.readFileSync(path.join(folder, name), 'utf8');
+const source = read('index.html').replace(/<script src="(reader|zoom)\.js"><\/script>/g,
+  (_, name) => '<script>' + read(name + '.js') + '</script>');
+const errors=[],stats={};
+function open(hash='',isFile=true,mem={}){
+ const v=new VirtualConsole();
+ v.on('jsdomError',e=>errors.push(e.message.slice(0,157)));
+ v.on('error',e=>errors.push(String(e).slice(0,150)));
+ // 不启用外部资源。DOM 测试只构造链接，绝不发起播放。
+ const setup={url:'https://example.org/HIT-StudyHub/assets/emstudy/index.html'+hash,runScripts:'dangerously',virtualConsole:v,beforeParse(w){
+  w.scrollTo=()=>{};w.scrollBy=()=>{};w.HTMLElement.prototype.scrollIntoView=function(){this.dataset.scrolled='1'};
+  w.matchMedia=q=>({media:q,matches:false,addEventListener(){},removeEventListener(){},addListener(){},removeListener(){}});
+  w.CSS={escape:s=>s.replace(/[^a-z0-9_-]/gi,x=>'\\'+x)};
+  for(const [k,m]of Object.entries(mem))w.localStorage.setItem(k,m);
+ }};
+ const w=new JSDOM(source,setup).window, d=w.document, s=q=>d.querySelector(q), all=q=>[...d.querySelectorAll(q)], el=id=>d.getElementById(id),hub=el('padHub'),data=JSON.parse(el('padData').textContent);
+ const testClick=q=>{const b=typeof q==='string'?s(q):q;assert.ok(b,'missing '+q);b.click();if(errors.length)throw Error(JSON.stringify(errors.slice(0,4)))};
+ if(errors.length)throw Error(JSON.stringify(errors.slice(0,4)));
+ return {w,d,s,el,hub,all,data,testClick};
+}
+const sig=q=>Object.fromEntries([...q.entries()]);
+const settle=()=>new Promise(r=>setImmediate(r));
+async function testRun(){
+ const {w,d,s,el,hub,all,data,testClick:click}=open();
+ assert.ok(!hub.hidden);assert.equal(all('iframe').length,0);
+ assert.equal(all('.s-grid[data-subject]').length,7);assert.ok(el('layout').hasAttribute('inert'));
+ const known={F:['0','较易','b02'],T:['25','中等','t06'],D:['25','中等','d03'],W:['10','较易','a01'],I:['25','偏难','i01'],S:['15','偏难','s05'],K:['0','较易','x02']};
+ const check=(key,i,skip=false)=>{
+  const u=data.items[key],o=u.clips[i];assert.ok(!hub.hidden);
+  assert.equal(el('padClipName').textContent,o.name);
+  assert.equal(el('padPick').value,key);
+  assert.equal(el('padStop').textContent,o.end===o.len?'看到完':'看到 '+[Math.floor(o.end/60),o.end%60].map(i=>String(i).padStart(2,'0')).join(':')+' 停');
+  assert.equal(!!el('padCue'),o.end!==o.len);
+  assert.equal(all('iframe').length,0);
+  const url=new URL(el('padBili').href);
+  assert.equal(url.hostname,'www.bilibili.com');assert.equal(url.protocol,'https:');
+  assert.ok(url.pathname.includes(o.bvid));assert.equal(+url.searchParams.get('p'),o.p);
+  assert.equal(+url.searchParams.get('t'),skip?2183:o.start);
+  assert.equal(el('padBili').href,skip?data.skip:o.link);
+  assert.equal(el('padBili').target,'_blank');
+  assert.ok(s('#bbExport').getAttribute('href').includes('em-161.pdf'));
+  assert.ok(s('#bbSimple').href.endsWith('emstudy/plain.html'));
+  assert.equal(s('#padHub [aria-current="step"]').dataset.ix,String(i));
+  assert.ok(s('.s-meta').textContent.includes(u.level));
+  assert.ok(s('.s-meta').textContent.includes(u.estimate)||u.share===0);
+  assert.equal(all('#padMainList button').length,u.mainLen);
+  assert.equal(all('#padExtra button').length,u.clips.length-u.mainLen);
+ };
+ const homeVideo=(k)=>'.s-grid[data-subject="'+k+'"] .s-watch';
+ const go=(i)=>'#padHub [data-do="video"][data-ix="'+i+'"]';
+ let total=0,entries=0,main=0,over=0;
+ for(const key of data.order){
+  const o=data.items[key],row=s('[data-subject="'+key+'"]'),[percentage,level,id]=known[key];
+  assert.ok(row.textContent.includes(level)&&row.textContent.includes(o.name));
+  assert.equal(o.first,id);assert.equal(String(o.share),percentage);
+  if(o.share)assert.ok(row.textContent.includes(percentage+'%'));
+  else assert.ok(row.textContent.includes('暂不单列'));
+  click(homeVideo(key));check(key,0);
+  for(let j=0;j<o.mainLen-1;j++){click('#padHub [data-do="next"]');check(key,j+1)}
+  for(let j=0;j<o.clips.length;j++){
+   click(go(j));check(key,j);total++;if(o.share&&j<o.mainLen)main++;if(o.clips[j].end===o.clips[j].len)over++;
+  }
+  click('#padHub [data-do="backmain"]');check(key,0);
+  for(let t=0;t<o.syllabus.length;t++){
+   const node=all('#padUnits button')[t];assert.ok(node.textContent.includes(o.syllabus[t].title));click(node);check(key,o.syllabus[t].entry-1);entries++;
+  }
+  click('[data-do="home"]');assert.equal(all('iframe').length,0);
+  click('.s-grid[data-subject="'+key+'"] .s-target');
+  assert.ok(hub.hidden);assert.equal(el('position').value,id);
+  assert.ok(!el('layout').hasAttribute('inert'));
+  assert.equal(el('exam').getAttribute('aria-pressed'),'true');
+  assert.equal(all('details.solution[open],details.hint[open],details.explain[open]').length,0);
+  const q=el(id);assert.ok(!q.closest('.bookgroup').hidden);
+  const help=q.querySelector('details.explain');if(help){click(help.querySelector('summary'));assert.ok(help.open)}
+  const ans=q.querySelector('details.solution');
+  if(ans){click(ans.querySelector('summary'));assert.ok(ans.open);click(ans.querySelector('summary'));assert.ok(!ans.open)}
+  click('#printfile');click('.s-grid[data-subject="'+key+'"] .s-ch');
+  assert.equal(el('position').value,o.firstId);assert.equal(el('exam').getAttribute('aria-pressed'),'false');
+  assert.ok(all('#'+o.firstId+' details.explain[open]').length>0);
+  click('#printfile');
+ }
+ stats.sections=data.order.length;stats.clips=total;stats.full=over;stats.core=main;stats.syllabus=entries;
+ assert.equal(total,65);assert.equal(over,48);assert.equal(main,15);assert.equal(entries,26);
+ click(homeVideo('T'));click('[data-do="next"]');check('T',1);
+ click('[data-do="skip"]');check('T',1,true);
+ click('[data-do="home"]');click('.s-hero [data-do="video"]');check('T',1,true);
+ click('[data-do="noskip"]');check('T',1);click('[data-do="prev"]');check('T',0);
+ el('padPick').value='S';el('padPick').dispatchEvent(new w.Event('change',{bubbles:true}));
+ assert.equal(el('padPick').value,'S');
+ click('[data-do="home"]');click('[data-subject="D"] .s-target');
+ let c=0;
+ for(const [key,[k,i]]of Object.entries(data.byTopic)){
+  click('#'+key+' .padWatch');check(k,i);
+  click('.s-bar [data-do="keep"]');
+  assert.equal(el('position').value,key);
+  assert.equal(all('iframe').length,0);assert.ok(hub.hidden);
+  c++;
+ }
+ stats.topicReturns=c;assert.equal(c,62);
+ click('#h24 .padWatch');assert.ok(el('padBasis').open);
+ assert.equal(el('padBasis').dataset.scrolled,'1');await settle();w.close();
+}
+async function testDeep(){
+ let x=open('#i03');assert.ok(x.hub.hidden&&x.el('position').value==='i03');await settle();x.w.close();
+ x=open('#S-4');assert.equal(x.el('padPick').value,'S');assert.equal(+new URL(x.el('padBili').href).searchParams.get('t'),1350);await settle();x.w.close();
+ x=open('#T-2-2183');assert.equal(+new URL(x.el('padBili').href).searchParams.get('t'),2183);await settle();x.w.close();
+ x=open('',false,{'em-tablet.video.22EE31002.v1':JSON.stringify({active:'D',chapters:{D:2}}),'em-tablet.reader.22EE31002.v1':JSON.stringify({last:'w99',returnTo:{},testing:false})});
+ assert.ok(x.s('.s-hero h1').textContent.includes('直流机计算题'));
+ x.testClick('.s-hero [data-do="video"]');assert.equal(x.el('padPick').value,'D');await settle();x.w.close();
+ x=open('#quiz-t06');assert.ok(x.hub.hidden&&x.el('position').value==='t06');assert.equal(x.el('exam').getAttribute('aria-pressed'),'true');assert.ok(x.w.babylonReaderBack());assert.equal(x.w.babylonReaderBack(),false);await settle();x.w.close();
+ stats.deepLinks=true;stats.resume=true;
+}
+
+test('seven chapters, every video link, score estimates, all exercises and resume', async () => {
+  await testRun();
+  await testDeep();
+  await settle();
+  assert.deepEqual(errors, []);
+  assert.equal(stats.topicReturns, 62);
+  assert.equal(stats.clips, 65);
+});

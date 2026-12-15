@@ -7,6 +7,7 @@ import android.graphics.Insets;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Build;
+import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowInsets;
 import android.util.Log;
@@ -54,6 +55,91 @@ public final class MainActivity extends Activity {
     private File pendingExportFile;
     private String pendingCoursePdf;
 
+    // The reader has its own local-only WebView and no JavascriptInterface.
+    // The question bank remains mounted, including unfinished answers and filters.
+    private static final String EM_READER = "https://" + APP_HOST + "/assets/public/assets/emstudy/index.html";
+    private static final String EM_PLAIN = "https://" + APP_HOST + "/assets/public/assets/emstudy/plain.html";
+    private static final String EM_CLOSE = "/assets/public/index.html";
+    private WebView studyView;
+
+    private static boolean isReaderRoute(Uri uri) {
+        if (!isTrustedAppUri(uri)) return false;
+        return "/assets/public/assets/emstudy/index.html".equals(uri.getPath())
+                || "/assets/public/assets/emstudy/plain.html".equals(uri.getPath());
+    }
+
+    private void openStudy(Uri uri) {
+        if (studyView != null || !isReaderRoute(uri) || webView == null) return;
+        FrameLayout root = (FrameLayout) webView.getParent();
+        WebView reader = new WebView(this);
+        reader.setLayoutParams(new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT
+        ));
+        WebSettings settings = reader.getSettings();
+        settings.setJavaScriptEnabled(true);
+        settings.setDomStorageEnabled(true);
+        settings.setAllowFileAccess(false);
+        settings.setAllowContentAccess(false);
+        settings.setLoadsImagesAutomatically(true);
+        settings.setSupportMultipleWindows(false);
+        settings.setJavaScriptCanOpenWindowsAutomatically(false);
+        settings.setMediaPlaybackRequiresUserGesture(true);
+        settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
+        settings.setSafeBrowsingEnabled(true);
+        settings.setBuiltInZoomControls(true);
+        settings.setDisplayZoomControls(false);
+        settings.setUserAgentString(webView.getSettings().getUserAgentString());
+        reader.setBackgroundColor(isStudyNight() ? 0xFF0C161E : 0xFFF2F5F5);
+        reader.setWebViewClient(createWebViewClient());
+        reader.setWebChromeClient(new WebChromeClient());
+        studyView = reader;
+        root.addView(reader);
+        webView.setVisibility(View.INVISIBLE);
+        reader.requestFocus();
+        String anchor = uri.getFragment();
+        String base = "/assets/public/assets/emstudy/plain.html".equals(uri.getPath()) ? EM_PLAIN : EM_READER;
+        reader.loadUrl(base + (anchor != null && anchor.matches("[a-zA-Z0-9_-]{1,48}") ? "#" + anchor : ""));
+    }
+
+    private void closeStudy() {
+        WebView reader = studyView;
+        if (reader == null) return;
+        studyView = null;
+        if (webView != null) webView.setVisibility(View.VISIBLE);
+        reader.stopLoading();
+        ViewGroup parent = (ViewGroup) reader.getParent();
+        if (parent != null) parent.removeView(reader);
+        reader.setWebChromeClient(null);
+        reader.setWebViewClient(null);
+        reader.destroy();
+        if (webView != null) webView.requestFocus();
+    }
+
+    // The host uses a fixed light theme. Pass the real system night mode to
+    // the two packaged reader pages without a JS bridge or a page refresh.
+    private boolean isStudyNight() {
+        int mode = getResources().getConfiguration().uiMode;
+        return (mode & android.content.res.Configuration.UI_MODE_NIGHT_MASK)
+                == android.content.res.Configuration.UI_MODE_NIGHT_YES;
+    }
+
+    private void applyStudyPalette() {
+        final WebView reader = studyView;
+        if (reader == null) return;
+        final boolean dark = isStudyNight();
+        reader.setBackgroundColor(dark ? 0xFF0C161E : 0xFFF2F5F5);
+        final String media = dark ? "screen" : "not all";
+        reader.evaluateJavascript("(function(){var el=document.getElementById('bbNight');"
+                + "if(el&&el.media!=='" + media + "')el.media='" + media + "';})()", null);
+    }
+
+    @Override
+    public void onConfigurationChanged(android.content.res.Configuration configuration) {
+        super.onConfigurationChanged(configuration);
+        applyStudyPalette();
+    }
+
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -87,6 +173,10 @@ public final class MainActivity extends Activity {
 
         if (savedInstanceState == null || webView.restoreState(savedInstanceState) == null) {
             webView.loadUrl(APP_URL);
+        }
+        if (savedInstanceState != null) {
+            String savedReader = savedInstanceState.getString("emReaderUrl");
+            if (savedReader != null) openStudy(Uri.parse(savedReader));
         }
     }
 
@@ -178,12 +268,32 @@ public final class MainActivity extends Activity {
                 Uri uri = request.getUrl();
                 if (isTrustedAppUri(uri)) {
                     String path = uri.getPath();
+                    if (request.isForMainFrame() && view == webView && isReaderRoute(uri)) {
+                        openStudy(uri);
+                        return true;
+                    }
+                    if (view == studyView && EM_CLOSE.equals(path)) {
+                        if (request.isForMainFrame()) view.post(() -> {
+                            if (studyView == view) closeStudy();
+                        });
+                        return true;
+                    }
                     if (request.isForMainFrame() && path != null
                             && path.matches("/assets/public/assets/course-library/(em|ps)-[0-9]{3}\\.pdf")) {
                         saveCoursePdf(uri, path.substring("/assets/".length()));
                         return true;
                     }
+                    if (view == studyView && request.isForMainFrame() && !isReaderRoute(uri)) return true;
                     return false;
+                }
+                if (view == studyView) {
+                    if (request.isForMainFrame() && "https".equalsIgnoreCase(uri.getScheme())
+                            && "www.bilibili.com".equalsIgnoreCase(uri.getHost())
+                            && uri.getUserInfo() == null && (uri.getPort() == -1 || uri.getPort() == 443)
+                            && uri.getPath() != null && uri.getPath().startsWith("/video/")) {
+                        openExternally(uri);
+                    }
+                    return true;
                 }
                 if (APP_HOST.equalsIgnoreCase(uri.getHost())) {
                     showMessage("已阻止非法的内置域跳转");
@@ -195,9 +305,16 @@ public final class MainActivity extends Activity {
             }
 
             @Override
+            public void onPageCommitVisible(WebView view, String url) {
+                super.onPageCommitVisible(view, url);
+                if (view == studyView) applyStudyPalette();
+            }
+
+            @Override
             public void onPageFinished(WebView view, String url) {
                 super.onPageFinished(view, url);
-                injectBootstrapScript(view);
+                if (view == webView) injectBootstrapScript(view);
+                else if (view == studyView) applyStudyPalette();
             }
         };
     }
@@ -509,6 +626,9 @@ public final class MainActivity extends Activity {
         if (lower.endsWith(".js") || lower.endsWith(".mjs")) return "application/javascript";
         if (lower.endsWith(".json")) return "application/json";
         if (lower.endsWith(".png")) return "image/png";
+        if (lower.endsWith(".webp")) return "image/webp";
+        if (lower.endsWith(".svgz")) return "application/octet-stream";
+        if (lower.endsWith(".pdf")) return "application/pdf";
         if (lower.endsWith(".jpg") || lower.endsWith(".jpeg")) return "image/jpeg";
         if (lower.endsWith(".gif")) return "image/gif";
         if (lower.endsWith(".svg")) return "image/svg+xml";
@@ -592,6 +712,7 @@ public final class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        if (studyView != null) { studyView.onResume(); applyStudyPalette(); }
         if (webView != null) {
             webView.onResume();
         }
@@ -599,6 +720,7 @@ public final class MainActivity extends Activity {
 
     @Override
     protected void onPause() {
+        if (studyView != null) studyView.onPause();
         if (webView != null) {
             webView.onPause();
         }
@@ -608,6 +730,7 @@ public final class MainActivity extends Activity {
     @Override
     protected void onSaveInstanceState(Bundle outState) {
         outState.putString("coursePdf", pendingCoursePdf);
+        if (studyView != null) outState.putString("emReaderUrl", studyView.getUrl());
         if (webView != null) {
             webView.saveState(outState);
         }
@@ -616,6 +739,14 @@ public final class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
+        if (studyView != null) {
+            final WebView reader = studyView;
+            reader.evaluateJavascript("typeof window.babylonReaderBack === 'function' && window.babylonReaderBack()",
+                answer -> {
+                    if (reader == studyView && !"true".equals(answer)) closeStudy();
+                });
+            return;
+        }
         if (webView != null && webView.canGoBack()) {
             webView.goBack();
             return;
@@ -625,6 +756,7 @@ public final class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        closeStudy();
         if (updater != null) updater.close();
         cleanupPendingExport();
         if (fileChooserCallback != null) {

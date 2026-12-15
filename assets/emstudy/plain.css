@@ -1,0 +1,41 @@
+/* The continuous edition has no scripts, overlays, JavaScript controls or external book references. */
+html{scroll-padding-top:calc(var(--bbnav) + 12px)}
+body{padding:calc(var(--bbnav) + 16px) 10px 38px;overflow-x:hidden}
+#allbooks,.bbArea{width:min(100%,850px);max-width:100%;margin:0 auto}
+#allbooks .bookgroup{display:block!important}
+#allbooks .sheet{width:100%;max-width:none;height:auto;min-height:0;margin:0 auto 18px}
+#allbooks img{height:auto;max-width:100%;cursor:default}
+#allbooks .sheet button{display:none!important}
+#allbooks .sheet header{gap:6px;align-items:center;flex-wrap:wrap}
+#allbooks .sheet header>div{gap:10px;display:flex;flex-wrap:wrap}
+#allbooks .sheet header>div a{display:inline-flex;align-items:center;min-height:40px;color:var(--teal)}
+#allbooks details>summary{min-height:44px;cursor:pointer}
+#allbooks .content .eq{max-width:100%;overflow-x:auto}
+#allbooks .content table{display:block;overflow-x:auto;max-width:100%}
+#allbooks .content math[display=block]{max-width:100%;overflow-x:auto}
+#allbooks .sheet details.explain{margin-top:10px}
+#allbooks .sheet .bbNext{display:flex;gap:4px 14px;flex-wrap:wrap;justify-content:space-between;border-top:1px solid var(--rule);font:600 14px/1.5 var(--sans)}
+#allbooks .sheet .bbNext a{min-height:43px;display:inline-flex;align-items:center;color:var(--teal)}
+.bbHero,.bbPanel{padding:20px;border-radius:14px;margin:0 0 17px;border:1px solid var(--rule);background:var(--em-page,#fff);color:var(--ink);font:16px/1.65 var(--sans)}
+.bbHero{background:#14374d;color:white;border-color:transparent;padding:21px 24px}
+.bbHero strong,.bbPanel h2{font:bold 23px/1.37 var(--sans);margin:0;padding:0}
+.bbHero p{font:14px/1.6 var(--sans);margin:9px 0 0;color:#d5e4eb}
+.bbPanel h2{color:var(--ink);font-size:19px}
+.bbPanel .sub,.bbPanel p{font:14.5px/1.65 var(--sans);margin:7px 0;color:var(--dim)}
+.bbPanel summary{cursor:pointer;margin-top:8px;line-height:1.8;min-height:42px;display:flex;align-items:center;color:var(--teal);font-weight:600}
+.bbPanel summary:before{content:'＋';margin-right:6px}.bbPanel details[open] summary:before{content:'−'}
+.bbNavRow{display:grid;grid-template-columns:minmax(160px,1fr) auto auto;gap:8px 12px;padding:7px 0;border-bottom:1px solid var(--rule);align-items:center;font-family:var(--sans)}
+.bbNavRow:last-child{border:0}
+.bbName,.bbVid,.bbLink{color:var(--teal);text-decoration:none;font-size:16px;font-weight:650;line-height:1.55;font-family:var(--sans)}
+.bbLink{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:14px;min-height:44px;padding:7px 13px;border-radius:8px;background:var(--mint)}
+.bbNavRow .bbName small,.bbPanel .bbVid small{color:var(--dim);display:block;font-size:13px;font-weight:450}
+.bbPanel .bbVid{display:flex;align-items:center;justify-content:space-between;gap:5px 10px;min-height:48px;padding:9px 0;border-bottom:1px solid var(--rule);flex-wrap:wrap}
+.bbPanel .bbVid .bbTime{color:var(--teal);background:var(--mint);font-weight:640;font-size:13.5px;border-radius:6px;padding:6px 10px;white-space:nowrap}
+.bbPanel .bbVid:last-child{border-bottom:none}
+.bbPanel .bbPairs{display:flex;flex-wrap:wrap;gap:6px 11px;margin-top:10px}
+.bbPanel .bbIndex{display:flex;flex-direction:column;gap:2px}
+.bbPanel .bbIndex a{display:block;font:14.5px/1.5 var(--sans);padding:9px 4px;text-decoration:none;color:var(--teal)}
+.bbPanel .bbIndex a:active{background:var(--mint)}
+.bbPanel .bbFocus{font-weight:600;color:var(--teal)}
+@media(max-width:610px){body{padding-left:6px;padding-right:6px}.bbPanel{padding:14px 12px}.bbHero{padding:18px}.bbNavRow{gap:7px;grid-template-columns:minmax(100px,1fr) auto auto}.bbNavRow .bbLink{font-size:13px;padding:7px}.bbNavRow .bbName{font-size:15px}.bbPanel .bbTime{white-space:normal}#allbooks .sheet{padding-left:4.4%;padding-right:4.4%}}
+@media print{.bbArea,.bbNext{display:none!important}}

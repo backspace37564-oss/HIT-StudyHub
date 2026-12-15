@@ -568,3 +568,73 @@ test('Windows classifies known manifest and network failures without displaying 
     }
   } finally { globalThis.fetch = saved; }
 });
+
+test('offline study navigation, optional PDF, byte ranges and a failed first PDF fetch', async () => {
+  const scope = 'https://example.org/HIT-StudyHub/';
+  const inventory = JSON.parse(read('data/web-release.json'));
+  const pdf = scope + 'assets/course-library/em-161.pdf';
+  const responses = new Map();
+  const requested = [];
+  const handlers = {};
+  const cache = {
+    addAll: async requests => {
+      for (const req of requests) responses.set(req.url, new Response('cached:' + req.url));
+    },
+    add: async req => {
+      assert.equal(req.url, pdf);
+      throw new Error('optional PDF temporarily unavailable');
+    },
+    put: async (key, response) => { responses.set(key, response); },
+    match: async key => responses.get(key)?.clone()
+  };
+  const removed = [];
+  const caches = {
+    open: async key => {
+      assert.equal(key, 'babylon-archive-v' + inventory.version);
+      return cache;
+    },
+    keys: async () => ['babylon-archive-v1.9.1', 'babylon-archive-v' + inventory.version, 'other-app'],
+    delete: async key => removed.push(key)
+  };
+  class OfflineRequest extends Request {
+    constructor(input, init) { super(new URL(input, scope), init); }
+  }
+  runInNewContext(read('sw.js'), {
+    URL, caches, Request: OfflineRequest, Response, Headers,
+    self: { registration: { scope }, clients: { claim() {} }, addEventListener: (key, fn) => { handlers[key] = fn; } },
+    fetch: async req => {
+      requested.push(req.url);
+      return new Response('0123456789', { headers: { 'Content-Type': 'application/pdf' } });
+    }
+  });
+  for (const name of ['install', 'activate']) {
+    let complete;
+    handlers[name]({ waitUntil: promise => { complete = promise; } });
+    await complete;
+  }
+  assert.deepEqual(removed, ['babylon-archive-v1.9.1']);
+  assert.ok(!responses.has(pdf));
+  const get = async (url, range) => {
+    let response;
+    const headers = range ? { Range: 'bytes=' + range } : {};
+    handlers.fetch({request: new Request(url, {headers}), respondWith: res => { response = res; }});
+    return response;
+  };
+  const study = inventory.files.filter(name => name.startsWith('assets/emstudy/'));
+  assert.ok(study.includes('assets/emstudy/plain.html') && study.includes('assets/emstudy/index.html'));
+  for (const file of study) {
+    assert.equal(await (await get(scope + file + '?v=' + inventory.version)).text(), 'cached:' + scope + file);
+  }
+  assert.deepEqual(requested, []);
+  assert.equal(await (await get(pdf + '?title=reader.pdf')).text(), '0123456789');
+  const r = await get(pdf, '3-6');
+  assert.equal(r.status, 206);
+  assert.equal(r.headers.get('Content-Range'), 'bytes 3-6/10');
+  assert.equal(r.headers.get('Content-Length'), '4');
+  assert.equal(await r.text(), '3456');
+  assert.equal(await (await get(pdf, '7-')).text(), '789');
+  assert.equal(await (await get(pdf, '-3')).text(), '789');
+  assert.equal((await get(pdf, '20-25')).status, 416);
+  assert.equal((await get(pdf, '3-2')).status, 416);
+  assert.equal(requested.length, 1);
+});

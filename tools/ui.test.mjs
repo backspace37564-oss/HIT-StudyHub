@@ -687,3 +687,39 @@ test('PWA checks its own deployment, reports failures and clears stale availabil
   assert.match(status(), /最新版本/);
   assert.equal($('#btnCheckUpdate').disabled, false);
 });
+
+test('electric study links follow the selected chapter without affecting the question bank', async t => {
+  const { $, d, all, click, view, switchTo, visible } = await app(t, { narrow: true, hosted: true });
+  const host = 'https://example.org/HIT-StudyHub/';
+  assert.ok(visible('#emOpen'));
+  assert.equal($('#emOpen').href, host + 'assets/emstudy/index.html');
+  assert.equal(d.querySelector('#emVideo'), null);
+  switchTo('electric_machines');
+  const jumps = [['T-1','t06'],['T-2','t10'],['D-1','d03'],['W-1','a01'],['I-1','i01'],['S-1','s05'],['K-1','x02']];
+  for (const [i, [segment, exercise]] of jumps.entries()) {
+    click('.chapter-nav-item[data-chid="ch' + (i + 1) + '"]');
+    assert.ok(visible('#emVideo'));
+    assert.equal($('#emVideo').hash, '#' + segment);
+    assert.equal($('#emQuestion').hash, '#quiz-' + exercise);
+    assert.equal($('#emExport').pathname, '/HIT-StudyHub/assets/course-library/em-161.pdf');
+    assert.ok($('#emExport').download.endsWith('.pdf'));
+    if (i <= 1) assert.match($('#emStudyEntry').textContent, /两章合计约 25%/);
+    if (i === 6) assert.match($('#emStudyEntry').textContent, /暂不单列/);
+    view('papers');
+    view('chapters');
+    assert.equal($('#emVideo').hash, '#' + segment);
+  }
+  const existing = $('#chapterQuestionList');
+  click('#emQuestion');
+  assert.equal($('.em-reader iframe').src, host + 'assets/emstudy/index.html#quiz-x02');
+  assert.ok($('.main-container').hasAttribute('inert'));
+  click('.em-reader .em-load button');
+  assert.equal(all('.em-reader').length, 0);
+  assert.equal($('#chapterQuestionList'), existing);
+  assert.ok(!$('.main-container').hasAttribute('inert'));
+  switchTo('power_system_analysis');
+  assert.ok(visible('#emOpen'));
+  assert.equal(d.querySelector('#emVideo'), null);
+  switchTo('auto_control');
+  assert.equal(d.querySelector('#emQuestion'), null);
+});

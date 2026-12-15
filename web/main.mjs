@@ -1,3 +1,4 @@
+import { renderElectricStudy, bindElectricStudy } from './electric-study.mjs';
 import { renderCourseLibrary, renderPapers, renderWrongList } from './library-view.mjs';
 import { escHtml, renderSteps, renderChapterGuide } from './chapter-view.mjs';
 import { checkUpdate, applyUpdate } from './update-platform.mjs';
@@ -390,6 +391,7 @@ import { assembleMock, mockProfile, mockTypeCounts } from './mock-exams.mjs';
   }
 
   function renderChapterView() {
+    renderElectricStudy(document.getElementById('emStudyEntry'), isAndroidApp, activeSubject.id, ui.activeChapterId);
     renderChapterHeader();
     const ch = CHAPTER_MAP[ui.activeChapterId];
     if (!ch) return;
@@ -2170,6 +2172,7 @@ import { assembleMock, mockProfile, mockTypeCounts } from './mock-exams.mjs';
     updateWrongBadge();
     initWrongFilters();
     initEvents();
+    bindElectricStudy(document.getElementById('emStudyEntry'), isAndroidApp);
     renderChapterView();
     renderBuilderPanel();
     refreshShelf();
