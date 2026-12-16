@@ -149,7 +149,7 @@ test('device routing preserves all 128 static video links and the P5 timestamp',
   function verify(a,web,mode){
     if(mode==='intent'){
       assert.equal(a.href,web.replace('https:', 'intent:') +
-        '#Intent;scheme=https;package=tv.danmaku.bili;S.browser_fallback_url='+encodeURIComponent(web)+';end');
+        '#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url='+encodeURIComponent(web)+';end');
     }else assert.equal(a.href,web);
     assert.equal(a.target,mode==='native'?'':mode==='desktop'?'_blank':'_top');
   }

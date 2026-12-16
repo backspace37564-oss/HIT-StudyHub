@@ -7,19 +7,21 @@
     (/^Linux (arm|aarch)/i.test(navigator.platform) && navigator.maxTouchPoints > 1 && !/CrOS/.test(ua));
   const appleMobile = /iPhone|iPad|iPod/i.test(ua) ||
     (/^Mac/.test(platform) && navigator.maxTouchPoints > 1);
-  const video = /^https:\/\/www\.bilibili\.com\/video\/BV[a-zA-Z0-9]{10}\/\?p=\d+&t=\d+$/;
+  // Accept BV links with optional trailing slash and optional p/t query params (aligned with MainActivity.java).
+  const video = /^https:\/\/www\.bilibili\.com\/video\/BV[a-zA-Z0-9]{10}\/?(?:\?(?:(?:p=\d+|t=\d+)(?:&(?:p=\d+|t=\d+))*)?)?$/;
 
   function prepare(anchor) {
     if (!anchor || !video.test(anchor.href)) return;
     const web = anchor.href;
     anchor.rel = 'noopener noreferrer';
     if (native) {
-      // The Android host verifies the HTTPS URI and selects an installed app.
+      // The Android host verifies the HTTPS URI and selects an installed app (Standard / HD / Play).
       anchor.removeAttribute('target');
     } else if (android) {
-      // Keep the full HTTPS path and query for both the app and Chrome fallback.
+      // Omit hardcoded package=tv.danmaku.bili so Android Intent resolver opens Standard, HD (Samsung tablet), or Play Bilibili app,
+      // and cleanly falls back to browser_fallback_url when no Bilibili app is installed.
       anchor.href = web.replace('https:', 'intent:') +
-        '#Intent;scheme=https;package=tv.danmaku.bili;S.browser_fallback_url=' +
+        '#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url=' +
         encodeURIComponent(web) + ';end';
       anchor.target = '_top';
     } else if (appleMobile) {
