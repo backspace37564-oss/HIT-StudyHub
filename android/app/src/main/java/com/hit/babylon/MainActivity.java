@@ -47,6 +47,13 @@ public final class MainActivity extends Activity {
     private static final int REQUEST_FILE_CHOOSER = 2001;
     private static final int REQUEST_CREATE_BACKUP = 2002;
     private static final int REQUEST_SAVE_COURSE_PDF = 2003;
+    private static final String[] BILIBILI_PACKAGES = {
+            "tv.danmaku.bili",
+            "tv.danmaku.bilibilihd",
+            "com.bilibili.app.in",
+            "com.bilibili.app.blue",
+            "tv.danmaku.bilixl"
+    };
 
     private WebView webView;
     private BabylonUpdater updater;
@@ -412,17 +419,32 @@ public final class MainActivity extends Activity {
     }
 
     private void openStudyVideo(Uri uri) {
-        // Keep the original BV, episode and start time for every handler.
-        for (String app : new String[]{"tv.danmaku.bili", "tv.danmaku.bilibilihd", "com.bilibili.app.in"}) {
-            try {
-                startActivity(new Intent(Intent.ACTION_VIEW, uri)
-                        .addCategory(Intent.CATEGORY_BROWSABLE).setPackage(app));
+        // A bilibili:// route belongs to the app, not the tablet's default
+        // browser. It also preserves the episode and start position.
+        String nativeUri = BilibiliVideoLink.toNativeUri(uri.toString());
+        if (nativeUri != null) {
+            Uri appUri = Uri.parse(nativeUri);
+            for (String app : BILIBILI_PACKAGES) {
+                if (startBilibiliApp(new Intent(Intent.ACTION_VIEW, appUri).setPackage(app))) {
+                    return;
+                }
+            }
+            // Also support installed Bilibili-compatible clients whose package
+            // name is not in the common list. Browsers do not claim this scheme.
+            if (startBilibiliApp(new Intent(Intent.ACTION_VIEW, appUri))) {
                 return;
-            } catch (ActivityNotFoundException | SecurityException unavailable) {
-                // No package enumeration or extra permissions needed.
             }
         }
         openExternally(uri);
+    }
+
+    private boolean startBilibiliApp(Intent intent) {
+        try {
+            startActivity(intent);
+            return true;
+        } catch (ActivityNotFoundException | SecurityException unavailable) {
+            return false;
+        }
     }
 
     private void openExternally(Uri uri) {

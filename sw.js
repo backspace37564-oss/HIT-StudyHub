@@ -1,6 +1,6 @@
 // Generated from web/service-worker.js by tools/build_web.py
 const CACHE_PREFIX = 'babylon-archive-';
-const CACHE_NAME = CACHE_PREFIX + 'v1.9.5';
+const CACHE_NAME = CACHE_PREFIX + 'v1.9.6';
 const CORE_ASSETS = [
   "./app.js",
   "./assets/app.ico",

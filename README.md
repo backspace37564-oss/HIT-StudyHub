@@ -121,11 +121,11 @@ npm install --no-save --no-package-lock jsdom@26.1.0
 node --test tools/ui.test.mjs tools/study.test.cjs
 ```
 
-将同版本 Windows 安装包、免安装版与签名 APK 放在同一目录。以 `dist/v1.9.5` 为例，生成更新包并在临时目录模拟一次 Windows 离线升级和重复检查。
+将同版本 Windows 安装包、免安装版与签名 APK 放在同一目录。以 `dist/v1.9.6` 为例，生成更新包并在临时目录模拟一次 Windows 离线升级和重复检查。
 
 ```powershell
-python tools/build_web.py --release dist/v1.9.5
-python tools/verify_release.py dist/v1.9.5
+python tools/build_web.py --release dist/v1.9.6
+python tools/verify_release.py dist/v1.9.6
 ```
 
 构建会检查 APK、Web 压缩包及其解压后的资源是否分别满足 128 MiB 的更新限制。校验脚本会核对发布清单、文件哈希和三个平台的共享资源。GitHub Release 使用与清单一致的版本标签，上传全部五个文件并校验后再公开。

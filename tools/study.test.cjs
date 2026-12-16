@@ -148,8 +148,13 @@ test('device routing preserves all 128 static video links and the P5 timestamp',
   }
   function verify(a,web,mode){
     if(mode==='intent'){
-      assert.equal(a.href,web.replace('https:', 'intent:') +
-        '#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url='+encodeURIComponent(web)+';end');
+      const url=new URL(web);
+      const bvid=url.pathname.match(/^\/video\/(BV[a-zA-Z0-9]{10})\/?$/)[1];
+      const page=Math.max(1,Number.parseInt(url.searchParams.get('p')||'1',10)||1);
+      const start=Math.max(0,Number.parseInt(url.searchParams.get('t')||'0',10)||0);
+      const deep='bilibili://video/'+bvid+'?page='+(page-1)+'&start_progress='+(start*1000);
+      assert.equal(a.href,'intent:'+deep.slice('bilibili:'.length)+
+        '#Intent;scheme=bilibili;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url='+encodeURIComponent(web)+';end');
     }else assert.equal(a.href,web);
     assert.equal(a.target,mode==='native'?'':mode==='desktop'?'_blank':'_top');
   }
@@ -167,6 +172,7 @@ test('device routing preserves all 128 static video links and the P5 timestamp',
   setDevice(x.w,...variants[5].slice(0,3));
   x.w.eval(read('open-video.js'));
   verify(x.el('padBili'),web,'intent');
+  assert.ok(x.el('padBili').href.includes('page=4&start_progress=2183000'));
   assert.equal(x.el('padWeb').href,web);
   assert.equal(x.el('padWeb').hidden,false);
   x.testClick('[data-do="noskip"]');

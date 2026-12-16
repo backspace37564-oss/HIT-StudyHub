@@ -10,18 +10,31 @@
   // Accept BV links with optional trailing slash and optional p/t query params (aligned with MainActivity.java).
   const video = /^https:\/\/www\.bilibili\.com\/video\/BV[a-zA-Z0-9]{10}\/?(?:\?(?:(?:p=\d+|t=\d+)(?:&(?:p=\d+|t=\d+))*)?)?$/;
 
+  function nativeVideoLink(web) {
+    const url = new URL(web);
+    const match = url.pathname.match(/^\/video\/(BV[a-zA-Z0-9]{10})\/?$/);
+    if (!match) return '';
+    const page = Math.max(1, Number.parseInt(url.searchParams.get('p') || '1', 10) || 1);
+    const start = Math.max(0, Number.parseInt(url.searchParams.get('t') || '0', 10) || 0);
+    // Bilibili's app deep link uses a zero-based page and millisecond start.
+    return 'bilibili://video/' + match[1] +
+      '?page=' + (page - 1) +
+      '&start_progress=' + (start * 1000);
+  }
+
   function prepare(anchor) {
     if (!anchor || !video.test(anchor.href)) return;
     const web = anchor.href;
     anchor.rel = 'noopener noreferrer';
     if (native) {
-      // The Android host verifies the HTTPS URI and selects an installed app (Standard / HD / Play).
+      // The Android host verifies the HTTPS URI and selects an installed Bilibili client.
       anchor.removeAttribute('target');
     } else if (android) {
-      // Omit hardcoded package=tv.danmaku.bili so Android Intent resolver opens Standard, HD (Samsung tablet), or Play Bilibili app,
-      // and cleanly falls back to browser_fallback_url when no Bilibili app is installed.
-      anchor.href = web.replace('https:', 'intent:') +
-        '#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url=' +
+      // A dedicated app scheme cannot be claimed by the default browser, so
+      // Standard, HD tablet and other Bilibili clients are all valid handlers.
+      const deep = nativeVideoLink(web);
+      anchor.href = 'intent:' + deep.slice('bilibili:'.length) +
+        '#Intent;scheme=bilibili;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url=' +
         encodeURIComponent(web) + ';end';
       anchor.target = '_top';
     } else if (appleMobile) {

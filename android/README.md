@@ -6,7 +6,7 @@
 
 - 内置页面地址为 `https://appassets.androidplatform.net/assets/public/index.html`。
 - WebView 从 APK assets 读取本地页面。UA 末尾包含 `BabylonAndroid/<版本>`。
-- 更新服务联网读取 GitHub Release 并下载 APK。系统确认安装前校验大小、哈希、应用包名、签名和版本。外链通过系统默认浏览器打开。
+- 更新服务联网读取 GitHub Release 并下载 APK。系统确认安装前校验大小、哈希、应用包名、签名和版本。普通外链通过系统打开；电机学视频使用 `bilibili://video/<BV>` 唤起已安装的哔哩哔哩客户端，并把网页分集号与起播秒数转换为 App 的 `page` 和 `start_progress` 参数，找不到客户端时才回退网页。
 - Web 存储属于 Android 应用自己的 HTTPS origin，与 GitHub Pages PWA 分离。
 - Android 返回键优先执行 WebView 历史返回，再退出 Activity。Android 15 以上在原生容器内处理系统栏和键盘留白。
 - `<input type="file">` 使用系统文档选择器，可用于导入现有 JSON 备份。
