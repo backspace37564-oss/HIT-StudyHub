@@ -192,7 +192,7 @@ let q=0,t=0,n=0
 for(let i=0;i<6;i++){
 let u=w.eval('units['+i+']')
 for(let j=0;j<u[7].length+u[8].length;j++){w.goto('v-'+i+'-'+j);let a=d.querySelector('#padBili');assert.equal(a.target,'_blank');assert.ok(a.href.includes('?p='+[...u[7],...u[8]][j][1]+'&t=0'));n++}
-for(let j=0;j<u[6].length;j++){w.goto('q-'+i+'-'+j);d.querySelector('.row').click();assert.ok(d.querySelector('#why').textContent);q+=d.querySelectorAll('article').length;assert.doesNotMatch(d.body.textContent,/undefined|\[object Object\]|NaN|\[\[ANCHOR/)}
+for(let j=0;j<u[6].length;j++){w.goto('q-'+i+'-'+j);d.querySelector('.row').click();assert.ok(d.querySelector('#why').textContent);for(const item of d.querySelectorAll('article'))assert.ok(item.querySelector('.note').textContent.trim());q+=d.querySelectorAll('article').length;assert.doesNotMatch(d.body.textContent,/undefined|\[object Object\]|NaN|\[\[ANCHOR/)}
 w.goto('f-'+i);t+=d.querySelectorAll('math').length;assert.ok(d.querySelector('math'))}
 w.goto('exam');assert.equal(d.querySelectorAll('article').length,6);w.start();w.goto('all');assert.equal(d.querySelectorAll('article').length,23);assert.equal(d.querySelectorAll('img').length,5);assert.equal(errors.length,0,errors.join())
 assert.deepEqual([q,t,n],[65,71,30]);w.close()
