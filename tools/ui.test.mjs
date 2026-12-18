@@ -721,6 +721,11 @@ test('electric study links follow the selected chapter without affecting the que
   assert.ok(visible('#emOpen'));
   assert.equal(d.querySelector('#emVideo'), null);
   assert.equal($('#emOpen').href, host + 'assets/psstudy/index.html');
+  for(const course of ['tmstudy','phstudy']){
+    click('#emStudyEntry a[href*="'+course+'"]');
+    assert.equal($('.em-reader iframe').src, host+'assets/'+course+'/index.html');
+    click('.em-reader .em-load button');
+  }
   assert.match($('#psVideo').href, /#v-[0-5]-0$/);
   click('#psQuestion');
   assert.match($('.em-reader iframe').src, /psstudy\/index.html#q-[0-5]-0$/);

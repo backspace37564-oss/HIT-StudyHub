@@ -1,5 +1,5 @@
 {
-  "version": "1.9.10",
+  "version": "1.9.11",
   "roots": [
     "index.html",
     "bootstrap.html",
@@ -175,7 +175,9 @@
     "assets/pages/ky801_p06.png",
     "assets/pages/ky801_p07.png",
     "assets/pages/ky801_p08.png",
+    "assets/phstudy/index.html",
     "assets/psstudy/index.html",
+    "assets/tmstudy/index.html",
     "bootstrap.html",
     "data/auto_control.js",
     "data/bank.js",

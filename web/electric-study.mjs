@@ -1,5 +1,10 @@
 // The question bank splits transformers into two chapters. The course
 // combines them and has a separate foundation chapter. Keep bank IDs stable.
+const finals = [
+  ['assets/tmstudy/index.html', '理论力学 F'],
+  ['assets/phstudy/index.html', '大学物理 B2']
+];
+const finalsLinks = finals.map(([url, label]) => `<a href="${url}">${label} 速通</a>`).join('');
 const powerHome = 'assets/psstudy/index.html';
 const readerHome = 'assets/emstudy/index.html';
 const filename = '电机学_平板版_分值与视频详解.pdf';
@@ -16,6 +21,7 @@ const chapters = {
 
 export function renderElectricStudy(panel, android, subject, chapterId) {
   if (!panel) return;
+  panel.setAttribute('aria-label', '期末速通课程');
   if (subject === 'power_system_analysis') {
     const i = /^ch[1-6]$/.test(chapterId) ? Number(chapterId.slice(2)) - 1 : 0;
     const name = ['元件与标幺制','潮流与导纳矩阵','调频与调压','三相短路与暂态','序网与不对称短路','稳定性'][i];
@@ -28,6 +34,7 @@ export function renderElectricStudy(panel, android, subject, chapterId) {
         <a id="psQuestion" href="${powerHome}#q-${i}-0">例题带学</a>
         <a id="psFormula" href="${powerHome}#f-${i}">公式自测</a>
         <a id="psExam" href="${powerHome}#exam">闭卷小测</a>
+        ${finalsLinks}
       </div>`;
     return;
   }
@@ -42,6 +49,7 @@ export function renderElectricStudy(panel, android, subject, chapterId) {
       ${electric ? `<a id="emVideo" href="${readerHome}#${part}">本章视频</a>
         <a id="emQuestion" href="${readerHome}#quiz-${exercise}">先练 ${exercise.toUpperCase()}</a>
         <a id="emExport" href="${pdfUrl}" ${android ? '' : 'download="' + filename + '"'}>保存 PDF</a>` : ''}
+      ${finalsLinks}
     </div>`;
 }
 
@@ -53,8 +61,9 @@ export function bindElectricStudy(panel, android) {
   const readerPath = new URL(readerHome, location.href);
   const plainPath = new URL('plain.html', readerPath);
   const psPath = new URL(powerHome, location.href);
+  const finalPaths = new Map(finals.map(([u, title]) => [new URL(u, location.href).pathname, title]));
   const allowed = url => url.origin === readerPath.origin &&
-    [readerPath.pathname, plainPath.pathname, psPath.pathname].includes(url.pathname);
+    [readerPath.pathname, plainPath.pathname, psPath.pathname, ...finalPaths.keys()].includes(url.pathname);
   const body = document.body;
   const host = document.querySelector('.main-container');
   const topbar = document.querySelector('.topbar');
@@ -117,14 +126,16 @@ export function bindElectricStudy(panel, android) {
     layer.className = 'em-reader';
     layer.setAttribute('role', 'dialog');
     layer.setAttribute('aria-modal', 'true');
-    const power = new URL(anchor.href).pathname === psPath.pathname;
-    layer.setAttribute('aria-label', power ? '电分速通' : '电机学速通');
+    const path = new URL(anchor.href).pathname;
+    const power = path === psPath.pathname;
+    const finalTitle = finalPaths.get(path);
+    layer.setAttribute('aria-label', finalTitle || (power ? '电分速通' : '电机学速通'));
     layer.innerHTML = `<div class="em-load"><button type="button">返回题库</button>
       <a target="_blank" rel="noopener" href="${anchor.href}">单独打开讲义</a>
-      ${power ? '' : `<a href="${pdfUrl}" download="${filename}">保存 PDF</a>`}</div>`;
+      ${power || finalTitle ? '' : `<a href="${pdfUrl}" download="${filename}">保存 PDF</a>`}</div>`;
     layer.querySelector('button').addEventListener('click', () => dismiss());
     frame = document.createElement('iframe');
-    frame.title = power ? '电分速通 · 六章视频与练习' : '电机学速通 · 七章视频与练习';
+    frame.title = finalTitle || (power ? '电分速通 · 六章视频与练习' : '电机学速通 · 七章视频与练习');
     frame.referrerPolicy = 'no-referrer';
     frame.addEventListener('load', frameReady);
     frame.src = anchor.href;
