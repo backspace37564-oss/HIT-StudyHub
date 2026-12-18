@@ -195,5 +195,13 @@ for(let j=0;j<u[7].length+u[8].length;j++){w.goto('v-'+i+'-'+j);let a=d.querySel
 for(let j=0;j<u[6].length;j++){w.goto('q-'+i+'-'+j);d.querySelector('.row').click();assert.ok(d.querySelector('#why').textContent);for(const item of d.querySelectorAll('article'))assert.ok(item.querySelector('.note').textContent.trim());q+=d.querySelectorAll('article').length;assert.doesNotMatch(d.body.textContent,/undefined|\[object Object\]|NaN|\[\[ANCHOR/)}
 w.goto('f-'+i);t+=d.querySelectorAll('math').length;assert.ok(d.querySelector('math'))}
 w.goto('exam');assert.equal(d.querySelectorAll('article').length,6);w.start();w.goto('all');assert.equal(d.querySelectorAll('article').length,23);assert.equal(d.querySelectorAll('img').length,5);assert.equal(errors.length,0,errors.join())
+w.goto('focus');
+assert.equal(d.querySelectorAll('article').length,10);
+for (const a of d.querySelectorAll('article')) assert.equal(a.querySelectorAll('details:not([open])').length,2);
+w.rateFocus(0,2);w.chooseFocus(3);
+assert.equal(d.querySelectorAll('article:not([hidden])').length,1);
+w.rateFocus(0,1);
+assert.equal(d.querySelectorAll('article:not([hidden])').length,0);
+w.chooseFocus(0);
 assert.deepEqual([q,t,n],[65,71,30]);w.close()
 });
