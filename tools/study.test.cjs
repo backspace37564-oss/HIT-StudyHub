@@ -196,6 +196,9 @@ for(let j=0;j<u[6].length;j++){w.goto('q-'+i+'-'+j);d.querySelector('.row').clic
 w.goto('f-'+i);t+=d.querySelectorAll('math').length;assert.ok(d.querySelector('math'))}
 w.goto('exam');assert.equal(d.querySelectorAll('article').length,6);w.start();w.goto('all');assert.equal(d.querySelectorAll('article').length,23);assert.equal(d.querySelectorAll('img').length,5);assert.equal(errors.length,0,errors.join())
 w.goto('focus');
+assert.match(d.body.textContent,/22EE31004/);
+assert.match(d.body.textContent,/深圳校区/);
+assert.match(d.querySelector('article').textContent,/PQ 分解/);
 assert.equal(d.querySelectorAll('article').length,10);
 for (const a of d.querySelectorAll('article')) assert.equal(a.querySelectorAll('details:not([open])').length,2);
 w.rateFocus(0,2);w.chooseFocus(3);
