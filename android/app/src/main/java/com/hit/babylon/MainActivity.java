@@ -64,6 +64,8 @@ public final class MainActivity extends Activity {
 
     // The reader has its own local-only WebView and no JavascriptInterface.
     // The question bank remains mounted, including unfinished answers and filters.
+    private static final String PS_PATH = "/assets/public/assets/psstudy/index.html";
+    private static final String PS_READER = "https://" + APP_HOST + PS_PATH;
     private static final String EM_READER = "https://" + APP_HOST + "/assets/public/assets/emstudy/index.html";
     private static final String EM_PLAIN = "https://" + APP_HOST + "/assets/public/assets/emstudy/plain.html";
     private static final String EM_CLOSE = "/assets/public/index.html";
@@ -71,7 +73,8 @@ public final class MainActivity extends Activity {
 
     private static boolean isReaderRoute(Uri uri) {
         if (!isTrustedAppUri(uri)) return false;
-        return "/assets/public/assets/emstudy/index.html".equals(uri.getPath())
+        return PS_PATH.equals(uri.getPath())
+                || "/assets/public/assets/emstudy/index.html".equals(uri.getPath())
                 || "/assets/public/assets/emstudy/plain.html".equals(uri.getPath());
     }
 
@@ -104,7 +107,8 @@ public final class MainActivity extends Activity {
         webView.setVisibility(View.INVISIBLE);
         reader.requestFocus();
         String anchor = uri.getFragment();
-        String base = "/assets/public/assets/emstudy/plain.html".equals(uri.getPath()) ? EM_PLAIN : EM_READER;
+        String base = PS_PATH.equals(uri.getPath()) ? PS_READER
+                : "/assets/public/assets/emstudy/plain.html".equals(uri.getPath()) ? EM_PLAIN : EM_READER;
         reader.loadUrl(base + (anchor != null && anchor.matches("[a-zA-Z0-9_-]{1,48}") ? "#" + anchor : ""));
     }
 

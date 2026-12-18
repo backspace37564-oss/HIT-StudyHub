@@ -181,3 +181,19 @@ test('device routing preserves all 128 static video links and the P5 timestamp',
   assert.equal(x.d.querySelectorAll('iframe').length,0);
   await settle();x.w.close();
 });
+
+test('power study: all videos, example gates, formula cards and closed exam', () => {
+let html=read('../psstudy/index.html').replace('<script src="../emstudy/open-video.js"></script>',()=>'<script>'+read('open-video.js')+'</script>')
+const errors=[],v=new VirtualConsole();v.on('jsdomError',e=>errors.push(e.message))
+const w=new JSDOM(html,{url:'https://example.org/assets/psstudy/index.html',runScripts:'dangerously',virtualConsole:v,beforeParse(w){w.scrollTo=()=>{}}}).window
+const d=w.document
+assert.equal(errors.length,0,errors.join())
+let q=0,t=0,n=0
+for(let i=0;i<6;i++){
+let u=w.eval('units['+i+']')
+for(let j=0;j<u[7].length+u[8].length;j++){w.goto('v-'+i+'-'+j);let a=d.querySelector('#padBili');assert.equal(a.target,'_blank');assert.ok(a.href.includes('?p='+[...u[7],...u[8]][j][1]+'&t=0'));n++}
+for(let j=0;j<u[6].length;j++){w.goto('q-'+i+'-'+j);d.querySelector('.row').click();assert.ok(d.querySelector('#why').textContent);q+=d.querySelectorAll('article').length;assert.doesNotMatch(d.body.textContent,/undefined|\[object Object\]|NaN|\[\[ANCHOR/)}
+w.goto('f-'+i);t+=d.querySelectorAll('math').length;assert.ok(d.querySelector('math'))}
+w.goto('exam');assert.equal(d.querySelectorAll('article').length,6);w.start();w.goto('all');assert.equal(d.querySelectorAll('article').length,23);assert.equal(d.querySelectorAll('img').length,5);assert.equal(errors.length,0,errors.join())
+assert.deepEqual([q,t,n],[65,71,30]);w.close()
+});

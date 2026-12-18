@@ -1,6 +1,6 @@
 {
-  "version": "1.9.6",
-  "androidVersionCode": 10906,
+  "version": "1.9.7",
+  "androidVersionCode": 10907,
   "webRoots": [
     "index.html",
     "bootstrap.html",

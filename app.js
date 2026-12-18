@@ -1,6 +1,7 @@
 // Generated from web/main.mjs by tools/build_web.py
 (() => {
   // web/electric-study.mjs
+  var powerHome = "assets/psstudy/index.html";
   var readerHome = "assets/emstudy/index.html";
   var filename = "电机学_平板版_分值与视频详解.pdf";
   var pdfUrl = "assets/course-library/em-161.pdf?title=" + encodeURIComponent(filename);
@@ -15,6 +16,21 @@
   };
   function renderElectricStudy(panel, android, subject, chapterId) {
     if (!panel) return;
+    if (subject === "power_system_analysis") {
+      const i = /^ch[1-6]$/.test(chapterId) ? Number(chapterId.slice(2)) - 1 : 0;
+      const name = ["元件与标幺制", "潮流与导纳矩阵", "调频与调压", "三相短路与暂态", "序网与不对称短路", "稳定性"][i];
+      panel.hidden = false;
+      panel.classList.add("em-active");
+      panel.innerHTML = `<div class="em-intro"><b>电分速通</b><span>${name} · 看课、例题与闭卷自测</span></div>
+      <div class="em-entry-actions">
+        <a class="em-start" id="emOpen" href="${powerHome}">六章总览</a>
+        <a id="psVideo" href="${powerHome}#v-${i}-0">本章视频</a>
+        <a id="psQuestion" href="${powerHome}#q-${i}-0">例题带学</a>
+        <a id="psFormula" href="${powerHome}#f-${i}">公式自测</a>
+        <a id="psExam" href="${powerHome}#exam">闭卷小测</a>
+      </div>`;
+      return;
+    }
     const electric = subject === "electric_machines";
     const [part, exercise, title, share, level] = chapters[chapterId] || chapters.ch1;
     panel.hidden = false;
@@ -33,7 +49,8 @@
     let frame, layer, previousFocus, historyEntry = false;
     const readerPath = new URL(readerHome, location.href);
     const plainPath = new URL("plain.html", readerPath);
-    const allowed = (url) => url.origin === readerPath.origin && [readerPath.pathname, plainPath.pathname].includes(url.pathname);
+    const psPath = new URL(powerHome, location.href);
+    const allowed = (url) => url.origin === readerPath.origin && [readerPath.pathname, plainPath.pathname, psPath.pathname].includes(url.pathname);
     const body = document.body;
     const host = document.querySelector(".main-container");
     const topbar = document.querySelector(".topbar");
@@ -93,13 +110,14 @@
       layer.className = "em-reader";
       layer.setAttribute("role", "dialog");
       layer.setAttribute("aria-modal", "true");
-      layer.setAttribute("aria-label", "电机学速通");
+      const power = new URL(anchor.href).pathname === psPath.pathname;
+      layer.setAttribute("aria-label", power ? "电分速通" : "电机学速通");
       layer.innerHTML = `<div class="em-load"><button type="button">返回题库</button>
       <a target="_blank" rel="noopener" href="${anchor.href}">单独打开讲义</a>
-      <a href="${pdfUrl}" download="${filename}">保存 PDF</a></div>`;
+      ${power ? "" : `<a href="${pdfUrl}" download="${filename}">保存 PDF</a>`}</div>`;
       layer.querySelector("button").addEventListener("click", () => dismiss());
       frame = document.createElement("iframe");
-      frame.title = "电机学速通 · 七章视频与练习";
+      frame.title = power ? "电分速通 · 六章视频与练习" : "电机学速通 · 七章视频与练习";
       frame.referrerPolicy = "no-referrer";
       frame.addEventListener("load", frameReady);
       frame.src = anchor.href;
@@ -1079,7 +1097,7 @@
     const APP_CONFIG = window.APP_CONFIG || {
       appName: "巴比伦",
       appSubtitle: "BABYLON // ARCHIVE",
-      version: "1.9.6",
+      version: "1.9.7",
       githubOwner: "backspace37564-oss",
       githubRepo: "HIT-StudyHub",
       author: "backspace37564-oss"

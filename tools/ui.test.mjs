@@ -720,6 +720,11 @@ test('electric study links follow the selected chapter without affecting the que
   switchTo('power_system_analysis');
   assert.ok(visible('#emOpen'));
   assert.equal(d.querySelector('#emVideo'), null);
+  assert.equal($('#emOpen').href, host + 'assets/psstudy/index.html');
+  assert.match($('#psVideo').href, /#v-[0-5]-0$/);
+  click('#psQuestion');
+  assert.match($('.em-reader iframe').src, /psstudy\/index.html#q-[0-5]-0$/);
+  click('.em-reader .em-load button');
   switchTo('auto_control');
   assert.equal(d.querySelector('#emQuestion'), null);
 });
