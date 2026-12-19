@@ -1,6 +1,6 @@
 // Generated from web/service-worker.js by tools/build_web.py
 const CACHE_PREFIX = 'babylon-archive-';
-const CACHE_NAME = CACHE_PREFIX + 'v1.9.11';
+const CACHE_NAME = CACHE_PREFIX + 'v1.9.12';
 const CORE_ASSETS = [
   "./app.js",
   "./assets/app.ico",
@@ -72,6 +72,7 @@ const CORE_ASSETS = [
   "./assets/emstudy/img/orig-triangle.svgz",
   "./assets/emstudy/img/orig-volt.svgz",
   "./assets/emstudy/index.html",
+  "./assets/emstudy/lab.js",
   "./assets/emstudy/open-video.js",
   "./assets/emstudy/plain.css",
   "./assets/emstudy/plain.html",

@@ -192,12 +192,12 @@ let q=0,t=0,n=0
 for(let i=0;i<6;i++){
 let u=w.eval('units['+i+']')
 for(let j=0;j<u[7].length+u[8].length;j++){w.goto('v-'+i+'-'+j);let a=d.querySelector('#padBili');assert.equal(a.target,'_blank');assert.ok(a.href.includes('?p='+[...u[7],...u[8]][j][1]+'&t=0'));n++}
-for(let j=0;j<u[6].length;j++){w.goto('q-'+i+'-'+j);d.querySelector('.row').click();assert.ok(d.querySelector('#why').textContent);for(const item of d.querySelectorAll('article'))assert.ok(item.querySelector('.note').textContent.trim());q+=d.querySelectorAll('article').length;assert.doesNotMatch(d.body.textContent,/undefined|\[object Object\]|NaN|\[\[ANCHOR/)}
+for(let j=0;j<u[6].length;j++){w.goto('q-'+i+'-'+j);d.querySelector('.row').click();assert.ok(d.querySelector('#why').textContent);for(const item of d.querySelectorAll('article'))assert.ok(item.querySelector('.note').textContent.trim());q+=d.querySelectorAll('article').length;assert.doesNotMatch(d.querySelector('#page').textContent,/undefined|\[object Object\]|NaN|\[\[ANCHOR/)}
 w.goto('f-'+i);t+=d.querySelectorAll('math').length;assert.ok(d.querySelector('math'))}
 w.goto('exam');assert.equal(d.querySelectorAll('article').length,6);w.start();w.goto('all');assert.equal(d.querySelectorAll('article').length,23);assert.equal(d.querySelectorAll('img').length,5);assert.equal(errors.length,0,errors.join())
 w.goto('focus');
-assert.match(d.body.textContent,/22EE31004/);
-assert.match(d.body.textContent,/深圳校区/);
+assert.match(d.querySelector('#page').textContent,/22EE31004/);
+assert.match(d.querySelector('#page').textContent,/深圳校区/);
 assert.match(d.querySelector('article').textContent,/PQ 分解/);
 assert.equal(d.querySelectorAll('article').length,10);
 for (const a of d.querySelectorAll('article')) assert.equal(a.querySelectorAll('details:not([open])').length,2);
@@ -239,3 +239,42 @@ assert.equal(d.querySelectorAll('article:not([hidden])').length,1);
 assert.deepEqual([q,t],[answers,math]);assert.ok(n>0);
 assert.equal(errors.length,0,errors.join());w.close()
 });
+
+for(const [course,number] of [['ps',9],['tm',5],['ph',5],['em',7]]){
+  test(course+' interactive labs and study loop',()=>{
+    const errors=[],v=new VirtualConsole();v.on('jsdomError',e=>errors.push(e.message));
+    let html=read('../'+course+'study/index.html').replace(/<script src="(?:\.\.\/emstudy\/)?([^"]+\.js)"([^>]*)><\/script>/g,(_,name,attrs)=>'<script'+attrs+'>'+read(name)+'</script>');
+    const w=new JSDOM(html,{url:'https://example.org/assets/'+course+'study/index.html',runScripts:'dangerously',virtualConsole:v,beforeParse(w){
+      w.scrollTo=()=>{};
+      w.HTMLDialogElement.prototype.showModal=function(){this.open=true};
+      w.HTMLDialogElement.prototype.close=function(){this.open=false};
+    }}).window;
+    const q=s=>w.document.querySelector(s),all=s=>Array.from(w.document.querySelectorAll(s));
+    assert.equal(errors.length,0,errors.join());
+    q('[data-lab]').click();
+    assert.equal(all('#studyLab [data-mode]').length,number);
+    for(const m of all('#studyLab [data-mode]')){
+      m.click();
+      const x=q('#studyLab input');
+      for(const value of [x.min,x.max]){
+        x.value=value;x.dispatchEvent(new w.Event('input',{bubbles:true}));
+        assert.doesNotMatch(q('#studyLab').innerHTML,/NaN|Infinity|undefined/);
+        assert.ok(q('#studyLab svg circle'));
+      }
+    }
+    q('#studyLab [data-close]').click();
+    if(course!=='em'){
+      w.goto('f-0');q('#page button[onclick*="quiz-target"]').click();
+      const formula=q('.quiz-target');formula.click();assert.ok(formula.classList.contains('on'));
+      w.goto('q-0-0');
+      const first=q('article details:last-child');first.open=true;first.querySelector('nav button').click();
+      assert.ok(!first.querySelector('[data-part]').hidden);assert.ok(first.querySelector('.note').hidden);
+      all('#page button').find(t=>t.textContent==='本题视频').click();
+      q('#fromVid').click();assert.ok(q('article details:last-child').open);
+      q('#again').click();w.goto('home');assert.match(q('#page').textContent,/例题重练/);
+      w.goto('exam');assert.equal(all('article').length,6);
+      q('article nav button:last-child').click();assert.match(q('#summaryScore').textContent,/待重练 1/);
+    }
+    assert.equal(errors.length,0,errors.join());w.close();
+  });
+}

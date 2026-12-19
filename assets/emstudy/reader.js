@@ -191,6 +191,7 @@ function backToBook(id,which){
  jump(dest);
  document.title='电机学 · '+dest.toUpperCase()+' · 连续详解';
 }
+window.emLabReturn=id=>backToBook(id,"quiz");
 function selectHome(methods=false){
  padLesson=null;fromQuestion='';
  const k=cKeys.includes(state.active)?state.active:'T';

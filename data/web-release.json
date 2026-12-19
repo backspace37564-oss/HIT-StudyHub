@@ -1,5 +1,5 @@
 {
-  "version": "1.9.11",
+  "version": "1.9.12",
   "roots": [
     "index.html",
     "bootstrap.html",
@@ -106,6 +106,7 @@
     "assets/emstudy/img/orig-triangle.svgz",
     "assets/emstudy/img/orig-volt.svgz",
     "assets/emstudy/index.html",
+    "assets/emstudy/lab.js",
     "assets/emstudy/open-video.js",
     "assets/emstudy/plain.css",
     "assets/emstudy/plain.html",
