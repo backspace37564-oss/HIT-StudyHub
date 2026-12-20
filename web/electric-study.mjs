@@ -27,10 +27,11 @@ export function renderElectricStudy(panel, android, subject, chapterId) {
     const name = ['元件与标幺制','潮流与导纳矩阵','调频与调压','三相短路与暂态','序网与不对称短路','稳定性'][i];
     panel.hidden = false;
     panel.classList.add('em-active');
-    panel.innerHTML = `<div class="em-intro"><b>电分速通</b><span>${name} · 看课、例题与闭卷自测</span></div>
+    panel.innerHTML = `<div class="em-intro"><b>电分速通</b><span>${name} · 先看群卷视频，按题练习</span></div>
       <div class="em-entry-actions">
-        <a class="em-start" id="emOpen" href="${powerHome}">六章总览</a>
-        <a id="psVideo" href="${powerHome}#v-${i}-0">本章视频</a>
+        <a class="em-start" id="psRush" href="${powerHome}#rush">群卷视频</a>
+        <a id="emOpen" href="${powerHome}">六章总览</a>
+        <a id="psVideo" href="${powerHome}#v-${i}-0">原章视频</a>
         <a id="psQuestion" href="${powerHome}#q-${i}-0">例题带学</a>
         <a id="psFormula" href="${powerHome}#f-${i}">公式自测</a>
         <a id="psExam" href="${powerHome}#exam">闭卷小测</a>

@@ -278,3 +278,43 @@ for(const [course,number] of [['ps',9],['tm',5],['ph',5],['em',7]]){
     assert.equal(errors.length,0,errors.join());w.close();
   });
 }
+
+
+test('power tablet: group video sequence, intervals, progress and old course links', () => {
+  const errors = [];
+  const html = read('../psstudy/index.html').replace('<script src="../emstudy/open-video.js"></script>',
+    () => '<script>' + read('open-video.js') + '</script>');
+  const v = new VirtualConsole();
+  v.on('jsdomError', e => errors.push(e.message));
+  const w = new JSDOM(html, {
+    url: 'https://example.org/assets/psstudy/index.html#rush',
+    runScripts: 'dangerously', virtualConsole: v, beforeParse(w) { w.scrollTo = () => {}; }
+  }).window;
+  try {
+    const d = w.document;
+    const tracks = w.eval('rushData');
+    assert.equal(tracks.length, 18);
+    assert.equal(w.eval('rushTotals().total'), 10682);
+    assert.equal(new Set(tracks.map(x => x.g)).size, 6);
+    tracks.forEach((t, i) => {
+      w.goto('rush-' + i);
+      const url = new URL(d.querySelector('#padBili').href);
+      assert.equal(url.hostname, 'www.bilibili.com');
+      assert.equal(url.pathname, '/video/' + t.bv + '/');
+      assert.equal(+url.searchParams.get('p'), t.p);
+      assert.equal(+url.searchParams.get('t'), t.fromSec);
+      assert.ok(t.toSec > t.fromSec);
+      assert.equal(d.querySelector('#rushRange').textContent.includes('看到完'), t.full);
+      assert.ok(d.querySelector('#rushPractice [data-ex]'));
+    });
+    w.goto('rush-1');
+    d.querySelector('#rushNext').click();
+    assert.ok(d.querySelector('[data-ex="c3"]'));
+    assert.equal(w.eval('rushTotals().n'), 1);
+    assert.equal(w.eval('Object.keys(state.seen).length'), 0);
+    w.goto('home');
+    d.querySelector('#psFast').click();
+    assert.equal(w.eval('here'), 'rush-2');
+    assert.equal(errors.length, 0, errors.join());
+  } finally { w.close(); }
+});
