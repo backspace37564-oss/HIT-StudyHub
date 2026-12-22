@@ -1,0 +1,92 @@
+/* Shared by the archive, standalone readers and the practice dialog. */
+@media screen {
+  :root[data-bb-theme="light"] { color-scheme: light; }
+  :root[data-bb-theme="dark"] { color-scheme: dark; }
+  [data-bb-appearance]:not(:empty) {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    gap: 6px;
+    min-width: 38px;
+    min-height: 40px;
+    padding: 0 9px;
+    border-radius: 7px;
+    border: 1px solid var(--line, #71858c);
+    background: var(--card, transparent);
+    color: var(--sea, inherit);
+    font: 600 14px/1.3 system-ui, sans-serif;
+    white-space: nowrap;
+    cursor: pointer;
+    box-sizing: border-box;
+  }
+  [data-bb-appearance]:not(:empty)::before {
+    content: '';
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1.6px solid currentColor;
+    background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+    box-sizing: border-box;
+    transform: rotate(-32deg);
+  }
+  [data-bb-appearance]:has(select:focus-visible) { outline: 2px solid currentColor; outline-offset: -2px; }
+  [data-bb-appearance] select {
+    position: absolute !important;
+    inset: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    opacity: 0;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  .topbar [data-bb-appearance], #bbNav [data-bb-appearance] {
+    color: #e0e9f0;
+    border-color: #485965;
+    background: transparent;
+    font-size: 13px;
+    min-height: 36px;
+  }
+  :root[data-bb-theme="dark"] :is(.q-figure-box img, .lightbox-body img, figure img, .zoom img, #zoom img, #lens img, img[data-graphic]) {
+    /* Keep the original ink and phase colours. No blanket image inversion. */
+    filter: brightness(.80);
+  }
+  :root[data-bb-theme="dark"] .row.go {
+    background: var(--soft);
+    color: var(--sea);
+    border-color: var(--sea);
+    box-shadow: inset 3px 0 var(--sea);
+  }
+  body > header > [data-bb-appearance] { order: 1; }
+  #psMockDialog, #psMockDialog iframe {
+    color: var(--ink);
+    background: var(--bg);
+    color-scheme: inherit;
+  }
+  #psMockDialog > div { background: var(--card); }
+  #psMockDialog [data-bb-appearance] { margin: 0 8px 0 auto; }
+  #psMockDialog > div > button { font-size: 14px; padding: 5px 9px; }
+}
+@media screen and (min-width: 621px) and (max-width: 970px) {
+  body > header:has(#bbReturn) { gap: 6px; padding: 12px; }
+  body > header:has(#bbReturn) :is(button, a, [data-bb-appearance]) {
+    font-size: 14px;
+    padding: 6px 9px;
+  }
+}
+@media screen and (min-width: 621px) and (max-width: 795px) {
+  body > header:has(#bbReturn) > b { flex-basis: 100%; }
+}
+@media screen and (max-width: 700px) {
+  .topbar [data-bb-appearance] span, #bbNav [data-bb-appearance] span { display: none; }
+}
+@media screen and (max-width: 500px) {
+  #psMockDialog [data-bb-appearance] span { display: none; }
+  [data-bb-appearance]:not(:empty) { min-height: 36px; font-size: 13px; }
+}
+@media print { [data-bb-appearance] { display: none !important; } }

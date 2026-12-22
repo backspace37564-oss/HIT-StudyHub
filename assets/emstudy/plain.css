@@ -1,4 +1,4 @@
-/* The continuous edition has no scripts, overlays, JavaScript controls or external book references. */
+/* Continuous reading remains usable without the appearance and video scripts. */
 html{scroll-padding-top:calc(var(--bbnav) + 12px)}
 body{padding:calc(var(--bbnav) + 16px) 10px 38px;overflow-x:hidden}
 #allbooks,.bbArea{width:min(100%,850px);max-width:100%;margin:0 auto}

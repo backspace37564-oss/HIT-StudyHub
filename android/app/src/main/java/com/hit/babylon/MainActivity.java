@@ -102,7 +102,7 @@ public final class MainActivity extends Activity {
         settings.setBuiltInZoomControls(true);
         settings.setDisplayZoomControls(false);
         settings.setUserAgentString(webView.getSettings().getUserAgentString());
-        reader.setBackgroundColor(isStudyNight() ? 0xFF0C161E : 0xFFF2F5F5);
+        reader.setBackgroundColor(0xFF101A21);
         reader.setWebViewClient(createWebViewClient());
         reader.setWebChromeClient(new WebChromeClient());
         studyView = reader;
@@ -128,33 +128,34 @@ public final class MainActivity extends Activity {
         reader.setWebChromeClient(null);
         reader.setWebViewClient(null);
         reader.destroy();
-        if (webView != null) webView.requestFocus();
+        if (webView != null) {
+            syncAppearance(webView);
+            webView.requestFocus();
+        }
     }
 
-    // The host uses a fixed light theme. Pass the real system night mode to
-    // the two packaged reader pages without a JS bridge or a page refresh.
-    private boolean isStudyNight() {
+    // WebView's CSS preference can lag uiMode when the activity stays mounted.
+    private boolean isSystemNight() {
         int mode = getResources().getConfiguration().uiMode;
         return (mode & android.content.res.Configuration.UI_MODE_NIGHT_MASK)
                 == android.content.res.Configuration.UI_MODE_NIGHT_YES;
     }
 
-    private void applyStudyPalette() {
-        final WebView reader = studyView;
-        if (reader == null) return;
-        final boolean dark = isStudyNight();
-        reader.setBackgroundColor(dark ? 0xFF0C161E : 0xFFF2F5F5);
-        final String media = dark ? "screen" : "not all";
-        reader.evaluateJavascript("(function(){var el=document.getElementById('bbNight');"
-                + "if(el&&el.media!=='" + media + "')el.media='" + media + "';})()", null);
+    private void syncAppearance(WebView view) {
+        if (view == null || (view != webView && view != studyView)) return;
+        final boolean dark = isSystemNight();
+        // One-way signal only. The page owns the user's system/light/dark choice
+        // and updates its local child frames without reloading unfinished work.
+        view.evaluateJavascript("window.BabylonAppearance && window.BabylonAppearance.systemNight("
+                + dark + ")", null);
     }
 
     @Override
     public void onConfigurationChanged(android.content.res.Configuration configuration) {
         super.onConfigurationChanged(configuration);
-        applyStudyPalette();
+        syncAppearance(webView);
+        syncAppearance(studyView);
     }
-
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -162,6 +163,8 @@ public final class MainActivity extends Activity {
         if (savedInstanceState != null) pendingCoursePdf = savedInstanceState.getString("coursePdf");
 
         FrameLayout root = new FrameLayout(this);
+        // Android 15 draws transparent system bars over the inset padding.
+        root.setBackgroundColor(0xFF0E0F12);
         root.setLayoutParams(new ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.MATCH_PARENT
@@ -225,7 +228,8 @@ public final class MainActivity extends Activity {
         CookieManager cookieManager = CookieManager.getInstance();
         cookieManager.setAcceptCookie(false);
 
-        webView.setBackgroundColor(0xFFF7F6F2);
+        // A dark loading surface also covers a saved dark override on a light OS.
+        webView.setBackgroundColor(0xFF10151B);
         WebView.setWebContentsDebuggingEnabled(BuildConfig.DEBUG);
     }
 
@@ -323,14 +327,14 @@ public final class MainActivity extends Activity {
             @Override
             public void onPageCommitVisible(WebView view, String url) {
                 super.onPageCommitVisible(view, url);
-                if (view == studyView) applyStudyPalette();
+                syncAppearance(view);
             }
 
             @Override
             public void onPageFinished(WebView view, String url) {
                 super.onPageFinished(view, url);
                 if (view == webView) injectBootstrapScript(view);
-                else if (view == studyView) applyStudyPalette();
+                syncAppearance(view);
             }
         };
     }
@@ -757,9 +761,10 @@ public final class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
-        if (studyView != null) { studyView.onResume(); applyStudyPalette(); }
+        if (studyView != null) { studyView.onResume(); syncAppearance(studyView); }
         if (webView != null) {
             webView.onResume();
+            syncAppearance(webView);
         }
     }
 

@@ -1,9 +1,11 @@
 // Generated from web/service-worker.js by tools/build_web.py
 const CACHE_PREFIX = 'babylon-archive-';
-const CACHE_NAME = CACHE_PREFIX + 'v1.9.13';
+const CACHE_NAME = CACHE_PREFIX + 'v1.9.14';
 const CORE_ASSETS = [
   "./app.js",
   "./assets/app.ico",
+  "./assets/appearance.css",
+  "./assets/appearance.js",
   "./assets/course-library/CC-BY-NC-SA-4.0.txt",
   "./assets/course-library/em-035.html",
   "./assets/course-library/ps-007.html",

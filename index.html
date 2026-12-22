@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#0E0F12" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -11,7 +12,8 @@
   <link rel="icon" type="image/png" href="assets/icon-192.png" />
   <link rel="apple-touch-icon" href="assets/icon-192.png" />
   <link rel="stylesheet" href="vendor/katex.min.css" />
-  <link rel="stylesheet" href="styles.css?v=1.9.13" />
+  <link rel="stylesheet" href="styles.css?v=1.9.14" />
+  <link rel="stylesheet" href="assets/appearance.css"><script src="assets/appearance.js"></script>
 </head>
 <body>
   <!-- 顶部曜石导航栏 -->
@@ -42,10 +44,11 @@
 
       <div class="window-drag-space pywebview-drag-region" hidden></div>
       <div class="topbar-actions">
+        <label data-bb-appearance></label>
         <button class="btn-dark-outline" id="btnStatsModal">进度</button>
         <button class="btn-dark-outline" id="btnBackupModal">备份</button>
         <button class="btn-dark-outline" id="btnAboutModal">
-          <span class="num" id="navVersionText">v1.9.13</span><span class="update-dot hidden" id="navUpdateDot"></span>
+          <span class="num" id="navVersionText">v1.9.14</span><span class="update-dot hidden" id="navUpdateDot"></span>
         </button>
       </div>
       <div class="window-controls" id="windowControls" role="group" aria-label="窗口控制" hidden>
@@ -429,7 +432,7 @@
             <div>
               <h4 id="aboutAppName">巴比伦</h4>
               <p class="about-archive-label">BABYLON // ARCHIVE · LOG 01</p>
-              <p class="muted-text" style="color:var(--oe-dark-muted);">版本 <strong class="num" id="aboutCurVer" style="color:#fff;">v1.9.13</strong> · <span id="aboutRuntimeMode">网页 / PWA 模式</span></p>
+              <p class="muted-text" style="color:var(--oe-dark-muted);">版本 <strong class="num" id="aboutCurVer" style="color:#fff;">v1.9.14</strong> · <span id="aboutRuntimeMode">网页 / PWA 模式</span></p>
             </div>
           </div>
           <div class="about-links">
@@ -511,17 +514,17 @@
 
   <script defer src="vendor/katex.min.js"></script>
   <script defer src="vendor/auto-render.min.js"></script>
-  <script src="data/subjects.js?v=1.9.13"></script>
-  <script src="data/auto_control.js?v=1.9.13"></script>
-  <script src="data/chapter_guides.js?v=1.9.13"></script>
-  <script src="data/electric_machines.js?v=1.9.13"></script>
-  <script src="data/electric_machines_guides.js?v=1.9.13"></script>
-  <script src="data/power_system_analysis.js?v=1.9.13"></script>
-  <script src="data/power_system_analysis_guides.js?v=1.9.13"></script>
-  <script src="data/exam_supplements.js?v=1.9.13"></script>
-  <script src="data/shenzhen_practice.js?v=1.9.13"></script>
-  <script src="data/course_library.js?v=1.9.13"></script>
-  <script src="data/scoring.js?v=1.9.13"></script>
-  <script src="app.js?v=1.9.13"></script>
+  <script src="data/subjects.js?v=1.9.14"></script>
+  <script src="data/auto_control.js?v=1.9.14"></script>
+  <script src="data/chapter_guides.js?v=1.9.14"></script>
+  <script src="data/electric_machines.js?v=1.9.14"></script>
+  <script src="data/electric_machines_guides.js?v=1.9.14"></script>
+  <script src="data/power_system_analysis.js?v=1.9.14"></script>
+  <script src="data/power_system_analysis_guides.js?v=1.9.14"></script>
+  <script src="data/exam_supplements.js?v=1.9.14"></script>
+  <script src="data/shenzhen_practice.js?v=1.9.14"></script>
+  <script src="data/course_library.js?v=1.9.14"></script>
+  <script src="data/scoring.js?v=1.9.14"></script>
+  <script src="app.js?v=1.9.14"></script>
 </body>
 </html>

@@ -115,7 +115,7 @@ style.textContent=`
 #studyLab .labAxis{font:13px/1.5 system-ui;color:var(--muted)}
 #studyLab .labNote{border-top:1px solid var(--line);padding-top:8px;font-size:15px}
 @media(max-width:620px){#studyLab .labGrid{grid-template-columns:1fr;gap:4px}#studyLab .labBody{padding:10px 13px}#studyLab .labRow{gap:5px}#studyLab button{padding:5px 8px}#studyLab svg{max-height:133px}}
-@media(prefers-color-scheme:dark){#studyLab{--paper:#13232c;--line:#36545e;--ink:#e8f1ef;--tone:#7ce1c0;--pale:#19383c;--muted:#abc6c5;--dot:#ffae79}[data-lab]{color:#9ce4d8!important;background:#153938!important}}
+@media screen{:root[data-bb-theme="dark"] #studyLab{--paper:#13232c;--line:#36545e;--ink:#e8f1ef;--tone:#7ce1c0;--pale:#19383c;--muted:#abc6c5;--dot:#ffae79}:root[data-bb-theme="dark"] [data-lab]{color:#9ce4d8!important;background:#153938!important}}
 @media print{#studyLab,[data-lab]{display:none!important}}
 `;
 document.head.append(style);

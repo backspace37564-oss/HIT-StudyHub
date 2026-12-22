@@ -318,3 +318,51 @@ test('power tablet: group video sequence, intervals, progress and old course lin
     assert.equal(errors.length, 0, errors.join());
   } finally { w.close(); }
 });
+
+test('appearance follows Android, honors overrides, and updates embedded exercises in place', async () => {
+  const assets = path.resolve(folder, '..');
+  const source = fs.readFileSync(path.join(assets, 'appearance.js'), 'utf8');
+  const html = fs.readFileSync(path.join(assets, 'psstudy/index.html'), 'utf8');
+  const child = JSON.parse(html.split('f.srcdoc=')[1].split(';if(!d.open)')[0]);
+  for (const doc of [html,child,read('index.html'),read('plain.html'),
+    ...['ph','tm'].map(id=>fs.readFileSync(path.join(assets,id+'study','index.html'),'utf8'))]) {
+    assert.ok(doc.includes('id="bbNight"') && doc.includes('src="../appearance.js"'));
+  }
+  const dom = new JSDOM(html, { url:'https://example.org/assets/psstudy/index.html', runScripts:'outside-only' });
+  const w = dom.window;
+  try {
+    w.eval(source);
+    const frame = w.document.querySelector('#psMockDialog iframe').contentWindow;
+    frame.document.open();
+    frame.document.write(child);
+    frame.document.close();
+    frame.eval(source);
+    await settle();
+    const picker = w.document.querySelector('header [data-bb-appearance] select');
+    const article = frame.document.querySelector('article');
+    const check = dark => {
+      for (const page of [w,frame]) {
+        assert.equal(page.document.documentElement.dataset.bbTheme, dark?'dark':'light');
+        assert.equal(page.document.getElementById('bbNight').media, dark?'screen':'not all');
+      }
+      assert.ok(article && article === frame.document.querySelector('article'));
+    };
+    const select = value => {
+      picker.value = value;
+      picker.dispatchEvent(new w.Event('change'));
+    };
+    w.BabylonAppearance.systemNight(true);
+    check(true);
+    select('light');
+    check(false);
+    w.BabylonAppearance.systemNight(false);
+    select('dark');
+    check(true);
+    w.BabylonAppearance.systemNight(false);
+    check(true);
+    select('system');
+    check(false);
+    w.BabylonAppearance.systemNight(true);
+    check(true);
+  } finally { w.close(); }
+});
