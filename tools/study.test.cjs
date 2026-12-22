@@ -366,3 +366,59 @@ test('appearance follows Android, honors overrides, and updates embedded exercis
     check(true);
   } finally { w.close(); }
 });
+
+test('power systems beginner route covers seven stages, preserves existing study history and links all mock items', () => {
+  const html = fs.readFileSync(path.resolve(folder,'../psstudy/index.html'),'utf8');
+  const errors = [];
+  const console = new VirtualConsole();
+  console.on('jsdomError',e=>errors.push(e.message));
+  const dom = new JSDOM(html, { url:'https://example.org/assets/psstudy/index.html#learn',
+    runScripts:'dangerously', virtualConsole:console, beforeParse(w){
+      w.scrollTo=()=>{};
+      w.localStorage.setItem('ps.2026.v1',JSON.stringify({rushAt:4,last:'q-2-0',seen:{old:1},done:{E01:1},speed:1.5}));
+    }});
+  const w=dom.window,d=w.document,q=s=>d.querySelector(s);
+  try {
+    const entries=Array.from(w.eval('pathLessons')),linked=new Set();
+    const nested=JSON.parse(html.split('f.srcdoc=')[1].split(';if(!d.open)')[0]);
+    const expected=new Set(Array.from(nested.matchAll(/"id":\s*"([csp]\d+)"/g),m=>m[1]));
+    assert.equal(expected.size,49);
+    assert.equal(entries.length,30);
+    assert.equal(w.eval('pathStats().total'),19970);
+    assert.equal(new Set(entries.map(t=>t.g)).size,7);
+    assert.equal(new Set(entries.map(t=>t.code)).size,30);
+    assert.deepEqual(Array.from(w.eval('pathDays.flatMap(d=>d.slots).filter(a=>a[3]).flatMap(a=>Array.from({length:a[4]-a[3]+1},(_,j)=>a[3]+j))')),entries.map(t=>t.n));
+    for(const t of entries){
+      assert.equal(q('h1').textContent,t.title);
+      const url=new URL(q('#padBili').href);
+      assert.equal(url.hostname,'www.bilibili.com');
+      assert.equal(url.pathname,'/video/'+t.bv+'/');
+      assert.equal(+url.searchParams.get('p'),t.p);
+      assert.equal(+url.searchParams.get('t'),t.fromSec);
+      assert.equal(t.sec,t.toSec-t.fromSec);
+      assert.equal(q('#pathRange').textContent.includes('看到完'),t.full);
+      assert.equal(q('#pathAnswer').open,false);
+      assert.ok(q('#pathAnswer p').textContent.length>10);
+      if(t.more)assert.ok(q('.pathMore article'));
+      d.querySelectorAll('[data-path-ex]').forEach(el=>linked.add(el.dataset.pathEx));
+      if(t.n===1) q('[data-grade="redo"]').click();
+      q('#pathNext').click();
+    }
+    assert.deepEqual(linked,expected);
+    assert.equal(w.eval('pathStats().n'),30);
+    assert.equal(w.eval('pathStats().ok'),0);
+    assert.equal(w.eval('pathStats().redo.length'),1);
+    assert.equal(w.eval('here'),'finish');
+    w.goto('plan');assert.equal(d.querySelectorAll('.pathSlot').length,12);q('#slotgrid').click();
+    w.goto('learn');assert.equal(w.eval('here'),'learn-30');
+    w.goto('learn-1');q('[data-grade="ok"]').click();
+    assert.equal(w.eval('pathStats().ok'),1);
+    assert.equal(w.eval('pathStats().redo.length'),0);
+    const state=JSON.parse(w.localStorage.getItem('ps.2026.v1'));
+    assert.equal(state.rushAt,4);assert.equal(state.last,'q-2-0');assert.equal(state.speed,1.5);
+    assert.deepEqual(state.done,{E01:1});assert.deepEqual(state.seen,{old:1});assert.equal(state.pathBlocks.grid,true);
+    w.goto('rush');assert.equal(w.eval('here'),'rush-4');
+    w.goto('learn-31');assert.equal(w.eval('here'),'home');
+    assert.deepEqual(errors,[]);
+  }finally{w.close()}
+});

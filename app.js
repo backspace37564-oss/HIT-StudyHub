@@ -27,9 +27,11 @@
       const name = ["元件与标幺制", "潮流与导纳矩阵", "调频与调压", "三相短路与暂态", "序网与不对称短路", "稳定性"][i];
       panel.hidden = false;
       panel.classList.add("em-active");
-      panel.innerHTML = `<div class="em-intro"><b>电分速通</b><span>${name} · 先看群卷视频，按题练习</span></div>
+      panel.innerHTML = `<div class="em-intro"><b>电分速通</b><span>${name} · 初学从第 1 段开始，复习用群卷视频</span></div>
       <div class="em-entry-actions">
-        <a class="em-start" id="psRush" href="${powerHome}#rush">群卷视频</a>
+        <a class="em-start" id="psLearn" href="${powerHome}#learn">从零学</a>
+        <a id="psPlan" href="${powerHome}#plan">两天安排</a>
+        <a id="psRush" href="${powerHome}#rush">群卷视频</a>
         <a id="emOpen" href="${powerHome}">六章总览</a>
         <a id="psVideo" href="${powerHome}#v-${i}-0">原章视频</a>
         <a id="psQuestion" href="${powerHome}#q-${i}-0">例题带学</a>
@@ -1109,7 +1111,7 @@
     const APP_CONFIG = window.APP_CONFIG || {
       appName: "巴比伦",
       appSubtitle: "BABYLON // ARCHIVE",
-      version: "1.9.14",
+      version: "1.9.15",
       githubOwner: "backspace37564-oss",
       githubRepo: "HIT-StudyHub",
       author: "backspace37564-oss"
