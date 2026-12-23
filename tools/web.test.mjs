@@ -33,6 +33,16 @@ test('each bundled subject has its original questions and valid chapter referenc
   }
 });
 
+test('bundled question sources never expose absolute local filesystem paths', () => {
+  for (const bank of Object.values(banks)) {
+    for (const question of bank.questions) {
+      const source = question.sourceFile ?? '';
+      assert.equal(/^(?:[a-z]:[\\/]|[\\/]|file:)/i.test(source.trim()), false,
+        'Local filesystem path in question ' + question.id);
+    }
+  }
+});
+
 test('exam intake has traceable references, offline figures and valid objective keys', () => {
   const assetList = new Set(JSON.parse(read('data/web-release.json')).files);
   let imported = 0;
