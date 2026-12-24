@@ -1,10 +1,6 @@
 // The question bank splits transformers into two chapters. The course
 // combines them and has a separate foundation chapter. Keep bank IDs stable.
-const finals = [
-  ['assets/tmstudy/index.html', '理论力学 F'],
-  ['assets/phstudy/index.html', '大学物理 B2']
-];
-const finalsLinks = finals.map(([url, label]) => `<a href="${url}">${label} 速通</a>`).join('');
+import { courseHomes } from './subject-courses.mjs';
 const powerHome = 'assets/psstudy/index.html';
 const readerHome = 'assets/emstudy/index.html';
 const filename = '电机学_平板版_分值与视频详解.pdf';
@@ -37,7 +33,6 @@ export function renderElectricStudy(panel, android, subject, chapterId) {
         <a id="psQuestion" href="${powerHome}#q-${i}-0">例题带学</a>
         <a id="psFormula" href="${powerHome}#f-${i}">公式自测</a>
         <a id="psExam" href="${powerHome}#exam">闭卷小测</a>
-        ${finalsLinks}
       </div>`;
     return;
   }
@@ -52,7 +47,6 @@ export function renderElectricStudy(panel, android, subject, chapterId) {
       ${electric ? `<a id="emVideo" href="${readerHome}#${part}">本章视频</a>
         <a id="emQuestion" href="${readerHome}#quiz-${exercise}">先练 ${exercise.toUpperCase()}</a>
         <a id="emExport" href="${pdfUrl}" ${android ? '' : 'download="' + filename + '"'}>保存 PDF</a>` : ''}
-      ${finalsLinks}
     </div>`;
 }
 
@@ -64,7 +58,7 @@ export function bindElectricStudy(panel, android) {
   const readerPath = new URL(readerHome, location.href);
   const plainPath = new URL('plain.html', readerPath);
   const psPath = new URL(powerHome, location.href);
-  const finalPaths = new Map(finals.map(([u, title]) => [new URL(u, location.href).pathname, title]));
+  const finalPaths = new Map(courseHomes.map(([u, title]) => [new URL(u, location.href).pathname, title]));
   const allowed = url => url.origin === readerPath.origin &&
     [readerPath.pathname, plainPath.pathname, psPath.pathname, ...finalPaths.keys()].includes(url.pathname);
   const body = document.body;
@@ -99,6 +93,7 @@ export function bindElectricStudy(panel, android) {
     const child = frame?.contentDocument;
     const exit = child?.getElementById('bbReturn');
     if (!exit || !allowed(new URL(child.URL))) return;
+    if (finalPaths.has(new URL(child.URL).pathname)) exit.textContent = '返回选科';
     layer.querySelector('.em-load').hidden = true;
     const save = child.getElementById('bbExport');
     if (save) save.download = filename;
@@ -129,6 +124,7 @@ export function bindElectricStudy(panel, android) {
     layer.className = 'em-reader';
     layer.setAttribute('role', 'dialog');
     layer.setAttribute('aria-modal', 'true');
+    const sourcePicker = anchor.closest('#subjectModal');
     const path = new URL(anchor.href).pathname;
     const power = path === psPath.pathname;
     const finalTitle = finalPaths.get(path);
@@ -144,7 +140,8 @@ export function bindElectricStudy(panel, android) {
     frame.src = anchor.href;
     layer.append(frame);
     body.classList.add('em-reading');
-    for (const el of [host, ...topbar.querySelectorAll('.subject-switcher-btn, nav, .topbar-actions')]) {
+    // Lock the picker, but keep its modal stack entry to suspend bank timing.
+    for (const el of sourcePicker ? [sourcePicker] : [host, ...topbar.querySelectorAll('.subject-switcher-btn, nav, .topbar-actions')]) {
       if (el && !el.hasAttribute('inert')) {
         el.setAttribute('inert', '');
         locked.push(el);
@@ -160,13 +157,15 @@ export function bindElectricStudy(panel, android) {
     window.addEventListener('pywebviewready', updateInset);
     layer.querySelector('button').focus({ preventScroll: true });
   }
-  panel.addEventListener('click', event => {
+  const handleOpen = event => {
     const anchor = event.target.closest?.('a[href]');
     if (!anchor || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey ||
         event.shiftKey || event.altKey || !allowed(new URL(anchor.href))) return;
     event.preventDefault();
     open(anchor);
-  });
+  };
+  panel.addEventListener('click', handleOpen);
+  document.getElementById('subjectModalBody')?.addEventListener('click', handleOpen);
   document.addEventListener('keydown', onKey, true);
   window.addEventListener('popstate', () => dismiss(false));
 }

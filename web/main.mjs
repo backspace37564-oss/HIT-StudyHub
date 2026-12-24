@@ -1,3 +1,4 @@
+import { courseChoices } from './subject-courses.mjs';
 import { renderElectricStudy, bindElectricStudy } from './electric-study.mjs';
 import { renderCourseLibrary, renderPapers, renderWrongList } from './library-view.mjs';
 import { escHtml, renderSteps, renderChapterGuide } from './chapter-view.mjs';
@@ -1537,6 +1538,9 @@ import { assembleMock, mockProfile, mockTypeCounts } from './mock-exams.mjs';
   function openSubjectModal() {
     const body = document.getElementById('subjectModalBody');
     body.innerHTML = `
+      <h4 class="picker-heading">速通课程</h4>
+      ${courseChoices()}
+      <h4 class="picker-heading">刷题科目</h4>
       <div class="subject-grid">
         ${SUBJECTS.map(s => {
           const isCur = s.id === activeSubject.id;
@@ -1875,6 +1879,7 @@ import { assembleMock, mockProfile, mockTypeCounts } from './mock-exams.mjs';
     else chapterSidebarMedia.addListener(handleSidebarMediaChange);
     document.addEventListener('keydown', event => {
       const activeModal = modalStack.length ? document.getElementById(modalStack[modalStack.length - 1]) : null;
+      if (document.body.classList.contains('em-reading')) return;
       if (event.key === 'Escape' && activeModal) {
         event.preventDefault();
         setModalVisibility(activeModal.id, false);
@@ -2178,6 +2183,7 @@ import { assembleMock, mockProfile, mockTypeCounts } from './mock-exams.mjs';
     refreshShelf();
     scheduleReviewRefresh();
     if (location.hash === '#papers') switchView('papers');
+    if (location.hash === '#subjects') openSubjectModal();
     await detectDesktopHost();
     registerPwa();
     if (isAndroidApp) {

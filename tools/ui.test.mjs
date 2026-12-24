@@ -721,15 +721,38 @@ test('electric study links follow the selected chapter without affecting the que
   assert.ok(visible('#emOpen'));
   assert.equal(d.querySelector('#emVideo'), null);
   assert.equal($('#emOpen').href, host + 'assets/psstudy/index.html');
-  for(const course of ['tmstudy','phstudy']){
-    click('#emStudyEntry a[href*="'+course+'"]');
-    assert.equal($('.em-reader iframe').src, host+'assets/'+course+'/index.html');
-    click('.em-reader .em-load button');
-  }
+  assert.equal(all('#emStudyEntry a[href*="tmstudy"], #emStudyEntry a[href*="phstudy"]').length, 0);
   assert.match($('#psVideo').href, /#v-[0-5]-0$/);
   click('#psQuestion');
   assert.match($('.em-reader iframe').src, /psstudy\/index.html#q-[0-5]-0$/);
   click('.em-reader .em-load button');
   switchTo('auto_control');
   assert.equal(d.querySelector('#emQuestion'), null);
+});
+
+test('each independent course is selectable from every bank without borrowing a bank id', async t => {
+  const { w, d, $, all, click, switchTo, stored } = await app(t, { narrow: true, hosted: true });
+  for (const bank of ['power_system_analysis', 'electric_machines', 'auto_control']) {
+    switchTo(bank);
+    assert.equal(all('#emStudyEntry a[href*="tmstudy"],#emStudyEntry a[href*="phstudy"]').length, 0);
+    const keep = JSON.stringify(stored());
+    click('#btnSubjectModal');
+    assert.equal(all('#subjectModal .course-choice').length, 2);
+    for (const course of ['tm','ph']) {
+      const sel = '[data-course-choice="' + course + '"] ';
+      const home = 'https://example.org/HIT-StudyHub/assets/' + course + 'study/index.html';
+      assert.deepEqual(all(sel + 'a').map(a => a.href), ['', '#learn', '#plan', '#mock'].map(hash => home + hash));
+      for (const a of all(sel + 'a')) {
+        a.focus();a.click();
+        assert.equal($('.em-reader iframe').src, a.href);
+        assert.ok($('#subjectModal').hasAttribute('inert'));
+        click('.em-reader .em-load button');
+        assert.ok(!$('#subjectModal').hasAttribute('inert'));
+        assert.equal(d.activeElement, a);
+        assert.equal(JSON.stringify(stored()), keep);
+      }
+    }
+    click('button[data-close-modal="subjectModal"]');
+    assert.equal($('#subjectModal').getAttribute('aria-hidden'),'true');
+  }
 });

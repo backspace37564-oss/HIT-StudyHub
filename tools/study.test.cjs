@@ -209,9 +209,13 @@ w.chooseFocus(0);
 assert.deepEqual([q,t,n],[65,71,30]);w.close()
 });
 
-for(const [course,chapters,count,figs,answers,math] of [['tmstudy',5,22,6,62,72],['phstudy',4,31,2,89,103]])
+const loadIndependentCourse = dir => read('../'+dir+'/index.html')
+  .replace(/<script src="([^"]+\.js)"([^>]*)><\/script>/g, (_,name,attrs) =>
+    '<script'+attrs+'>'+read('../'+dir+'/'+name)+'</script>')
+
+for(const [course,chapters,count,figs,answers,math] of [['tmstudy',5,22,6,62,91],['phstudy',4,31,2,89,175]])
 test(course + ' study: all videos, example gates, formula cards and closed exam', () => {
-let html=read('../'+course+'/index.html').replace('<script src="../emstudy/open-video.js"></script>',()=>'<script>'+read('open-video.js')+'</script>')
+let html=loadIndependentCourse(course)
 const errors=[],v=new VirtualConsole();v.on('jsdomError',e=>errors.push(e.message))
 const w=new JSDOM(html,{url:'https://example.org/assets/'+course+'/index.html',runScripts:'dangerously',virtualConsole:v,beforeParse(w){w.scrollTo=()=>{}}}).window
 const d=w.document
@@ -221,6 +225,7 @@ for(const button of d.querySelectorAll('#quick button')){
   button.click();assert.ok(d.querySelector('#why'));w.goto('home');
 }
 if(course==='phstudy'){
+  w.goto('bonus');
   [...d.querySelectorAll('button')].find(a=>a.textContent==='薄透镜视频').click();
   assert.match(d.querySelector('#padBili').href,/BV1334y1d769/);
 }
@@ -243,7 +248,7 @@ assert.equal(errors.length,0,errors.join());w.close()
 for(const [course,number] of [['ps',9],['tm',5],['ph',5],['em',7]]){
   test(course+' interactive labs and study loop',()=>{
     const errors=[],v=new VirtualConsole();v.on('jsdomError',e=>errors.push(e.message));
-    let html=read('../'+course+'study/index.html').replace(/<script src="(?:\.\.\/emstudy\/)?([^"]+\.js)"([^>]*)><\/script>/g,(_,name,attrs)=>'<script'+attrs+'>'+read(name)+'</script>');
+    let html=course==='tm'||course==='ph' ? loadIndependentCourse(course+'study') : read('../'+course+'study/index.html').replace(/<script src="(?:\.\.\/emstudy\/)?([^"]+\.js)"([^>]*)><\/script>/g,(_,name,attrs)=>'<script'+attrs+'>'+read(name)+'</script>');
     const w=new JSDOM(html,{url:'https://example.org/assets/'+course+'study/index.html',runScripts:'dangerously',virtualConsole:v,beforeParse(w){
       w.scrollTo=()=>{};
       w.HTMLDialogElement.prototype.showModal=function(){this.open=true};

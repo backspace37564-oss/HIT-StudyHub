@@ -1,6 +1,6 @@
 // Generated from web/service-worker.js by tools/build_web.py
 const CACHE_PREFIX = 'babylon-archive-';
-const CACHE_NAME = CACHE_PREFIX + 'v1.9.15';
+const CACHE_NAME = CACHE_PREFIX + 'v1.9.16';
 const CORE_ASSETS = [
   "./app.js",
   "./assets/app.ico",
@@ -144,9 +144,22 @@ const CORE_ASSETS = [
   "./assets/pages/ky801_p06.png",
   "./assets/pages/ky801_p07.png",
   "./assets/pages/ky801_p08.png",
+  "./assets/phstudy/figures.js",
   "./assets/phstudy/index.html",
+  "./assets/phstudy/p05.webp",
+  "./assets/phstudy/p10.webp",
   "./assets/psstudy/index.html",
+  "./assets/solo/guide.css",
+  "./assets/solo/labs.css",
+  "./assets/solo/labs.js",
+  "./assets/solo/reader.js",
+  "./assets/tmstudy/figures.js",
   "./assets/tmstudy/index.html",
+  "./assets/tmstudy/l08.webp",
+  "./assets/tmstudy/l09.webp",
+  "./assets/tmstudy/l11.webp",
+  "./assets/tmstudy/l17.webp",
+  "./assets/tmstudy/lx2.webp",
   "./bootstrap.html",
   "./data/auto_control.js",
   "./data/bank.js",
@@ -165,8 +178,11 @@ const CORE_ASSETS = [
   "./manifest.json",
   "./styles.css",
   "./sw.js",
+  "./vendor/KaTeX-LICENSE.txt",
   "./vendor/auto-render.min.js",
   "./vendor/fonts/KaTeX_AMS-Regular.woff2",
+  "./vendor/fonts/KaTeX_Caligraphic-Regular.woff2",
+  "./vendor/fonts/KaTeX_Main-Bold.woff2",
   "./vendor/fonts/KaTeX_Main-Italic.woff2",
   "./vendor/fonts/KaTeX_Main-Regular.woff2",
   "./vendor/fonts/KaTeX_Math-BoldItalic.woff2",

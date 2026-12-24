@@ -1,11 +1,29 @@
 // Generated from web/main.mjs by tools/build_web.py
 (() => {
-  // web/electric-study.mjs
-  var finals = [
-    ["assets/tmstudy/index.html", "理论力学 F"],
-    ["assets/phstudy/index.html", "大学物理 B2"]
+  // web/subject-courses.mjs
+  var courses = [
+    { id: "tm", name: "理论力学 F", units: "5 章", lines: "从画受力图到虚位移", examples: 22, papers: 8 },
+    { id: "ph", name: "大学物理 B2", units: "4 篇", lines: "振动波动、光学、热学与量子", examples: 31, papers: 19 }
   ];
-  var finalsLinks = finals.map(([url, label]) => `<a href="${url}">${label} 速通</a>`).join("");
+  var courseHomes = courses.map(({ id, name }) => ["assets/" + id + "study/index.html", name]);
+  function courseChoices() {
+    const rows = courses.map(({ id, name, units, lines, examples, papers }, n) => {
+      const [url] = courseHomes[n];
+      return `<article class="course-choice" data-course-choice="${id}">
+      <div class="subject-card-head"><h4>${name}</h4><span>${units} · ${examples} 组例题</span></div>
+      <p>${lines}</p>
+      <div class="course-links">
+        <a class="enter-course" href="${url}" aria-label="进入${name}">进入课程 <span aria-hidden="true">→</span></a>
+        <a href="${url}#learn" aria-label="${name} 从零学或续看">从零学</a>
+        <a href="${url}#plan" aria-label="${name} 每日安排">每日安排</a>
+        <a href="${url}#mock" aria-label="${name} ${papers} 题整卷训练">整卷</a>
+      </div>
+    </article>`;
+    });
+    return `<div class="course-choices" role="group" aria-label="独立课程">${rows.join("")}</div>`;
+  }
+
+  // web/electric-study.mjs
   var powerHome = "assets/psstudy/index.html";
   var readerHome = "assets/emstudy/index.html";
   var filename = "电机学_平板版_分值与视频详解.pdf";
@@ -37,7 +55,6 @@
         <a id="psQuestion" href="${powerHome}#q-${i}-0">例题带学</a>
         <a id="psFormula" href="${powerHome}#f-${i}">公式自测</a>
         <a id="psExam" href="${powerHome}#exam">闭卷小测</a>
-        ${finalsLinks}
       </div>`;
       return;
     }
@@ -52,7 +69,6 @@
       ${electric ? `<a id="emVideo" href="${readerHome}#${part}">本章视频</a>
         <a id="emQuestion" href="${readerHome}#quiz-${exercise}">先练 ${exercise.toUpperCase()}</a>
         <a id="emExport" href="${pdfUrl}" ${android ? "" : 'download="' + filename + '"'}>保存 PDF</a>` : ""}
-      ${finalsLinks}
     </div>`;
   }
   function bindElectricStudy(panel, android) {
@@ -61,7 +77,7 @@
     const readerPath = new URL(readerHome, location.href);
     const plainPath = new URL("plain.html", readerPath);
     const psPath = new URL(powerHome, location.href);
-    const finalPaths = new Map(finals.map(([u, title]) => [new URL(u, location.href).pathname, title]));
+    const finalPaths = new Map(courseHomes.map(([u, title]) => [new URL(u, location.href).pathname, title]));
     const allowed = (url) => url.origin === readerPath.origin && [readerPath.pathname, plainPath.pathname, psPath.pathname, ...finalPaths.keys()].includes(url.pathname);
     const body = document.body;
     const host = document.querySelector(".main-container");
@@ -95,6 +111,7 @@
       const child = frame?.contentDocument;
       const exit = child?.getElementById("bbReturn");
       if (!exit || !allowed(new URL(child.URL))) return;
+      if (finalPaths.has(new URL(child.URL).pathname)) exit.textContent = "返回选科";
       layer.querySelector(".em-load").hidden = true;
       const save = child.getElementById("bbExport");
       if (save) save.download = filename;
@@ -122,6 +139,7 @@
       layer.className = "em-reader";
       layer.setAttribute("role", "dialog");
       layer.setAttribute("aria-modal", "true");
+      const sourcePicker = anchor.closest("#subjectModal");
       const path = new URL(anchor.href).pathname;
       const power = path === psPath.pathname;
       const finalTitle = finalPaths.get(path);
@@ -137,7 +155,7 @@
       frame.src = anchor.href;
       layer.append(frame);
       body.classList.add("em-reading");
-      for (const el of [host, ...topbar.querySelectorAll(".subject-switcher-btn, nav, .topbar-actions")]) {
+      for (const el of sourcePicker ? [sourcePicker] : [host, ...topbar.querySelectorAll(".subject-switcher-btn, nav, .topbar-actions")]) {
         if (el && !el.hasAttribute("inert")) {
           el.setAttribute("inert", "");
           locked.push(el);
@@ -155,12 +173,14 @@
       window.addEventListener("pywebviewready", updateInset);
       layer.querySelector("button").focus({ preventScroll: true });
     }
-    panel.addEventListener("click", (event) => {
+    const handleOpen = (event) => {
       const anchor = event.target.closest?.("a[href]");
       if (!anchor || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !allowed(new URL(anchor.href))) return;
       event.preventDefault();
       open(anchor);
-    });
+    };
+    panel.addEventListener("click", handleOpen);
+    document.getElementById("subjectModalBody")?.addEventListener("click", handleOpen);
     document.addEventListener("keydown", onKey, true);
     window.addEventListener("popstate", () => dismiss(false));
   }
@@ -1111,7 +1131,7 @@
     const APP_CONFIG = window.APP_CONFIG || {
       appName: "巴比伦",
       appSubtitle: "BABYLON // ARCHIVE",
-      version: "1.9.15",
+      version: "1.9.16",
       githubOwner: "backspace37564-oss",
       githubRepo: "HIT-StudyHub",
       author: "backspace37564-oss"
@@ -2505,6 +2525,9 @@
     function openSubjectModal() {
       const body = document.getElementById("subjectModalBody");
       body.innerHTML = `
+      <h4 class="picker-heading">速通课程</h4>
+      ${courseChoices()}
+      <h4 class="picker-heading">刷题科目</h4>
       <div class="subject-grid">
         ${SUBJECTS.map((s) => {
         const isCur = s.id === activeSubject.id;
@@ -2834,6 +2857,7 @@
       else chapterSidebarMedia.addListener(handleSidebarMediaChange);
       document.addEventListener("keydown", (event) => {
         const activeModal = modalStack.length ? document.getElementById(modalStack[modalStack.length - 1]) : null;
+        if (document.body.classList.contains("em-reading")) return;
         if (event.key === "Escape" && activeModal) {
           event.preventDefault();
           setModalVisibility(activeModal.id, false);
@@ -3166,6 +3190,7 @@
       refreshShelf();
       scheduleReviewRefresh();
       if (location.hash === "#papers") switchView("papers");
+      if (location.hash === "#subjects") openSubjectModal();
       await detectDesktopHost();
       registerPwa();
       if (isAndroidApp) {
