@@ -3,6 +3,7 @@ import { renderElectricStudy, bindElectricStudy } from './electric-study.mjs';
 import { renderCourseLibrary, renderPapers, renderWrongList } from './library-view.mjs';
 import { escHtml, renderSteps, renderChapterGuide } from './chapter-view.mjs';
 import { checkUpdate, applyUpdate } from './update-platform.mjs';
+import { bindNativeUpdate } from './native-update.mjs';
 import { openSubject } from './subjects.mjs';
 import { openProgress, getDefaultBuilderPrefs, ensureSubjectState, importBackup } from './state.mjs';
 import { hasPracticed, questionTypesFor, BIG_TYPES, matchesKnowledgePoint, filterChapterQuestions, getEligiblePoolForType, pickFromPool, shuffle, toggleSource } from './quiz.mjs';
@@ -1112,7 +1113,7 @@ import { assembleMock, mockProfile, mockTypeCounts } from './mock-exams.mjs';
     document.getElementById('runnerPanel').classList.remove('hidden');
     updateRunnerLayout();
     document.getElementById('runnerSessionTitle').textContent = session.paper?.minutes
-      ? `${session.title} · ${session.paper.minutes} 分钟 / 100 分` : session.title;
+      ? `${session.title} · ${session.paper.minutes} 分钟 / ${Object.values(session.paper.points).reduce((a, b) => a + b, 0)} 分` : session.title;
     syncPracticeTimer();
     saveState();
     renderRunnerQuestion(true);
@@ -1607,6 +1608,7 @@ import { assembleMock, mockProfile, mockTypeCounts } from './mock-exams.mjs';
         const info = await resp.json();
         if (info && info.mode === 'desktop') {
           runtime.isDesktopHost = true;
+          bindNativeUpdate(info);
           document.getElementById('aboutRuntimeMode').textContent = 'Windows 桌面客户端（支持一键热更新）';
           setInterval(() => { fetch('/api/ping', { cache: 'no-store' }).catch(() => {}); }, 5000);
           window.addEventListener('beforeunload', () => {

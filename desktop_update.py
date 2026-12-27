@@ -1,15 +1,17 @@
 """Download and switch complete, versioned Babylon web bundles."""
 
 import hashlib
+from http.client import IncompleteRead
 import json
 import os
 import re
 import shutil
 import tempfile
+import time
 import zipfile
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
-from urllib.request import Request
+from urllib.request import HTTPRedirectHandler, Request
 
 RELEASES = "https://github.com/backspace37564-oss/HIT-StudyHub/releases"
 INVENTORY = "data/web-release.json"
@@ -26,17 +28,35 @@ def inventory(directory):
     return json.loads((Path(directory) / INVENTORY).read_text(encoding="utf-8"))
 
 
-def open_release_asset(open_https, path, timeout):
+def trusted_release_url(target):
+    url = urlsplit(target)
+    return (url.scheme == "https" and url.username is None and url.port in (None, 443)
+            and url.hostname in {"github.com", "api.github.com", "release-assets.githubusercontent.com",
+                                 "objects.githubusercontent.com"})
+
+
+class ReleaseRedirects(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if not trusted_release_url(newurl):
+            raise ValueError("发布资产重定向无效")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+def open_release_asset(open_https, path, timeout, offset=0):
     target = path if path.startswith("https://") else f"{RELEASES}/{path}"
-    response = open_https(Request(target, headers={"User-Agent": "Babylon"}), timeout)
-    url = urlsplit(response.geturl())
-    if url.scheme != "https" or url.hostname not in {"github.com", "api.github.com", "release-assets.githubusercontent.com", "objects.githubusercontent.com"}:
+    if not trusted_release_url(target):
+        raise ValueError("发布资产来源无效")
+    headers = {"User-Agent": "Babylon", "Accept-Encoding": "identity"}
+    if offset:
+        headers["Range"] = f"bytes={offset}-"
+    response = open_https(Request(target, headers=headers), timeout)
+    if not trusted_release_url(response.geturl()):
         response.close()
         raise ValueError("发布资产来源无效")
     return response
 
 
-def latest_release(open_https):
+def release_manifest(open_https):
     with open_release_asset(open_https, "latest", 15) as response:
         tag = unquote(urlsplit(response.geturl()).path.rstrip("/").rsplit("/", 1)[-1])
     if not re.fullmatch(r"v\d{1,6}\.\d{1,6}\.\d{1,6}", tag):
@@ -50,12 +70,60 @@ def latest_release(open_https):
     version_key(version)
     if tag != f"v{version}":
         raise ValueError("最新版本标签与发布清单不一致，请稍后重试")
+    return release
+
+
+def latest_release(open_https):
+    release = release_manifest(open_https)
+    version = release["version"]
     asset = release["assets"]["windowsWeb"]
     if (asset["name"] != f"Babylon_v{version}_Web.zip"
             or type(asset["size"]) is not int or not 0 < asset["size"] <= MAX_WEB_BYTES
             or not re.fullmatch(r"[0-9a-f]{64}", asset["sha256"])):
         raise ValueError("Windows 更新包信息无效")
     return release
+
+
+def stream_asset(open_https, url, destination, size, expected, timeout=300):
+    """Download into a fresh staging directory. Retry one interrupted stream with Range."""
+    deadline = time.monotonic() + timeout
+    received = 0
+    digest = hashlib.sha256()
+    with destination.open("xb") as out:
+        for attempt in range(2):
+            try:
+                with open_release_asset(open_https, url, 30, received) as response:
+                    status = getattr(response, "status", 200)
+                    headers = getattr(response, "headers", {})
+                    if status == 200:
+                        if received:
+                            received = 0
+                            out.seek(0)
+                            out.truncate()
+                            digest = hashlib.sha256()
+                    elif (status != 206 or not received
+                          or headers.get("Content-Range") != f"bytes {received}-{size - 1}/{size}"):
+                        raise ValueError("下载断点不匹配")
+                    declared = headers.get("Content-Length")
+                    if declared is not None and int(declared) != size - received:
+                        raise ValueError("下载长度不匹配")
+                    for chunk in iter(lambda: response.read(65536), b""):
+                        if time.monotonic() > deadline:
+                            raise TimeoutError("下载超时")
+                        received += len(chunk)
+                        if received > size:
+                            raise ValueError("下载超过清单大小")
+                        digest.update(chunk)
+                        out.write(chunk)
+                if received == size:
+                    break
+            except (OSError, IncompleteRead):
+                if attempt or not received or received >= size or time.monotonic() >= deadline:
+                    raise
+        if received != size or digest.hexdigest() != expected:
+            raise ValueError("下载完整性校验失败")
+        out.flush()
+        os.fsync(out.fileno())
 
 
 class WebBundles:
@@ -101,6 +169,13 @@ class WebBundles:
                 stage = Path(tempfile.mkdtemp(prefix="web-", dir=self.root))
                 try:
                     copied = extract_web(archive, stage, version, inventory(self.bundled)["roots"])
+                    if "coursePackSha256" in inventory(stage):
+                        from course_pack import MANIFEST, read_manifest, sha256
+                        if sha256(stage / MANIFEST) != inventory(stage)["coursePackSha256"]:
+                            raise ValueError("课程资料清单摘要不匹配")
+                        manifest = read_manifest(stage, version)
+                        if inventory(stage)["mode"] != manifest["mode"]:
+                            raise ValueError("课程资料模式不匹配")
                     with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=self.root, delete=False) as output:
                         marker = Path(output.name)
                         output.write(stage.name)

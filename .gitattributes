@@ -1,0 +1,19 @@
+# Keep the Web update inventory byte-stable even on autocrlf Windows checkouts.
+/app.js text eol=lf
+/index.html text eol=lf
+/sw.js text eol=lf
+/styles.css text eol=lf
+/manifest.json text eol=lf
+/bootstrap.html text eol=crlf
+/assets/**/*.html text eol=lf
+/assets/**/*.js text eol=lf
+/assets/**/*.css text eol=lf
+/assets/**/*.txt text eol=lf
+/data/*.json text eol=lf
+/data/*.js text eol=lf
+/data/auto_control.js text eol=crlf
+/data/electric_machines*.js text eol=crlf
+/data/power_system_analysis*.js text eol=crlf
+/vendor/**/*.js text eol=lf
+/vendor/**/*.css text eol=lf
+/vendor/**/*.txt text eol=lf

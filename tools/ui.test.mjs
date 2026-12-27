@@ -730,6 +730,24 @@ test('electric study links follow the selected chapter without affecting the que
   assert.equal(d.querySelector('#emQuestion'), null);
 });
 
+test('finals entry keeps the bank, selected chapter and progress mounted on return', async t => {
+  const { d, $, all, click, switchTo, stored } = await app(t, { narrow: true, hosted: true });
+  for (const id of ['electric_machines', 'power_system_analysis', 'auto_control']) {
+    switchTo(id);
+    const before = stored();
+    const questions = $('#chapterQuestionList');
+    click('#finalsEntry');
+    assert.equal($('.em-reader iframe').src, 'https://example.org/HIT-StudyHub/assets/finals2026/index.html');
+    assert.equal($('.em-reader iframe').title, '期末双科冲刺舱');
+    assert.ok($('.main-container').hasAttribute('inert'));
+    click('.em-reader .em-load button');
+    assert.equal(all('.em-reader').length, 0);
+    assert.equal(d.activeElement, $('#finalsEntry'));
+    assert.equal($('#chapterQuestionList'), questions);
+    assert.deepEqual(stored(), before);
+  }
+});
+
 test('each independent course is selectable from every bank without borrowing a bank id', async t => {
   const { w, d, $, all, click, switchTo, stored } = await app(t, { narrow: true, hosted: true });
   for (const bank of ['power_system_analysis', 'electric_machines', 'auto_control']) {

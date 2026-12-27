@@ -75,7 +75,7 @@ export async function applyUpdate({ isAndroid, isDesktop }, onStatus) {
     const bridge = window.BabylonUpdater;
     if (!bridge) throw new Error('Android 更新服务不可用。');
     bridge.applyUpdate();
-    while (true) {
+    for (let attempt = 0; attempt < 600; attempt++) {
       await delay();
       const result = JSON.parse(bridge.snapshot());
       if (result.message) onStatus(result.message);
@@ -83,16 +83,26 @@ export async function applyUpdate({ isAndroid, isDesktop }, onStatus) {
       if (result.status === 'available' || result.status === 'current') return result.message;
       if (result.status === 'idle') throw new Error('更新状态已重置，请重新检查版本。');
     }
+    throw new Error('等待 Android 安装超时，请检查系统安装通知后重试。');
   }
   if (isDesktop) {
     onStatus('正在下载并校验 Windows 更新包…');
-    const response = await fetch('/api/do-update', {
-      method: 'POST', headers: { 'X-Babylon-Update': '1' },
-    });
-    const result = await response.json();
-    if (!result.ok) throw new Error(result.error || 'Windows 更新失败。');
-    setTimeout(() => location.reload(), 500);
-    return result.message || '更新完成，即将刷新。';
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 240000);
+    try {
+      const response = await fetch('/api/do-update', {
+        method: 'POST', headers: { 'X-Babylon-Update': '1' }, signal: controller.signal,
+      });
+      if (!response.ok) throw new Error(await desktopFailure(response) || 'Windows 更新失败，请检查网络和可用空间。');
+      const result = await response.json();
+      if (result.ok !== true) throw new Error('Windows 更新失败，请重试。');
+      setTimeout(() => location.reload(), 500);
+      return result.message || '更新完成，即将刷新。';
+    } catch (error) {
+      if (controller.signal.aborted) throw new Error('等待 Windows 更新超时，请先核对本机版本。');
+      if (error instanceof SyntaxError || error instanceof TypeError) throw new Error('无法读取 Windows 更新结果，请重试。');
+      throw error;
+    } finally { clearTimeout(timeout); }
   }
   onStatus('正在检查网页版本…');
   const registration = await navigator.serviceWorker?.getRegistration();
@@ -105,13 +115,20 @@ export async function applyUpdate({ isAndroid, isDesktop }, onStatus) {
   if (!worker) return '暂未发现新的网页缓存。若站点刚刚更新，请稍后重试。';
   return new Promise((resolve, reject) => {
     const controllerChanged = () => location.reload();
+    const timeout = setTimeout(() => {
+      worker.removeEventListener('statechange', activate);
+      navigator.serviceWorker.removeEventListener('controllerchange', controllerChanged);
+      reject(new Error('等待网页更新超时，请刷新后重试。'));
+    }, 90000);
     const activate = () => {
       if (worker.state === 'installed') worker.postMessage('activate-babylon-update');
       if (worker.state === 'activated') {
+        clearTimeout(timeout);
         worker.removeEventListener('statechange', activate);
         resolve('网页资源已更新。');
       }
       if (worker.state === 'redundant') {
+        clearTimeout(timeout);
         navigator.serviceWorker.removeEventListener('controllerchange', controllerChanged);
         worker.removeEventListener('statechange', activate);
         reject(new Error('网页更新失败，请稍后重试。'));

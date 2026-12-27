@@ -8,10 +8,13 @@ import tempfile
 import zipfile
 from pathlib import Path
 
-from build_web import CONFIG, INVENTORY, ROOT, VERSION, verify_apk, web_files
+from build_web import (CONFIG, INVENTORY, ROOT, VERSION, active_mode, file_info,
+                       verify_apk, verify_inventory, verify_web_zip)
 
 sys.path.insert(0, str(ROOT))
 from desktop_update import RELEASES, WebBundles  # noqa: E402
+from course_pack import MANIFEST, read_manifest, verify_archive  # noqa: E402
+from desktop_native_update import verify_authenticode  # noqa: E402
 
 
 class Reply(io.BytesIO):
@@ -23,13 +26,14 @@ class Reply(io.BytesIO):
         return self.url
 
 
-def verify(directory):
+def verify(directory, require_signed_setup=False):
     from PyInstaller.archive.readers import CArchiveReader
 
     manifest = (directory / "babylon-release.json").read_bytes()
     release = json.loads(manifest)
     prefix = f"Babylon_v{VERSION}"
-    if release["version"] != VERSION or release["androidVersionCode"] != CONFIG["androidVersionCode"]:
+    if (release["version"] != VERSION or release["androidVersionCode"] != CONFIG["androidVersionCode"]
+            or release["webMode"] != active_mode()):
         raise ValueError("Release version mismatch")
     paths = {}
     for platform, suffix in {
@@ -45,9 +49,27 @@ def verify(directory):
         paths[platform] = path
         print(f"{path.name}: {path.stat().st_size} B {digest}")
     verify_apk(paths["android"])
-    files = web_files()
+    files = verify_inventory()
+    verify_web_zip(paths["windowsWeb"])
+    course = read_manifest(ROOT, VERSION)
+    archive = directory / course["archive"]["name"]
+    if (release["assets"]["courseLibrary"] != file_info(archive)
+            or (directory / Path(MANIFEST).name).read_bytes() != (ROOT / MANIFEST).read_bytes()):
+        raise ValueError("Release PDF manifest mismatch")
+    verify_archive(archive, course)
+    print(f"Verified {len(course['files'])} extension PDFs, {course['expandedBytes']} bytes")
     portable = CArchiveReader(str(paths["windowsPortable"]))
+    modules = portable.open_embedded_archive("PYZ.pyz").toc
+    if not {"desktop_native_update", "desktop_update", "desktop_course_packs", "course_pack"} <= modules.keys():
+        raise ValueError("Missing Windows update or course store module")
+    signed = verify_authenticode(paths["windowsSetup"])
+    if not signed and require_signed_setup:
+        raise ValueError("Production Setup must pass Windows Authenticode")
+    print("Authenticode: trusted" if signed else "Authenticode unverified: offline prototype only, native update blocked")
     entries = {key.replace("\\", "/"): key for key in portable.toc}
+    if {name for name in entries if name.startswith("assets/course-library/")} != {
+            name for name in files if name.startswith("assets/course-library/")}:
+        raise ValueError("Windows course library inventory mismatch")
     with zipfile.ZipFile(paths["windowsWeb"]) as package:
         if sorted(package.namelist()) != files:
             raise ValueError("Web ZIP inventory mismatch")
@@ -89,4 +111,6 @@ def verify(directory):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
-    verify(parser.parse_args().directory)
+    parser.add_argument("--require-signed-setup", action="store_true")
+    args = parser.parse_args()
+    verify(args.directory, args.require_signed_setup)

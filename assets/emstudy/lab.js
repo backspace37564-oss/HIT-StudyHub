@@ -3,8 +3,12 @@
 'use strict';
 const owner=document.currentScript.dataset.course;
 const PI=Math.PI, rad=x=>x*PI/180, sq=x=>x*x;
-const fmt=(x,n=3)=>String(+x.toFixed(n)).replace('-','−');
-const val=(x,u='',n=3)=>fmt(x,n)+(u?' '+u:'');
+const fmt=(x,n=3)=>{
+ if(!Number.isFinite(x))return '—';
+ const rounded=+x.toFixed(n);
+ return (x&&rounded===0?x.toExponential(2):String(rounded)).replace('-','−');
+};
+const val=(x,u='',n=3)=>fmt(x,u==='%'&&x>0&&x<100&&(x<.01||x>99.99)?6:n)+(u?' '+u:'');
 const pct=x=>val(100*x,'%',2);
 const modes=[];
 function mode(name,id,context,params,ask,why,calc){modes.push({name,id,context,params,ask,why,calc})}
@@ -135,7 +139,7 @@ function chart(m,vals){
 }
 function draw(i){
  const m=modes[i];box.querySelectorAll('[data-mode]').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
- pane.innerHTML='<h2>'+m.name+'</h2><p>'+m.context+'</p><details><summary>先想一想　'+m.ask+'</summary><p>'+m.why+'</p></details><div class="labGrid"><div>'+m.params.map(([name,min,max,step,v,u])=>'<label><output></output>'+name+'<input type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+v+'" aria-label="'+name+'"></label>').join('')+'<button data-default>恢复初值</button></div><div class="labResult"></div></div><div class="labNote" aria-live="polite"></div><div class="labRow"><button class="targetLab">去做 '+m.id.toUpperCase()+' 例题 →</button><button data-close>留在原题</button></div>';
+ pane.innerHTML='<h2>'+m.name+'</h2>'+(owner==='tm'||owner==='ph'?'<p>本演示另设条件，请按下方参数计算。</p>':'')+'<p>'+m.context+'</p><details><summary>先想一想　'+m.ask+'</summary><p>'+m.why+'</p></details><div class="labGrid"><div>'+m.params.map(([name,min,max,step,v,u])=>'<label><output></output>'+name+'<input type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+v+'" aria-label="'+name+'"></label>').join('')+'<button data-default>恢复初值</button></div><div class="labResult"></div></div><div class="labNote" aria-live="polite"></div><div class="labRow"><button class="targetLab">去做 '+m.id.toUpperCase()+' 例题 →</button><button data-close>留在原题</button></div>';
  const inputs=Array.from(pane.querySelectorAll('input'));
  function change(){
  const v=inputs.map((x,j)=>{x.previousElementSibling.value=val(+x.value,m.params[j][5]);return +x.value});
@@ -161,21 +165,33 @@ function trigger(i=0,text='公式实验室'){
  const b=document.createElement('button');b.type='button';b.dataset.lab=i;b.textContent=text;return b
 }
 if(em){
- const key='em-study.retry.v1',pending=new Set();let memoryOnly=false;
- try{
- const ids=JSON.parse(localStorage.getItem(key)||'[]');
- if(!Array.isArray(ids))throw new Error();
- for(const id of ids)if(typeof id==='string'&&document.getElementById(id)?.classList.contains('sheet'))pending.add(id)
- }catch{memoryOnly=true}
+ const key='em-study.retry.v1',pending=new Set(),renderLabels=[];let memoryOnly=false;
+ function retryIds(){
+  const ids=JSON.parse(localStorage.getItem(key)??'[]');
+  if(!Array.isArray(ids)||ids.some(id=>typeof id!=='string'))throw Error();
+  return new Set(ids);
+ }
+ function syncRetry(ids){
+  pending.clear();
+  for(const id of ids)if(document.getElementById(id)?.classList.contains('sheet'))pending.add(id);
+ }
+ try{syncRetry(retryIds())}catch{memoryOnly=true}
  function retryButton(sheet){
  const b=document.createElement('button'),id=sheet.id;
  b.type='button';b.className='padWatch';
  const label=()=>{b.textContent=(pending.has(id)?'已会 · 移出重练':'加入重练')+(memoryOnly?'（本次有效）':'');b.setAttribute('aria-pressed',String(pending.has(id)))};
  b.onclick=()=>{
- if(pending.has(id))pending.delete(id);else pending.add(id);
- if(!memoryOnly)try{localStorage.setItem(key,JSON.stringify([...pending]))}catch{memoryOnly=true}
- label()
- };label();return b
+ const add=!pending.has(id);
+ if(add)pending.add(id);else pending.delete(id);
+ if(!memoryOnly)try{
+  // Merge only this button's change with the latest list from all windows.
+  const latest=retryIds();
+  if(add)latest.add(id);else latest.delete(id);
+  localStorage.setItem(key,JSON.stringify([...latest]));
+  syncRetry(latest);
+ }catch{memoryOnly=true}
+ for(const refresh of renderLabels)refresh();
+ };renderLabels.push(label);label();return b
  }
  function showPending(hub){
  const first=hub.querySelector('.s-hero');if(!first||!pending.size||hub.querySelector('.retryEm'))return;

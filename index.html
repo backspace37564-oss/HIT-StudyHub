@@ -12,7 +12,7 @@
   <link rel="icon" type="image/png" href="assets/icon-192.png" />
   <link rel="apple-touch-icon" href="assets/icon-192.png" />
   <link rel="stylesheet" href="vendor/katex.min.css" />
-  <link rel="stylesheet" href="styles.css?v=1.9.16" />
+  <link rel="stylesheet" href="styles.css?v=1.9.19" />
   <link rel="stylesheet" href="assets/appearance.css"><script src="assets/appearance.js"></script>
 </head>
 <body>
@@ -48,7 +48,7 @@
         <button class="btn-dark-outline" id="btnStatsModal">进度</button>
         <button class="btn-dark-outline" id="btnBackupModal">备份</button>
         <button class="btn-dark-outline" id="btnAboutModal">
-          <span class="num" id="navVersionText">v1.9.16</span><span class="update-dot hidden" id="navUpdateDot"></span>
+          <span class="num" id="navVersionText">v1.9.19</span><span class="update-dot hidden" id="navUpdateDot"></span>
         </button>
       </div>
       <div class="window-controls" id="windowControls" role="group" aria-label="窗口控制" hidden>
@@ -68,6 +68,13 @@
     <section id="studyShelf" class="study-shelf hidden" aria-label="当前科目学习进度"></section>
     <!-- ==================== 视图1：章节与考纲 ==================== -->
     <section id="view-chapters" class="view-section active">
+      <a id="finalsEntry" class="finals-entry" href="assets/finals2026/index.html">
+        <span class="finals-term">2026 秋</span>
+        <strong>期末双科冲刺舱</strong>
+        <span class="finals-subjects">理论力学 F · 大学物理 B2</span>
+        <span class="finals-summary">12 天计划 · 100 张闪卡 · 107 条速查</span>
+        <span class="finals-arrow" aria-hidden="true">→</span>
+      </a>
       <section id="emStudyEntry" hidden aria-label="电机学速通"></section>
       <div class="chapters-layout">
         <aside id="chapterSidebar" class="chapter-sidebar" aria-label="章节考纲目录">
@@ -432,7 +439,7 @@
             <div>
               <h4 id="aboutAppName">巴比伦</h4>
               <p class="about-archive-label">BABYLON // ARCHIVE · LOG 01</p>
-              <p class="muted-text" style="color:var(--oe-dark-muted);">版本 <strong class="num" id="aboutCurVer" style="color:#fff;">v1.9.16</strong> · <span id="aboutRuntimeMode">网页 / PWA 模式</span></p>
+              <p class="muted-text" style="color:var(--oe-dark-muted);">版本 <strong class="num" id="aboutCurVer" style="color:#fff;">v1.9.19</strong> · <span id="aboutRuntimeMode">网页 / PWA 模式</span></p>
             </div>
           </div>
           <div class="about-links">
@@ -449,6 +456,14 @@
           </div>
           <div id="updateStatusMsg" class="update-status-msg">点击「检查更新」联网核对当前平台的可用版本。</div>
           <div id="updateReleaseNotes" class="update-notes hidden"></div>
+          <section id="nativeUpdate" hidden>
+            <h3>Windows 安装程序</h3>
+            <p class="update-status-msg" role="status"></p>
+            <div class="update-actions">
+              <button type="button" class="btn btn-primary" data-native-action>检查安装包更新</button>
+              <button type="button" class="btn" data-native-cancel hidden>取消并移除安装包</button>
+            </div>
+          </section>
         </div>
       </div>
     </div>
@@ -514,17 +529,19 @@
 
   <script defer src="vendor/katex.min.js"></script>
   <script defer src="vendor/auto-render.min.js"></script>
-  <script src="data/subjects.js?v=1.9.16"></script>
-  <script src="data/auto_control.js?v=1.9.16"></script>
-  <script src="data/chapter_guides.js?v=1.9.16"></script>
-  <script src="data/electric_machines.js?v=1.9.16"></script>
-  <script src="data/electric_machines_guides.js?v=1.9.16"></script>
-  <script src="data/power_system_analysis.js?v=1.9.16"></script>
-  <script src="data/power_system_analysis_guides.js?v=1.9.16"></script>
-  <script src="data/exam_supplements.js?v=1.9.16"></script>
-  <script src="data/shenzhen_practice.js?v=1.9.16"></script>
-  <script src="data/course_library.js?v=1.9.16"></script>
-  <script src="data/scoring.js?v=1.9.16"></script>
-  <script src="app.js?v=1.9.16"></script>
+  <script src="data/subjects.js?v=1.9.19"></script>
+  <script src="data/auto_control.js?v=1.9.19"></script>
+  <script src="data/chapter_guides.js?v=1.9.19"></script>
+  <script src="data/electric_machines.js?v=1.9.19"></script>
+  <script src="data/electric_machines_guides.js?v=1.9.19"></script>
+  <script src="data/power_system_analysis.js?v=1.9.19"></script>
+  <script src="data/power_system_analysis_guides.js?v=1.9.19"></script>
+  <script src="data/exam_supplements.js?v=1.9.19"></script>
+  <script src="data/shenzhen_practice.js?v=1.9.19"></script>
+  <script src="data/course_library.js?v=1.9.19"></script>
+  <script src="data/scoring.js?v=1.9.19"></script>
+  <link rel="stylesheet" href="assets/emstudy/course-packs.css">
+  <script src="assets/emstudy/course-packs.js?v=1.9.19"></script>
+  <script src="app.js?v=1.9.19"></script>
 </body>
 </html>

@@ -200,3 +200,220 @@ test('a returning physics student can resume quantum or fill earlier lessons, wi
     assert.equal(Object.keys(state().seen).length,3)
   }finally{close()}
 })
+
+// Walk the actual standalone HTML. Count button reveals including the final answer,
+// and count only sketches mounted on the lesson pages, never formula or lab icons.
+for (const [k,id,other,correct,defaultAnswer,totals] of [
+  ['tm','L12','L20',/张力\s*18\s*N/,/张力\s*10\s*N/,[62,250,12]],
+  ['ph','P06','P05',/n\s*=\s*3。.*发出 3 条谱线/,/n\s*=\s*4。.*发出 6 条谱线/,[89,358,11]],
+]) {
+  test(id+' and '+other+' open their own presets from the question and a saved route', () => {
+    const {w,q,close,state}=reader(k,'home')
+    try {
+      for(const [question,expected] of [[id,correct],[other,defaultAnswer]]){
+        w.goto(w.eval('questionRoute')(question))
+        const origin=w.location.hash
+        q('#page nav button[onclick*="lab-"]').click()
+        assert.equal(q('#labSpace').dataset.studyQuestion,question)
+        assert.match(q('.sl-answer').textContent,expected)
+        const route=w.location.hash.slice(1)
+        assert.equal(state().last,route)
+        assert.equal(w.validRoute(route.replace(/-\d+$/,'-99')),false)
+        w.babylonReaderBack()
+        assert.equal(w.location.hash,origin)
+        w.goto(route)
+        assert.match(q('.sl-answer').textContent,expected)
+        w.goto(route.replace(/-\d+$/,''))
+        assert.match(q('.sl-answer').textContent,defaultAnswer)
+      }
+    }finally{close()}
+  })
+
+  test(k+' all question variants, step buttons and mounted lesson SVGs '+totals.join('/'),()=>{
+    const {w,q,all,close}=reader(k,'home')
+    let questions=0,steps=0,svg=0
+    try{
+      for(const code of w.eval('[...questionIndex.keys()]')){
+        w.goto(w.eval('questionRoute')(code))
+        assert.match(q('#page h1').textContent,new RegExp(code))
+        for(const article of all('#page article')){
+          const panel=article.querySelector('details:last-child')
+          panel.open=true
+          const parts=[...panel.querySelectorAll('[data-part]')]
+          assert.ok(parts.length>=2 && parts.every(s=>s.hidden))
+          const first=panel.querySelector('nav button')
+          for(const part of parts){
+            first.click()
+            assert.equal(part.hidden,false)
+            assert.ok(part.textContent.trim())
+            steps++
+          }
+          assert.equal(panel.querySelector('nav').hidden,true)
+          questions++
+        }
+      }
+      for(let i=1;i<=w.eval('seq.length');i++){
+        w.goto('learn-'+i)
+        for(const graphic of all('#page svg')){
+          assert.ok(graphic.hasAttribute('viewBox') && graphic.querySelector('path,line,rect,circle,polyline'))
+          assert.ok(graphic.getAttribute('aria-label'))
+          assert.doesNotMatch(graphic.outerHTML,/NaN|Infinity|undefined/)
+          svg++
+        }
+      }
+      assert.deepEqual([questions,steps,svg],totals)
+      if(k==='tm'){
+        w.goto('mock')
+        assert.match(q('#LT08 .stem').textContent,/无重滚子 D/)
+      }
+    }finally{close()}
+  })
+
+  test(k+' locked paper survives repeated stack entries, replayed callbacks and new rounds',()=>{
+    const {w,q,all,type,state,close}=reader(k,'mock')
+    try{
+      const first=q('.examRow textarea'),code=first.closest('article').id
+      const flag=q('.examRow nav button'),timer=q('#timeToggle'),confirm=q('#agreeCheck')
+      type(first,'first')
+      for (const route of ['retry','practice','mock']) all('button').find(b=>b.getAttribute('onclick')==="goto('"+route+"')").click()
+      type(q('.examRow textarea'),'second')
+      q('#submitPaper').click()
+      q('#agreeCheck').click()
+      for(let i=0;i<3;i++)assert.ok(w.babylonReaderBack())
+      assert.equal(w.location.hash,'#mock')
+      assert.equal(q('.examRow textarea'),null)
+      assert.ok(q('.grading'))
+      assert.match(q('.myNotes').textContent,/second/)
+      const expected=state().paper.mock
+      type(first,'stale edit');flag.click();timer.click();confirm.click()
+      assert.deepEqual(state().paper.mock,expected)
+      const score=q('input.score'),corrected=q('[id^="correct"]')
+      q('#resetPaper').click()
+      q('#agreeCheck').click()
+      type(q('.examRow textarea'),'third')
+      const next=state().paper.mock
+      assert.equal(next.round,2)
+      assert.equal(next.notes[code],'third')
+      type(score,'1');corrected.click();type(first,'ignored')
+      assert.deepEqual(state().paper.mock,next)
+    }finally{close()}
+  })
+
+  test(k+' nested corruption keeps the original bytes, historical optional marks remain valid',()=>{
+    const code=k==='tm'?'LT01':'PT01'
+    const valid={notes:{[code]:'keep'},flag:{[code]:true}}
+    const old=reader(k,'mock',{paper:{mock:valid}})
+    try{
+      assert.ok(old.q('#saveNotice').hidden)
+      assert.equal(old.q('.examRow textarea').value,'keep')
+    }finally{old.close()}
+    const bad=['bad',[],{...valid,scores:[]},{...valid,flag:'bad'},{...valid,corrected:3},
+      {notes:{[code]:false}},{scores:{[code]:123},submitted:true},{deadline:-1},{remaining:'50'},{round:0}]
+    for(const mock of bad){
+      const raw=JSON.stringify({done:{[id]:1},paper:{mock,short:{notes:{}}}})
+      const {w,q,key,close}=reader(k,'mock',raw)
+      try{
+        assert.equal(q('#saveNotice').hidden,false)
+        w.goto('learn-1');q('#seenLesson').click();w.goto('backup')
+        assert.equal(w.localStorage.getItem(key),raw)
+        assert.equal(q('#rawCarry').value,raw)
+        assert.equal(w.safeScore(123,Infinity),false)
+        assert.equal(w.safeScore(.5,10),true)
+        assert.equal(w.safeScore(.25,10),false)
+        assert.equal(w.safeScore(0,0),false)
+      }finally{close()}
+    }
+  })
+
+  test(k+' six-item quiz survives reload, deadline, completion and explicit restart',()=>{
+    let session=reader(k,'exam'),saved
+    try{
+      session.q('#clock').click()
+      session.q('article nav button:last-child').click()
+      saved=session.state()
+      assert.ok(saved.quickDeadline>Date.now())
+      assert.deepEqual(Object.values(saved.quick),['redo'])
+    }finally{session.close()}
+    session=reader(k,'exam',saved)
+    try{
+      assert.match(session.q('#summaryScore').textContent,/待重练 1/)
+      assert.equal(session.q('#clock').disabled,true)
+      assert.equal(session.state().quickDeadline,saved.quickDeadline)
+      assert.equal(session.q('article nav button:last-child').getAttribute('aria-pressed'),'true')
+      for(const b of session.all('article nav button:first-child').slice(1))b.click()
+      assert.equal(session.q('#clock').textContent,'已核对')
+      saved=session.state()
+      assert.equal(saved.quickDeadline,0)
+    }finally{session.close()}
+    session=reader(k,'exam',saved)
+    try{
+      assert.match(session.q('#summaryScore').textContent,/独立完成 5 .*待重练 1.*未核对 0/)
+      session.w.confirm=()=>false;session.q('#restartQuick').click()
+      assert.equal(Object.keys(session.state().quick).length,6)
+      session.w.confirm=()=>true;session.q('#restartQuick').click()
+      assert.deepEqual(session.state().quick,{})
+      assert.equal(Object.keys(session.state().practiceAgain).length,1)
+      session.q('#clock').click()
+      session.w.goto('home')
+      assert.equal(session.state().quickDeadline,0)
+    }finally{session.close()}
+    session=reader(k,'exam',{quickDeadline:Date.now()-50})
+    try{assert.match(session.q('#clock').textContent,/时间到/)}finally{session.close()}
+  })
+
+  test(k+' day plan refreshes the next route in place',()=>{
+    const {w,q,all,close}=reader(k,'plan')
+    try{
+      const route=()=>q('#planNext button').getAttribute('onclick')
+      const before=route(),slot=all('.slot').find(el=>el.querySelector('nav button').getAttribute('onclick')===before)
+      const done=slot.querySelector('.slotDone')
+      done.focus();done.click()
+      assert.notEqual(route(),before)
+      assert.equal(w.document.activeElement,done)
+      for(const b of all('.slotDone[aria-pressed=false]'))b.click()
+      assert.equal(route(),"goto('retry')")
+    }finally{close()}
+  })
+}
+
+test('hydrogen thresholds, coupled Carnot sliders, grating missing orders and small probabilities',()=>{
+  const {w,q,all,close}=reader('ph','lab-0')
+  const set=(i,value)=>{
+    const input=all('#labSpace input')[i]
+    input.value=String(value)
+    input.dispatchEvent(new w.Event('input',{bubbles:true}))
+    assert.doesNotMatch(q('#labSpace').innerHTML,/NaN|Infinity|undefined/)
+  }
+  try{
+    for(const [ev,n] of [[9.8,1],[10.19,1],[10.2,2],[12.08,2],[12.09,3],[12.75,4],[13.15,5]]){
+      set(0,ev)
+      const answer=q('.sl-answer').textContent
+      if(n===1)assert.match(answer,/基态/)
+      else{
+        assert.ok(answer.includes('n = '+n+'。'),answer)
+        assert.ok(answer.includes('发出 '+n*(n-1)/2+' 条谱线'),answer)
+      }
+    }
+    w.goto('lab-1')
+    for(const [i,t] of [[0,300],[1,600],[0,900],[1,600],[0,300],[1,180],[0,300]]){
+      set(i,t)
+      const [hot,cold]=all('#labSpace input').map(el=>el.valueAsNumber)
+      assert.ok(hot-cold>=10)
+    }
+    w.goto('lab-2')
+    for(const [i,count] of [[0,11],[1,7],[2,9],[3,9]]){
+      q('.sl-presets [data-case="'+i+'"]').click()
+      const text=q('.sl-answer').textContent
+      assert.ok(text.includes('共 '+count+' 条'),text)
+    }
+    assert.match(q('.sl-check').textContent,/掠射/)
+    w.HTMLDialogElement.prototype.showModal=function(){this.open=true}
+    w.goto('tools')
+    all('button[data-lab]').find(b=>b.textContent.includes('概率')).click()
+    const slider=q('#studyLab input')
+    slider.value='1'
+    slider.dispatchEvent(new w.Event('input',{bubbles:true}))
+    assert.match(q('.labBig').textContent,/0\.0001\s*%/)
+    assert.match(q('.labNote').textContent,/99\.9999\s*%/)
+  }finally{close()}
+})

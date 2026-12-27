@@ -1,0 +1,20 @@
+{
+  "entries": [
+    {
+      "reader": "assets/tmstudy/index.html",
+      "asset": "assets/tmstudy/original-practice.html",
+      "sha256": "9f9dc1a8838ee3aa0e6e9dda282e5f79aa515bb502ee866e276d3275b8508a08",
+      "readerBeforeEntry": "acae3cfffb3ec5d52282819493b60a843d1a011ce7e999cd688291b111db05d8",
+      "candidateReaderSha256": "79633199f3863e3ecc458c44e8b996e34b53c7a75b2f12d926e1e9e111202e95",
+      "deepLink": "assets/tmstudy/index.html#original-practice"
+    },
+    {
+      "reader": "assets/phstudy/index.html",
+      "asset": "assets/phstudy/original-practice.html",
+      "sha256": "c523c42b054a294c7c510da961215f81ac26a2ca5d1d7903bdf5b17c3b496025",
+      "readerBeforeEntry": "51e0377089a60354b22e8d85b371c3999901714f5ad18a7cf1de26143b1fedf4",
+      "candidateReaderSha256": "d6733dff96de8c6ab313af2992cddc57b1b42c84e587a192d1f2fe9544661601",
+      "deepLink": "assets/phstudy/index.html#original-practice"
+    }
+  ]
+}

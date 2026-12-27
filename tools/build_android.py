@@ -8,10 +8,11 @@ import tempfile
 import zipfile
 from pathlib import Path
 
-from build_web import CONFIG, ROOT, VERSION, verify_apk, web_files
+from build_web import CONFIG, ROOT, VERSION, verify_apk, verify_inventory
 
 
 def build(jdk, sdk, signing, output):
+    files = verify_inventory()
     windows = os.name == "nt"
     tools = sdk / "build-tools" / "35.0.0"
     platform = sdk / "platforms" / "android-35" / "android.jar"
@@ -55,7 +56,7 @@ def build(jdk, sdk, signing, output):
         shutil.copyfile(base, packed)
         with zipfile.ZipFile(packed, "a", zipfile.ZIP_DEFLATED) as package:
             package.write(dex / "classes.dex", "classes.dex")
-            for name in web_files():
+            for name in files:
                 package.write(ROOT / name, "assets/public/" + name)
             for path in sorted((source / "assets").rglob("*")):
                 if path.is_file():

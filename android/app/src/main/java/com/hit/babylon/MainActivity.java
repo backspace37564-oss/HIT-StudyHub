@@ -57,6 +57,7 @@ public final class MainActivity extends Activity {
 
     private WebView webView;
     private BabylonUpdater updater;
+    private CoursePackStore coursePacks;
     private ValueCallback<Uri[]> fileChooserCallback;
     private final AtomicBoolean exportInProgress = new AtomicBoolean(false);
     private File pendingExportFile;
@@ -66,6 +67,7 @@ public final class MainActivity extends Activity {
     // The question bank remains mounted, including unfinished answers and filters.
     private static final String TM_PATH = "/assets/public/assets/tmstudy/index.html";
     private static final String PH_PATH = "/assets/public/assets/phstudy/index.html";
+    private static final String FINALS_PATH = "/assets/public/assets/finals2026/index.html";
     private static final String PS_PATH = "/assets/public/assets/psstudy/index.html";
     private static final String PS_READER = "https://" + APP_HOST + PS_PATH;
     private static final String EM_READER = "https://" + APP_HOST + "/assets/public/assets/emstudy/index.html";
@@ -76,7 +78,7 @@ public final class MainActivity extends Activity {
     private static boolean isReaderRoute(Uri uri) {
         if (!isTrustedAppUri(uri)) return false;
         return TM_PATH.equals(uri.getPath()) || PH_PATH.equals(uri.getPath())
-                || PS_PATH.equals(uri.getPath())
+                || PS_PATH.equals(uri.getPath()) || FINALS_PATH.equals(uri.getPath())
                 || "/assets/public/assets/emstudy/index.html".equals(uri.getPath())
                 || "/assets/public/assets/emstudy/plain.html".equals(uri.getPath());
     }
@@ -104,7 +106,14 @@ public final class MainActivity extends Activity {
         settings.setUserAgentString(webView.getSettings().getUserAgentString());
         reader.setBackgroundColor(0xFF101A21);
         reader.setWebViewClient(createWebViewClient());
-        reader.setWebChromeClient(new WebChromeClient());
+        if (PS_PATH.equals(uri.getPath()) || FINALS_PATH.equals(uri.getPath())) {
+            reader.setWebChromeClient(createWebChromeClient());
+            reader.setDownloadListener((url, agent, disposition, type, length) -> {
+                if (url.startsWith("blob:") && reader == studyView) exportReaderProgress(reader);
+            });
+        } else {
+            reader.setWebChromeClient(new WebChromeClient());
+        }
         studyView = reader;
         root.addView(reader);
         webView.setVisibility(View.INVISIBLE);
@@ -112,6 +121,7 @@ public final class MainActivity extends Activity {
         String anchor = uri.getFragment();
         String base = TM_PATH.equals(uri.getPath()) ? "https://" + APP_HOST + TM_PATH
                 : PH_PATH.equals(uri.getPath()) ? "https://" + APP_HOST + PH_PATH
+                : FINALS_PATH.equals(uri.getPath()) ? "https://" + APP_HOST + FINALS_PATH
                 : PS_PATH.equals(uri.getPath()) ? PS_READER
                 : "/assets/public/assets/emstudy/plain.html".equals(uri.getPath()) ? EM_PLAIN : EM_READER;
         reader.loadUrl(base + (anchor != null && anchor.matches("[a-zA-Z0-9_-]{1,48}") ? "#" + anchor : ""));
@@ -125,6 +135,7 @@ public final class MainActivity extends Activity {
         reader.stopLoading();
         ViewGroup parent = (ViewGroup) reader.getParent();
         if (parent != null) parent.removeView(reader);
+        reader.setDownloadListener(null);
         reader.setWebChromeClient(null);
         reader.setWebViewClient(null);
         reader.destroy();
@@ -189,6 +200,8 @@ public final class MainActivity extends Activity {
         );
         updater = new BabylonUpdater(this);
         webView.addJavascriptInterface(updater, "BabylonUpdater");
+        coursePacks = new CoursePackStore(this);
+        webView.addJavascriptInterface(coursePacks, "BabylonCourseStore");
 
         if (savedInstanceState == null || webView.restoreState(savedInstanceState) == null) {
             webView.loadUrl(APP_URL);
@@ -265,6 +278,10 @@ public final class MainActivity extends Activity {
             ) {
                 Uri uri = request.getUrl();
                 if (isTrustedAppUri(uri)) {
+                    if ("/assets/public/data/course-pack-manifest.json".equals(uri.getPath())
+                            && "status".equals(uri.getQuery())) {
+                        return localResponse(200, "OK", coursePacks.status());
+                    }
                     return openLocalAsset(uri);
                 }
 
@@ -288,11 +305,21 @@ public final class MainActivity extends Activity {
                 Uri uri = request.getUrl();
                 if (isTrustedAppUri(uri)) {
                     String path = uri.getPath();
+                    if (view == studyView && request.isForMainFrame()
+                            && ((PS_PATH.equals(path) && "progress-export".equals(uri.getQuery()))
+                            || (FINALS_PATH.equals(path) && "finals-export".equals(uri.getQuery())))) {
+                        exportReaderProgress(view);
+                        return true;
+                    }
                     if (request.isForMainFrame() && view == webView && isReaderRoute(uri)) {
                         openStudy(uri);
                         return true;
                     }
                     if (view == studyView && EM_CLOSE.equals(path)) {
+                        if (request.isForMainFrame() && "course-pack".equals(uri.getQuery())) {
+                            coursePacks.install("course-library-pack");
+                            return true;
+                        }
                         if (request.isForMainFrame()) view.post(() -> {
                             if (studyView == view) closeStudy();
                         });
@@ -300,13 +327,17 @@ public final class MainActivity extends Activity {
                     }
                     if (request.isForMainFrame() && path != null
                             && path.matches("/assets/public/assets/course-library/(em|ps)-[0-9]{3}\\.pdf")) {
-                        saveCoursePdf(uri, path.substring("/assets/".length()));
+                        prepareCoursePdf(uri, path.substring("/assets/".length()));
                         return true;
                     }
                     if (view == studyView && request.isForMainFrame() && !isReaderRoute(uri)) return true;
                     return false;
                 }
                 if (view == studyView) {
+                    if (request.isForMainFrame() && coursePacks.allows(uri.toString())) {
+                        openExternally(uri);
+                        return true;
+                    }
                     if (request.isForMainFrame() && "https".equalsIgnoreCase(uri.getScheme())
                             && "www.bilibili.com".equalsIgnoreCase(uri.getHost())
                             && uri.getUserInfo() == null && (uri.getPort() == -1 || uri.getPort() == 443)
@@ -334,6 +365,13 @@ public final class MainActivity extends Activity {
             public void onPageFinished(WebView view, String url) {
                 super.onPageFinished(view, url);
                 if (view == webView) injectBootstrapScript(view);
+                if (view == studyView && PS_PATH.equals(Uri.parse(url).getPath())) {
+                    // Keep the separate reader free of JavascriptInterface privileges.
+                    view.evaluateJavascript("(()=>{const b=document.querySelector('#psTransferExport');"
+                            + "if(!b||b.dataset.nativeExport)return;b.dataset.nativeExport='1';"
+                            + "b.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();"
+                            + "location.href=location.pathname+'?progress-export'},true)})()", null);
+                }
                 syncAppearance(view);
             }
         };
@@ -525,6 +563,48 @@ public final class MainActivity extends Activity {
         return true;
     }
 
+    private void exportReaderProgress(WebView view) {
+        Uri source = Uri.parse(view.getUrl() == null ? "" : view.getUrl());
+        boolean finals = FINALS_PATH.equals(source.getPath());
+        if (view != studyView || !isTrustedAppUri(source) || !(finals || PS_PATH.equals(source.getPath()))) return;
+        String script = finals
+                ? "typeof finalsTransferText==='function' ? finalsTransferText() : null"
+                : "typeof readerTransferText==='function' && document.querySelector('#psTransfer[open]')"
+                  + " ? readerTransferText() : null";
+        String title = finals ? "期末双科冲刺舱" : "电分阅读";
+        view.evaluateJavascript(script, result -> {
+            try {
+                if (view != studyView || result == null || result.length() > 524288) throw new IOException();
+                Object value = new org.json.JSONTokener(result).nextValue();
+                if (!(value instanceof String)) throw new IOException();
+                org.json.JSONObject progress = new org.json.JSONObject((String) value);
+                String expected = finals ? "babylon.finals2026" : "babylon.ps-reader-progress";
+                if (!expected.equals(progress.getString(finals ? "schema" : "format"))
+                        || progress.getInt("version") != 1) throw new IOException();
+                byte[] bytes = ((String) value).getBytes(StandardCharsets.UTF_8);
+                if (bytes.length > 262144 || !enqueueBackupExport("巴比伦_" + title + "进度.json", bytes)) {
+                    throw new IOException();
+                }
+            } catch (Exception invalid) {
+                showMessage(title + "进度导出失败，请重试");
+            }
+        });
+    }
+
+    private void prepareCoursePdf(Uri uri, String asset) {
+        if (pendingCoursePdf != null) return;
+        new Thread(() -> {
+            try (InputStream input = coursePacks.open(asset)) {
+                if (input.read() == -1) throw new IOException();
+                runOnUiThread(() -> {
+                    if (!isFinishing() && !isDestroyed()) saveCoursePdf(uri, asset);
+                });
+            } catch (IOException error) {
+                showMessage("资料尚未安装或校验失败，请先下载课程扩展包。");
+            }
+        }, "course-pdf-check").start();
+    }
+
     private void saveCoursePdf(Uri uri, String asset) {
         if (pendingCoursePdf != null) return;
         String title = uri.getQueryParameter("title");
@@ -547,7 +627,7 @@ public final class MainActivity extends Activity {
 
     private void exportCoursePdf(String asset, Uri target) {
         new Thread(() -> {
-            try (InputStream input = getAssets().open(asset);
+            try (InputStream input = coursePacks.open(asset);
                  OutputStream output = getContentResolver().openOutputStream(target, "wt")) {
                 if (output == null) throw new IOException("Unable to open PDF destination");
                 byte[] buffer = new byte[64 * 1024];
@@ -650,7 +730,7 @@ public final class MainActivity extends Activity {
 
         try {
             // The stream must stay open for WebView to consume it.
-            InputStream input = getAssets().open(relative);
+            InputStream input = coursePacks.open(relative);
             String mime = guessMimeType(relative);
             String encoding = mime.startsWith("text/") || mime.equals("application/javascript")
                     || mime.equals("application/json") ? StandardCharsets.UTF_8.name() : null;
@@ -663,6 +743,9 @@ public final class MainActivity extends Activity {
                     input
             );
         } catch (IOException error) {
+            if (relative.matches("public/assets/course-library/(em|ps)-[0-9]{3}\\.pdf")) {
+                return localResponse(409, "Not Installed", "资料尚未安装或校验失败，请先下载课程扩展包。");
+            }
             Log.w("Babylon", "Local asset not found: " + relative, error);
             return localResponse(404, "Not Found", "Local asset not found: " + relative);
         }
@@ -808,6 +891,7 @@ public final class MainActivity extends Activity {
     protected void onDestroy() {
         closeStudy();
         if (updater != null) updater.close();
+        if (coursePacks != null) coursePacks.close();
         cleanupPendingExport();
         if (fileChooserCallback != null) {
             fileChooserCallback.onReceiveValue(null);
@@ -815,7 +899,12 @@ public final class MainActivity extends Activity {
         }
         if (webView != null) {
             webView.removeJavascriptInterface(BRIDGE_NAME);
+            webView.removeJavascriptInterface("BabylonUpdater");
+            webView.removeJavascriptInterface("BabylonCourseStore");
             webView.stopLoading();
+            ViewGroup parent = (ViewGroup) webView.getParent();
+            if (parent != null) parent.removeView(webView);
+            webView.setDownloadListener(null);
             webView.setWebChromeClient(null);
             webView.setWebViewClient(null);
             webView.destroy();

@@ -95,7 +95,15 @@ tasks.register("syncWebAssets", Sync) {
     }
     into layout.buildDirectory.dir("generated/webAssets/public")
     doFirst {
-        if (webInventory.version != appVersionName || webInventory.files.any { !new File(webProjectRoot, it).isFile() }) {
+        def packFile = new File(webProjectRoot, "data/course-pack-manifest.json")
+        def pack = new groovy.json.JsonSlurper().parse(packFile)
+        def digest = java.security.MessageDigest.getInstance("SHA-256").digest(packFile.bytes).encodeHex().toString()
+        def pdfs = webInventory.files.findAll { it.startsWith("assets/course-library/") && it.endsWith(".pdf") }
+        def expectedPdfs = webInventory.mode == "full" ? 24 : webInventory.mode == "core" ? 1 : 0
+        if (webInventory.version != appVersionName || webInventory.files.any { !new File(webProjectRoot, it).isFile() }
+                || pack.version != appVersionName || pack.mode != webInventory.mode
+                || digest != webInventory.coursePackSha256 || pdfs.size() != expectedPdfs
+                || (webInventory.mode != "slim" && !pdfs.contains("assets/course-library/em-161.pdf"))) {
             throw new GradleException("Web inventory is stale. Run tools/build_web.py before building.")
         }
     }

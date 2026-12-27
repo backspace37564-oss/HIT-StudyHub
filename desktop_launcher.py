@@ -1,5 +1,6 @@
 import json
 import os
+from pathlib import Path
 import socket
 import ssl
 import subprocess
@@ -11,7 +12,10 @@ import webbrowser
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import unquote, urlsplit
 
-from desktop_update import WebBundles, inventory, latest_release
+from course_pack import MANIFEST, PDF_PATH, READER
+from desktop_course_packs import CoursePacks, byte_range
+from desktop_native_update import NativeUpdates
+from desktop_update import ReleaseRedirects, WebBundles, inventory, latest_release
 
 APP_NAME = "巴比伦"
 GITHUB_OWNER = "backspace37564-oss"
@@ -20,6 +24,12 @@ PREFERRED_PORT = 18651
 LEGACY_PORT = 18650
 
 _SSL_CONTEXT = None
+
+
+class DesktopHTTPServer(ThreadingHTTPServer):
+    # Loading the bank and reader in parallel can overflow Python 3.11's
+    # five pending connections on Windows before the first handler starts.
+    request_queue_size = 64
 
 
 def get_ssl_context():
@@ -51,7 +61,8 @@ def get_ssl_context():
 
 
 def open_https(req, timeout):
-    return urllib.request.urlopen(req, timeout=timeout, context=get_ssl_context())
+    handler = urllib.request.HTTPSHandler(context=get_ssl_context())
+    return urllib.request.build_opener(handler, ReleaseRedirects()).open(req, timeout=timeout)
 
 
 def get_bundle_dir():
@@ -70,8 +81,11 @@ def get_runtime_web_dir(legacy=False):
     return web_dir
 
 
-def make_handler(bundles, lifecycle):
+def make_handler(bundles, lifecycle, native=None):
     update_lock = threading.Lock()
+    courses = CoursePacks(bundles)
+    native = native or NativeUpdates(bundles.base_version)
+
     class StudyHubHandler(SimpleHTTPRequestHandler):
         def __init__(self, *args, **kwargs):
             super().__init__(*args, directory=str(bundles.active()), **kwargs)
@@ -99,10 +113,125 @@ def make_handler(bundles, lifecycle):
 
         def send_head(self):
             path = unquote(urlsplit(self.path).path).lstrip("/") or "index.html"
-            if path not in inventory(self.directory)["files"]:
+            listed = inventory(self.directory)["files"]
+            if PDF_PATH.fullmatch(path) and MANIFEST in listed:
+                try:
+                    file = (Path(self.directory) / path if path == READER and path in listed
+                            else courses.resolve(self.directory, path))
+                    if file and file.is_file():
+                        return self._serve_pdf(file)
+                except (OSError, TypeError, ValueError, KeyError):
+                    pass
+                body = ('<!doctype html><meta charset="utf-8"><title>课程资料</title>'
+                        '<h1>本机还没有这份课程资料</h1><a href="/index.html#papers">返回资料页下载扩展包或在线查看</a>').encode()
+                self.send_response(409)
+                self.send_header("Content-Type", "text/html; charset=utf-8")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                if self.command != "HEAD":
+                    self.wfile.write(body)
+                return None
+            if path not in listed:
                 self.send_error(404)
                 return None
             return super().send_head()
+
+        def _serve_pdf(self, path):
+            size = path.stat().st_size
+            value = self.headers.get("Range")
+            try:
+                start, end = byte_range(value, size) if value is not None else (0, size - 1)
+            except ValueError:
+                self.send_response(416)
+                self.send_header("Content-Range", f"bytes */{size}")
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+                return None
+            stream = path.open("rb")
+            stream.seek(start)
+            self._remaining = end - start + 1
+            self.send_response(206 if value else 200)
+            self.send_header("Content-Type", "application/pdf")
+            self.send_header("Accept-Ranges", "bytes")
+            self.send_header("Content-Length", str(self._remaining))
+            if value:
+                self.send_header("Content-Range", f"bytes {start}-{end}/{size}")
+            self.end_headers()
+            return stream
+
+        def copyfile(self, source, outputfile):
+            if not hasattr(self, "_remaining"):
+                return super().copyfile(source, outputfile)
+            while self._remaining:
+                chunk = source.read(min(self._remaining, 65536))
+                if not chunk:
+                    break
+                outputfile.write(chunk)
+                self._remaining -= len(chunk)
+
+        def _local_request(self):
+            host = f"127.0.0.1:{self.server.server_port}"
+            return (self.headers.get("Host") == host and self.headers.get("X-Babylon-Update") == "1"
+                    and self.headers.get("Origin") in (None, f"http://{host}"))
+
+        def _reject_post(self):
+            # A Windows TCP close with an unread small HTTP request body can
+            # reset the connection before the client sees its 403. Discard
+            # only a single validated bounded body; never parse denied input.
+            self.close_connection = True
+            lengths = self.headers.get_all("Content-Length", [])
+            if (len(lengths) == 1 and not self.headers.get_all("Transfer-Encoding")
+                    and 1 <= len(lengths[0]) <= 4 and lengths[0].isascii()
+                    and lengths[0].isdigit()):
+                remaining = int(lengths[0])
+                if 0 < remaining <= 2048:
+                    original_timeout = self.connection.gettimeout()
+                    deadline = time.monotonic() + 0.5
+                    try:
+                        while remaining:
+                            budget = deadline - time.monotonic()
+                            if budget <= 0:
+                                break
+                            self.connection.settimeout(budget)
+                            chunk = self.rfile.read1(remaining)
+                            if not chunk:
+                                break
+                            remaining -= len(chunk)
+                    except OSError:
+                        pass
+                    finally:
+                        self.connection.settimeout(original_timeout)
+            self._send_json({"ok": False, "error": "请求无效"}, status=403)
+
+        def _install_request(self):
+            if not self._local_request():
+                self._reject_post()
+                return
+            try:
+                size = int(self.headers.get("Content-Length", "0"))
+                if not 0 < size <= 2048 or self.headers.get_content_type() != "application/json":
+                    raise ValueError("请求格式错误")
+                body = json.loads(self.rfile.read(size))
+                if not isinstance(body, dict):
+                    raise ValueError("请求格式错误")
+                if self.path == "/api/course-packs/install":
+                    with update_lock:
+                        result = courses.install(self.directory, body, open_https)
+                elif self.path == "/api/course-packs/verify":
+                    result = courses.status(self.directory, force=True)
+                elif self.path == "/api/native-update/download":
+                    if set(body) != {"version"}:
+                        raise ValueError("安装包请求无效")
+                    result = native.download(open_https, body["version"])
+                else:
+                    if set(body) != {"token", "confirmed"} or type(body["confirmed"]) is not bool:
+                        raise ValueError("需要明确确认")
+                    selected = native.confirm(body["token"], confirmed=body["confirmed"])
+                    result = {"path": str(selected)} if selected else {"cancelled": True}
+                self._send_json({"ok": True, **result})
+            except Exception as exc:
+                reason = "签名校验未通过，未提供安装包。" if "Authenticode" in str(exc) else "请求失败，请检查版本、网络、磁盘空间和文件完整性。"
+                self._send_json({"ok": False, "error": reason}, status=400)
 
         def do_GET(self):
             self._touch()
@@ -114,9 +243,23 @@ def make_handler(bundles, lifecycle):
                     "mode": "desktop",
                     "appName": APP_NAME,
                     "version": bundles.version(),
+                    "nativeVersion": bundles.base_version,
+                    "nativeUpdateProtocol": 1,
+                    "coursePackProtocol": 1,
                     "owner": GITHUB_OWNER,
                     "repo": GITHUB_REPO,
                 })
+                return
+            if self.path in ("/api/course-packs", "/api/native-update"):
+                if not self._local_request():
+                    self._send_json({"ok": False, "error": "请求无效"}, status=403)
+                    return
+                try:
+                    result = (native.check(open_https) if self.path == "/api/native-update"
+                              else courses.status(self.directory))
+                    self._send_json({"ok": True, **result})
+                except Exception:
+                    self._send_json({"ok": False, "error": "无法读取发布清单，请稍后重试。"}, status=502)
                 return
             if self.path.startswith("/api/check-update"):
                 try:
@@ -134,18 +277,20 @@ def make_handler(bundles, lifecycle):
                 self._send_json({"ok": True})
                 return
             self._touch()
+            if self.path in ("/api/course-packs/install", "/api/course-packs/verify",
+                             "/api/native-update/download", "/api/native-update/confirm"):
+                self._install_request()
+                return
             if self.path == "/api/do-update":
                 try:
-                    host = f"127.0.0.1:{self.server.server_port}"
-                    if (self.headers.get("Host") != host or self.headers.get("X-Babylon-Update") != "1"
-                            or self.headers.get("Origin") not in (None, f"http://{host}")):
-                        self._send_json({"ok": False, "error": "请求无效"}, status=403)
+                    if not self._local_request():
+                        self._reject_post()
                         return
                     with update_lock:
                         version, count = bundles.update(open_https)
                     self._send_json({"ok": True, "version": version, "message": f"已同步 {count} 个文件（v{version}）"})
-                except Exception as e:
-                    self._send_json({"ok": False, "error": str(e)}, status=500)
+                except Exception:
+                    self._send_json({"ok": False, "error": "Windows 更新失败，请稍后重试。"}, status=500)
                 return
             self._send_json({"error": "Not found"}, status=404)
 
@@ -279,8 +424,9 @@ def main():
         "bye_at": None,
     }
 
+    native = NativeUpdates(APP_VERSION)
     try:
-        server = ThreadingHTTPServer(("127.0.0.1", port), make_handler(WebBundles(web_dir, get_bundle_dir()), lifecycle))
+        server = DesktopHTTPServer(("127.0.0.1", port), make_handler(WebBundles(web_dir, get_bundle_dir()), lifecycle, native))
     except OSError:
         return
 
@@ -315,6 +461,7 @@ def main():
     finally:
         server.shutdown()
         server.server_close()
+        native.close()
 
 
 if __name__ == "__main__":

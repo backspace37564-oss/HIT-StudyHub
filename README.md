@@ -6,7 +6,16 @@
 
 - [下载最新版本](https://github.com/backspace37564-oss/HIT-StudyHub/releases/latest) · [项目仓库](https://github.com/backspace37564-oss/HIT-StudyHub)
 - 网页和 PWA 使用同一套静态文件。既有 [GitHub Pages 站点](https://backspace37564-oss.github.io/HIT-StudyHub/) 的版本以实际部署为准。
+- 本次 v1.9.19 为网页 / PWA 更新；Windows 和 Android 的正式安装包保持 v1.9.16，等待新版本签发及实机验证。网页沿用旧版已公开 PDF 链接并支持逐份校验缓存，暂未提供新版资料 ZIP。
 - 本地安装包及便携版输出至 `dist/`，文件名包含当前构建版本。
+
+## 2026 秋期末双科冲刺舱
+
+从「章节考纲」进入「期末双科冲刺舱」，也可直接打开 [离线入口](assets/finals2026/index.html)。12 天日程按北京时间从 2026 年 12 月 27 日排到 2027 年 1 月 7 日。建议按理力 F 1 月 4 日、大物 B2 1 月 7 日的参考日期安排；请以本人教务通知为准。内容为原创练习与复习建议，不代表当届正式考纲。
+
+两科各有 50 张闪卡。答错自动加入错题，答对后按回忆难度评分。提前复习答对保留排期。速查收录 107 条公式、理力 8 种选法、大物 25 条失分提醒和常数表。模拟卷页可按题号查看 D、E 卷精讲和给分点，长题需配合原卷使用。
+
+日程、复习记录和闪击最高分单独保存在 `babylon.finals2026.v1`。换设备前请在冲刺舱的「备份」页导出 JSON，在新设备选择文件、核对摘要后确认恢复。主刷题页与各科阅读进度仍各自保存。
 
 ## 电机学速通
 
@@ -94,7 +103,7 @@ Android 8.0 及以上可安装发行版的 APK。首次从旧版升级需手动�
    ```
 
 2. 在 `data/subjects.js` 的 `window.SUBJECT_REGISTRY` 中登记科目 `id`、`name`、`dataFile` 与默认排除章节，并将 `status` 设为 `ready`。
-3. 在 `index.html` 登记新增脚本，然后运行共享构建。PWA 缓存和安装包资源清单随构建一并更新。
+3. 在 `web/index.html` 登记新增脚本，然后运行共享构建。PWA 缓存和安装包资源清单随构建一并更新。
 
 每题沿用现有的章节、题型、知识点、题面、答案、解析、来源与附图字段即可复用刷题、组卷和错题功能。
 
@@ -111,7 +120,11 @@ python -m pip install "PyInstaller==6.22.3" "pywebview==6.1" Pillow
 
 Windows 安装包与免安装版写入 `dist/`。脚本可用 `-Iscc` 指定 Inno Setup 编译器。
 
-修改共享业务代码时编辑 `web/`，重新生成根目录的 `app.js` 和 `sw.js`。在项目根目录运行以下检查。界面回归使用 jsdom 在内存中加载实际页面与构建产物，不会打开桌面窗口或访问已有学习记录。jsdom 仅用于开发测试。
+修改共享业务代码时编辑 `web/`，重新生成根目录的 `index.html`、`app.js` 和 `sw.js`。默认 `core` 与 `slim` 包含冲刺舱，历史 `full` 为容纳全部 24 份 PDF 保留原有资料范围。核心缓存名会随文件路径和内容更新，课程包按 ZIP 摘要独立复用。
+
+冲刺舱数据以经典脚本包裹 JSON，直接打开本地文件时无需联网请求。常规构建直接使用仓库内的 `assets/finals2026/data.js`。只有重新提取时才需要 Beautiful Soup、latex2mathml、总控台及两科 03 笔记和 04 离线站。运行 `python tools/extract_finals2026.py <Wave6_Night目录> --check` 可只读比对来源。
+
+在项目根目录运行以下检查。界面回归使用 jsdom 在内存中加载实际页面与构建产物，不会打开桌面窗口或访问已有学习记录。jsdom 仅用于开发测试。装好 Node、jsdom 和 JDK 17 后，`python tools/accept_babylon.py` 会构建并核对两个 ZIP、验证离线升级、执行所有 Node 与 Python 套件，包括 JVM 测试。
 
 ```powershell
 python tools/build_web.py --check
@@ -133,7 +146,7 @@ python tools/verify_release.py dist/v1.9.6
 ## 项目结构
 
 ```text
-index.html             页面结构与弹窗
+web/index.html         页面结构与弹窗模板，构建后生成根目录 index.html
 styles.css             Obsidian Editorial 与档案视觉样式
 web/                   共享科目、进度、组卷、页面组件和更新接口
 app.js                 共享 Web 入口的生成产物，供旧版 Windows 等客户端加载

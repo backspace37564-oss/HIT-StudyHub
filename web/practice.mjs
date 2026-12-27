@@ -16,6 +16,16 @@ export function answerKey(question) {
 const isRecord = value => value && typeof value === 'object' && !Array.isArray(value);
 const validSeconds = n => Number.isSafeInteger(n) && n >= 0;
 
+// Untimed control papers intentionally have no marks. Weighted papers use half points.
+export function validPaper(paper, ids) {
+  if (!isRecord(paper) || !isRecord(paper.points) || Object.keys(paper.points).length !== ids.length) return false;
+  const marks = ids.map(id => paper.points[id]);
+  if (paper.minutes === undefined) return marks.every(n => n === null);
+  return Number.isSafeInteger(paper.minutes) && paper.minutes > 0
+    && marks.every(n => Number.isFinite(n) && n > 0 && Number.isSafeInteger(n * 2))
+    && Number.isSafeInteger(marks.reduce((sum, n) => sum + n * 2, 0));
+}
+
 // Restore by question id, never by position in a potentially updated bank.
 export function restorePractice(raw, bank) {
   if (!isRecord(raw) || !Array.isArray(raw.ids) || !raw.ids.length) return null;
@@ -47,9 +57,7 @@ export function restorePractice(raw, bank) {
     if (Array.isArray(raw.checklistDrafts?.[id])) s.checklistDrafts[id] = raw.checklistDrafts[id].slice();
   }
   const paper = raw.paper;
-  if (ids.length === raw.ids.length && isRecord(paper?.points)
-      && Number.isFinite(paper.minutes) && paper.minutes > 0
-      && ids.every(id => Number.isFinite(paper.points[id]) && paper.points[id] > 0)) {
+  if (ids.length === raw.ids.length && validPaper(paper, ids)) {
     s.paper = { minutes: paper.minutes, points: Object.fromEntries(ids.map(id => [id, paper.points[id]])) };
   }
   return s;

@@ -59,6 +59,8 @@ export function bindElectricStudy(panel, android) {
   const plainPath = new URL('plain.html', readerPath);
   const psPath = new URL(powerHome, location.href);
   const finalPaths = new Map(courseHomes.map(([u, title]) => [new URL(u, location.href).pathname, title]));
+  const finalsEntry = document.getElementById('finalsEntry');
+  if (finalsEntry) finalPaths.set(new URL(finalsEntry.href).pathname, '期末双科冲刺舱');
   const allowed = url => url.origin === readerPath.origin &&
     [readerPath.pathname, plainPath.pathname, psPath.pathname, ...finalPaths.keys()].includes(url.pathname);
   const body = document.body;
@@ -93,7 +95,9 @@ export function bindElectricStudy(panel, android) {
     const child = frame?.contentDocument;
     const exit = child?.getElementById('bbReturn');
     if (!exit || !allowed(new URL(child.URL))) return;
-    if (finalPaths.has(new URL(child.URL).pathname)) exit.textContent = '返回选科';
+    if (finalPaths.has(new URL(child.URL).pathname)) {
+      exit.textContent = previousFocus === finalsEntry ? '返回题库' : '返回选科';
+    }
     layer.querySelector('.em-load').hidden = true;
     const save = child.getElementById('bbExport');
     if (save) save.download = filename;
@@ -165,6 +169,7 @@ export function bindElectricStudy(panel, android) {
     open(anchor);
   };
   panel.addEventListener('click', handleOpen);
+  finalsEntry?.addEventListener('click', handleOpen);
   document.getElementById('subjectModalBody')?.addEventListener('click', handleOpen);
   document.addEventListener('keydown', onKey, true);
   window.addEventListener('popstate', () => dismiss(false));

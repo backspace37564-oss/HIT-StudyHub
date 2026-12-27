@@ -46,7 +46,11 @@ export function renderCourseLibrary(container, resources = [], isAndroid = false
     if (!groups.has(resource.category)) groups.set(resource.category, []);
     groups.get(resource.category).push(resource);
   }
+  const copyMiB = container.ownerDocument.documentElement.dataset.courseCopy;
   container.innerHTML = resources.length ? `<h2>课程资料</h2>
+    ${copyMiB && isAndroid ? `<p><button class="btn btn-sm" type="button" data-retain-pdfs>切换核心版前保留资料（另占 ${escHtml(copyMiB)} MiB）</button><span role="status"></span></p>` : ''}
+    ${resources.some(item => item.pages && !item.external)
+      ? `<label class="pack-option"><input type="checkbox" data-course-online ${container.ownerDocument.documentElement.dataset.courseOnlineFirst === '1' ? 'checked' : ''}> 联网时优先在浏览器打开 PDF</label>` : ''}
     <div class="papers-grid">${Array.from(groups, ([category, items]) => `
       <div class="paper-card"><h3>${escHtml(category)}</h3><ul>
         ${items.map(({ title, path, pages, external, source, license }) => {

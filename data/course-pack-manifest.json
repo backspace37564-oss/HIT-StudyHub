@@ -1,0 +1,179 @@
+{
+  "schema": 1,
+  "minProtocol": 1,
+  "id": "course-library-pack",
+  "revision": 1,
+  "version": "1.9.19",
+  "mode": "core",
+  "onlineFirst": false,
+  "archive": {
+    "name": "course-library-pack-r1.zip",
+    "size": 95775457,
+    "sha256": "bce94e3a7eadc8a16e6225608cadda3673be927cb53a9de91bfde0ff25155bd1",
+    "url": "https://github.com/backspace37564-oss/HIT-StudyHub/releases/download/v1.9.19/course-library-pack-r1.zip"
+  },
+  "expandedBytes": 95772215,
+  "files": [
+    {
+      "path": "assets/course-library/em-014.pdf",
+      "subject": "electric_machines",
+      "size": 130089,
+      "sha256": "4558224cc65fed6051101964a0ece99f2ed06f76c739447c691f62bc40a8a118",
+      "url": "https://raw.githubusercontent.com/backspace37564-oss/HIT-StudyHub/v1.9.16/assets/course-library/em-014.pdf"
+    },
+    {
+      "path": "assets/course-library/em-015.pdf",
+      "subject": "electric_machines",
+      "size": 302173,
+      "sha256": "0a584badb57c63d6371953282057ed65ab7186374af9ef1c8b7713a7840d6c84",
+      "url": "https://raw.githubusercontent.com/backspace37564-oss/HIT-StudyHub/v1.9.16/assets/course-library/em-015.pdf"
+    },
+    {
+      "path": "assets/course-library/em-016.pdf",
+      "subject": "electric_machines",
+      "size": 225456,
+      "sha256": "bfbc340feae6ba7aeec9fd21cdf5703c41cc586d2a78786b10cdd5a0ba3993a4",
+      "url": "https://raw.githubusercontent.com/backspace37564-oss/HIT-StudyHub/v1.9.16/assets/course-library/em-016.pdf"
+    },
+    {
+      "path": "assets/course-library/em-017.pdf",
+      "subject": "electric_machines",
+      "size": 165434,
+      "sha256": "a150108a5384440812ad34305cc383d0de383253eadc9f2e59e7a74558f534db",
+      "url": "https://raw.githubusercontent.com/backspace37564-oss/HIT-StudyHub/v1.9.16/assets/course-library/em-017.pdf"
+    },
+    {
+      "path": "assets/course-library/em-018.pdf",
+      "subject": "electric_machines",
+      "size": 358400,
+      "sha256": "b20fb33c058a01257ad774e7b9920f773c052f7c6911dcf5dd24901f2c13ca17",
+      "url": "https://raw.githubusercontent.com/backspace37564-oss/HIT-StudyHub/v1.9.16/assets/course-library/em-018.pdf"
+    },
+    {
+      "path": "assets/course-library/em-019.pdf",
+      "subject": "electric_machines",
+      "size": 462600,
+      "sha256": "d6f1aad2adab329df2a0d7ccbef0099d0cea425e8d2d998182b41525a3e012c0",
+      "url": "https://raw.githubusercontent.com/backspace37564-oss/HIT-StudyHub/v1.9.16/assets/course-library/em-019.pdf"
+    },
+    {
+      "path": "assets/course-library/em-020.pdf",
+      "subject": "electric_machines",
+      "size": 1176229,
+      "sha256": "6389fffeb357893691676a1bf69477b09e7b9fb48bbd64c467484f1453bc777f",
+      "url": "https://raw.githubusercontent.com/backspace37564-oss/HIT-StudyHub/v1.9.16/assets/course-library/em-020.pdf"
+    },
+    {
+      "path": "assets/course-library/em-021.pdf",
+      "subject": "electric_machines",
+      "size": 31141198,
+      "sha256": "0b95846562c6aef029ae62f7b7206f0931d99a6db520903ee9bc748ab608af1e",
+      "url": "https://raw.githubusercontent.com/backspace37564-oss/HIT-StudyHub/v1.9.16/assets/course-library/em-021.pdf"
+    },
+    {
+      "path": "assets/course-library/em-022.pdf",
+      "subject": "electric_machines",
+      "size": 10802026,
+      "sha256": "b87fb0436c05d2e7a02001ed154396d0158669763cbf807c670c1b88b995fa6c",
+      "url": "https://raw.githubusercontent.com/backspace37564-oss/HIT-StudyHub/v1.9.16/assets/course-library/em-022.pdf"
+    },
+    {
+      "path": "assets/course-library/ps-001.pdf",
+      "subject": "power_system_analysis",
+      "size": 3406612,
+      "sha256": "8f9b37b0c28e381fbce118c9b578b04e1cb8f254cb51ee93c91c1fcf69188b7c",
+      "url": "https://raw.githubusercontent.com/backspace37564-oss/HIT-StudyHub/v1.9.16/assets/course-library/ps-001.pdf"
+    },
+    {
+      "path": "assets/course-library/ps-002.pdf",
+      "subject": "power_system_analysis",
+      "size": 27975485,
+      "sha256": "3d811db5b7d1f05e7c2d543ed8726e76f95c55145b9b8581fdbfcf5e4be7d11e",
+      "url": "https://raw.githubusercontent.com/backspace37564-oss/HIT-StudyHub/v1.9.16/assets/course-library/ps-002.pdf"
+    },
+    {
+      "path": "assets/course-library/ps-003.pdf",
+      "subject": "power_system_analysis",
+      "size": 12870235,
+      "sha256": "12813192e2b54a28cfa1f3a780a9032d2d63259015adf9f677e6542a8321d7d2",
+      "url": "https://raw.githubusercontent.com/backspace37564-oss/HIT-StudyHub/v1.9.16/assets/course-library/ps-003.pdf"
+    },
+    {
+      "path": "assets/course-library/ps-004.pdf",
+      "subject": "power_system_analysis",
+      "size": 1828852,
+      "sha256": "ce55716bd2ca1bfc9301c83ba8a0c24afe730715f2b6886f864496657786f593",
+      "url": "https://raw.githubusercontent.com/backspace37564-oss/HIT-StudyHub/v1.9.16/assets/course-library/ps-004.pdf"
+    },
+    {
+      "path": "assets/course-library/ps-005.pdf",
+      "subject": "power_system_analysis",
+      "size": 1353648,
+      "sha256": "e740326d729dd833430377be4c0d703aee31fafc5e78e692744504de3c24c04f",
+      "url": "https://raw.githubusercontent.com/backspace37564-oss/HIT-StudyHub/v1.9.16/assets/course-library/ps-005.pdf"
+    },
+    {
+      "path": "assets/course-library/ps-006.pdf",
+      "subject": "power_system_analysis",
+      "size": 1376586,
+      "sha256": "11bebe7b175fcf87396215f481b2057c94b076d45d690c6c86f91ecfea97dd8a",
+      "url": "https://raw.githubusercontent.com/backspace37564-oss/HIT-StudyHub/v1.9.16/assets/course-library/ps-006.pdf"
+    },
+    {
+      "path": "assets/course-library/ps-012.pdf",
+      "subject": "power_system_analysis",
+      "size": 351294,
+      "sha256": "c57228a7bbc285df8d4933d37b40803dd4fc6108366f3fc1e13d6ceec799dff5",
+      "url": "https://raw.githubusercontent.com/backspace37564-oss/HIT-StudyHub/v1.9.16/assets/course-library/ps-012.pdf"
+    },
+    {
+      "path": "assets/course-library/ps-013.pdf",
+      "subject": "power_system_analysis",
+      "size": 347071,
+      "sha256": "2eb1e8faf553d19c55140f973bd3a5ddd14d2d37979c96f49fea572cdd79be5f",
+      "url": "https://raw.githubusercontent.com/backspace37564-oss/HIT-StudyHub/v1.9.16/assets/course-library/ps-013.pdf"
+    },
+    {
+      "path": "assets/course-library/ps-014.pdf",
+      "subject": "power_system_analysis",
+      "size": 324267,
+      "sha256": "6357994a4f50d411320bd524948c9e853976e4a6dcbbdcc35bab4fa9162f6410",
+      "url": "https://raw.githubusercontent.com/backspace37564-oss/HIT-StudyHub/v1.9.16/assets/course-library/ps-014.pdf"
+    },
+    {
+      "path": "assets/course-library/ps-015.pdf",
+      "subject": "power_system_analysis",
+      "size": 392881,
+      "sha256": "f6d974c64e81078209d1dacbd6e02cd034000bd60204aabe821636a929740acb",
+      "url": "https://raw.githubusercontent.com/backspace37564-oss/HIT-StudyHub/v1.9.16/assets/course-library/ps-015.pdf"
+    },
+    {
+      "path": "assets/course-library/ps-016.pdf",
+      "subject": "power_system_analysis",
+      "size": 126468,
+      "sha256": "928470e4a67eb2ec0f3d3f0cacec5624d2e8530ecc3c8af86e6676c50efba73f",
+      "url": "https://raw.githubusercontent.com/backspace37564-oss/HIT-StudyHub/v1.9.16/assets/course-library/ps-016.pdf"
+    },
+    {
+      "path": "assets/course-library/ps-017.pdf",
+      "subject": "power_system_analysis",
+      "size": 286780,
+      "sha256": "62bbacf4f76b1d4b5817afd80404b60e296f4fb7bdd7bc3a709f29a5008d74d0",
+      "url": "https://raw.githubusercontent.com/backspace37564-oss/HIT-StudyHub/v1.9.16/assets/course-library/ps-017.pdf"
+    },
+    {
+      "path": "assets/course-library/ps-018.pdf",
+      "subject": "power_system_analysis",
+      "size": 117519,
+      "sha256": "6b91e4550365cbfe19a275707943e2ad517002193be25eea11764f2800a524f9",
+      "url": "https://raw.githubusercontent.com/backspace37564-oss/HIT-StudyHub/v1.9.16/assets/course-library/ps-018.pdf"
+    },
+    {
+      "path": "assets/course-library/ps-019.pdf",
+      "subject": "power_system_analysis",
+      "size": 250912,
+      "sha256": "10306d00352f8dbcc93f9cbdad94007d2df9e640860141d22963c706d54051dd",
+      "url": "https://raw.githubusercontent.com/backspace37564-oss/HIT-StudyHub/v1.9.16/assets/course-library/ps-019.pdf"
+    }
+  ]
+}

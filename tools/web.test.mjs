@@ -217,8 +217,14 @@ test('multi-source builder preferences survive backup import and normalization',
   assert.ok(pool.every(q => categories.includes(q.sourceCategory || '本科真题')));
 });
 
-test('all question figures and local course-library documents are packaged', () => {
-  const packaged = new Set(JSON.parse(read('data/web-release.json')).files);
+test('every question figure and course document belongs to the correct inventory', () => {
+  const inventory = JSON.parse(read('data/web-release.json'));
+  const packaged = new Set(inventory.files);
+  const pack = JSON.parse(read('data/course-pack-manifest.json'));
+  assert.equal(inventory.mode, pack.mode);
+  assert.equal(pack.files.length, inventory.mode === 'slim' ? 24 : 23);
+  const optional = new Map(pack.files.map(item => [item.path, item]));
+  assert.equal(packaged.has('assets/course-library/em-161.pdf'), inventory.mode !== 'slim');
   let figureCount = 0;
   for (const bank of Object.values(banks)) {
     for (const question of bank.questions.filter(q => q.figureImg)) {
@@ -227,9 +233,12 @@ test('all question figures and local course-library documents are packaged', () 
     }
   }
   let documentCount = 0;
-  for (const entries of Object.values(browser.window.COURSE_LIBRARY || {})) {
+  for (const [subject, entries] of Object.entries(browser.window.COURSE_LIBRARY || {})) {
     for (const entry of entries.filter(item => !item.external)) {
-      assert.ok(packaged.has(entry.path), entry.path);
+      if (entry.path.endsWith('.pdf')) {
+        assert.equal(optional.get(entry.path)?.subject, subject, entry.path);
+        assert.equal(packaged.has(entry.path), inventory.mode === 'full', entry.path);
+      } else assert.ok(packaged.has(entry.path), entry.path);
       documentCount++;
     }
   }
@@ -600,19 +609,22 @@ test('offline study navigation, optional PDF, byte ranges and a failed first PDF
   const removed = [];
   const caches = {
     open: async key => {
-      assert.equal(key, 'babylon-archive-v' + inventory.version);
+      if (key === 'babylon-archive-v1.9.1') return {match:async()=>undefined};
+      assert.equal(key, 'babylon-archive-v' + inventory.cacheKey);
       return cache;
     },
-    keys: async () => ['babylon-archive-v1.9.1', 'babylon-archive-v' + inventory.version, 'other-app'],
+    keys: async () => ['babylon-archive-v1.9.1', 'babylon-archive-v' + inventory.cacheKey,
+      'babylon-course-index-v1', 'babylon-course-pack-downloaded', 'other-app'],
     delete: async key => removed.push(key)
   };
   class OfflineRequest extends Request {
     constructor(input, init) { super(new URL(input, scope), init); }
   }
   runInNewContext(read('sw.js'), {
-    URL, caches, Request: OfflineRequest, Response, Headers,
+    URL, caches, Request: OfflineRequest, Response, Headers, AbortController, setTimeout, clearTimeout,
     self: { registration: { scope }, clients: { claim() {} }, addEventListener: (key, fn) => { handlers[key] = fn; } },
     fetch: async req => {
+      if(req.cache==='reload') throw Error('optional PDF temporarily unavailable');
       requested.push(req.url);
       return new Response('0123456789', { headers: { 'Content-Type': 'application/pdf' } });
     }
@@ -636,6 +648,11 @@ test('offline study navigation, optional PDF, byte ranges and a failed first PDF
     assert.equal(await (await get(scope + file + '?v=' + inventory.version)).text(), 'cached:' + scope + file);
   }
   assert.deepEqual(requested, []);
+  if (inventory.mode === 'slim') {
+    assert.ok(!inventory.files.includes('assets/course-library/em-161.pdf'));
+    assert.ok(JSON.parse(read('data/course-pack-manifest.json')).files.some(f => f.path.endsWith('/em-161.pdf')));
+    return;
+  }
   assert.equal(await (await get(pdf + '?title=reader.pdf')).text(), '0123456789');
   const r = await get(pdf, '3-6');
   assert.equal(r.status, 206);
@@ -647,4 +664,43 @@ test('offline study navigation, optional PDF, byte ranges and a failed first PDF
   assert.equal((await get(pdf, '20-25')).status, 416);
   assert.equal((await get(pdf, '3-2')).status, 416);
   assert.equal(requested.length, 1);
+});
+
+
+test('unchanged real optional lecture migrates before cleanup; corrupt, timeout and interrupted cache commits remain safe', async () => {
+  const scope='https://example.org/HIT-StudyHub/';
+  const key=scope+'assets/course-library/em-161.pdf';
+  const buffer=readFileSync(new URL('../assets/course-library/em-161.pdf',import.meta.url));
+  const current='babylon-archive-v'+JSON.parse(read('data/web-release.json')).cacheKey;
+  const old='babylon-archive-v1.9.16';
+  class LocalRequest extends Request { constructor(input,init){super(new URL(input,scope),init)} }
+  for(const mode of ['migrate','tampered','timeout','write-failure']){
+    const data=Buffer.from(buffer);if(mode==='tampered')data[100]^=1;
+    const previous=new Map(), now=new Map(), removed=[],handlers={};let fetchCount=0,timeoutSignal;
+    if(mode!=='timeout')previous.set(key,new Response(data,{headers:{'Content-Type':'application/pdf','Content-Length':String(data.length)}}));
+    function api(store,name){return {
+      addAll:async rs=>{for(const req of rs)store.set(req.url,new Response('core'))},
+      match:async k=>store.get(k)?.clone(),
+      put:async(k,r)=>{if(mode==='write-failure'&&name===current&&k===key)throw Error('quota');store.set(k,r)},
+      delete:async k=>store.delete(k)
+    }}
+    const caches={
+      keys:async()=>[old,current,'other-app'].filter(k=>!removed.includes(k)),
+      open:async n=>api(n===old?previous:now,n),
+      delete:async n=>removed.push(n)
+    };
+    runInNewContext(read('sw.js'),{
+      URL,Response,Request:LocalRequest,Headers,caches,AbortController,crypto:globalThis.crypto,
+      setTimeout:fn=>setTimeout(fn,5),clearTimeout,
+      self:{registration:{scope},clients:{claim(){}},addEventListener:(n,f)=>{handlers[n]=f}},
+      fetch:async req=>{fetchCount++; if(mode==='timeout'){timeoutSignal=req.signal;return new Promise(()=>{})}throw Error('offline')}
+    });
+    for(const name of ['install','activate']){let promise;handlers[name]({waitUntil:p=>promise=p});await promise}
+    assert.ok(now.size>0,'required core was not installed');
+    if(mode==='migrate'){assert.equal(fetchCount,0);assert.ok(removed.includes(old));assert.deepEqual(Buffer.from(await now.get(key).arrayBuffer()),buffer)}
+    if(mode==='write-failure'){assert.ok(!removed.includes(old));let res;handlers.fetch({request:new LocalRequest(key,{headers:{Range:'bytes=0-4'}}),respondWith:p=>res=p});assert.equal((await res).status,206);assert.equal(await (await res).text(),'%PDF-')}
+    if(mode==='tampered'||mode==='timeout'){assert.equal(fetchCount,1);assert.ok(!now.has(key));assert.ok(removed.includes(old))}
+    if(mode==='timeout')assert.equal(timeoutSignal?.aborted,true,'fetch request signal not aborted');
+    assert.ok(!removed.includes('other-app'))
+  }
 });

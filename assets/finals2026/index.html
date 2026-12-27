@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>2026 秋 · 期末双科冲刺舱 | 巴比伦</title>
+  <link rel="stylesheet" href="../appearance.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="../appearance.js"></script>
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <a id="bbReturn" href="../../index.html">‹ 巴比伦</a>
+    <h1>2026 秋 <span>期末双科冲刺舱</span></h1>
+    <label data-bb-appearance></label>
+  </header>
+  <nav aria-label="冲刺舱">
+    <button data-tab="plan" aria-current="page">日程</button>
+    <button data-tab="deck">闪卡</button>
+    <button data-tab="lookup">速查</button>
+    <button data-tab="papers">模拟卷</button>
+    <button data-tab="backup">备份</button>
+  </nav>
+  <main>
+    <noscript>请启用 JavaScript 后打开冲刺舱。</noscript>
+    <div id="warning" role="alert" hidden></div>
+    <section id="plan" aria-label="12 天冲刺计划">
+      <div class="exams">
+        <div><b>理论力学 F</b><time datetime="2027-01-04">1 月 4 日</time><strong id="countM"></strong></div>
+        <div><b>大学物理 B2</b><time datetime="2027-01-07">1 月 7 日</time><strong id="countP"></strong></div>
+      </div>
+      <div id="days" aria-label="选择日期"></div>
+      <div class="agenda">
+        <div class="sheet">
+          <div class="row"><b id="date"></b><span id="workload"></span></div>
+          <h2 id="dayTitle"></h2>
+          <p id="focus"></p>
+          <p class="note">按状态灵活调整：先花 2–5 分钟在纸上写一道题的通用公式或受力图，再独立尝试；卡住只补当前知识点。日程、模拟卷及原创题并非老师确认的考纲，考试日期以教务通知为准。</p>
+          <div id="tasks"></div>
+        </div>
+        <aside>
+          <h2>复习进度</h2>
+          <div id="progress"></div>
+          <button class="primary" id="dueNow">复习到期卡</button>
+          <button id="wrongNow">错题专攻</button>
+          <button id="quickSprint">60 秒闪击</button>
+          <p class="note">日程按北京时间计算。B、C 卷及专题母题需自备，手边没有时可用对应闪卡练习。D、E 卷含离线精讲。</p>
+        </aside>
+      </div>
+    </section>
+    <section id="deck" aria-label="100 张闪卡" hidden>
+      <div class="row">
+        <h2>双科闪卡</h2>
+        <span id="deckStats"></span>
+      </div>
+      <div class="filters">
+        <select id="subject" aria-label="学科">
+          <option value="B">双科</option>
+          <option value="M">理论力学 F</option>
+          <option value="P">大学物理 B2</option>
+        </select>
+        <select id="module" aria-label="专题"></select>
+        <select id="mode" aria-label="复习模式">
+          <option value="all">全部闪卡</option>
+          <option value="due">到期与新卡</option>
+          <option value="wrong">错题专攻</option>
+        </select>
+        <button id="sprint" class="primary">60 秒闪击</button>
+      </div>
+      <div id="sprintBar" class="row" hidden>
+        <strong id="clock"></strong>
+        <span id="score"></span>
+        <button id="stopSprint">结束闪击</button>
+      </div>
+      <div id="sprintResult" role="status" hidden></div>
+      <div id="card" class="sheet" aria-live="polite"></div>
+      <p class="note" id="reviewHint">先作答，再按回忆难度评分。答错自动记为「忘了」，下次答对并通过评分后移出错题。闪击按当前筛选出题，答对自动记为「记得」。</p>
+    </section>
+    <section id="lookup" aria-label="速查与考前 72 小时" hidden>
+      <h2>公式与考前 72 小时</h2>
+      <div class="filters">
+        <select id="kind" aria-label="速查类别">
+          <option value="formulas">107 条公式与常数</option>
+          <option value="constants">大物 · 模拟卷常数表</option>
+          <option value="decisions">理力 · 8 条选法决策</option>
+          <option value="traps">大物 · 25 条失分陷阱</option>
+        </select>
+        <select id="formulaSubject" aria-label="公式学科">
+          <option value="B">双科</option>
+          <option value="M">理论力学 F</option>
+          <option value="P">大学物理 B2</option>
+        </select>
+        <select id="formulaModule" aria-label="公式专题"></select>
+        <input id="query" type="search" aria-label="即时筛选" placeholder="输入关键词、符号或题号">
+      </div>
+      <p id="reminder"></p>
+      <p id="matches" role="status"></p>
+      <div id="results"></div>
+    </section>
+    <section id="papers" aria-label="D、E 卷精讲" hidden>
+      <div class="row">
+        <h2>模拟卷精讲</h2>
+        <select id="paper" aria-label="选择试卷"></select>
+      </div>
+      <p id="timing"></p>
+      <div class="paperLayout">
+        <div id="questions" aria-label="题目导航"></div>
+        <article class="sheet" id="problem"></article>
+      </div>
+    </section>
+    <section id="backup" class="sheet" aria-label="进度备份" hidden>
+      <h2>备份与恢复</h2>
+      <p id="current"></p>
+      <p>JSON 备份只含本冲刺舱的日程勾选、闪卡复习记录和闪击最高分。恢复会替换本机的冲刺舱进度，建议先导出当前记录。</p>
+      <button class="primary" id="finalsExport">导出进度 JSON</button>
+      <hr>
+      <label for="finalsImport">选择备份文件进行校验</label>
+      <input id="finalsImport" type="file" accept=".json,application/json">
+      <p id="importStatus" role="status"></p>
+      <button id="applyImport" disabled>确认恢复</button>
+      <button id="cancelImport" hidden>取消</button>
+    </section>
+  </main>
+</body>
+</html>

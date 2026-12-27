@@ -1,5 +1,5 @@
 import { questionTypesFor } from './quiz.mjs';
-import { restorePractice } from './practice.mjs';
+import { restorePractice, validPaper } from './practice.mjs';
 import { mockProfile, mockTypeCounts } from './mock-exams.mjs';
 
 export const STORAGE_KEY = 'hit_studyhub_state_v2';
@@ -108,9 +108,7 @@ function validPractice(value) {
     && validMap(value.selectedOpt, item => typeof item === 'string' && /^[A-Z]$/.test(item))
     && validMap(value.selfCheck, item => ['correct', 'wrong'].includes(item))
     && ['revealed', 'peeked', 'flagged'].every(key => validMap(value[key], item => typeof item === 'boolean'))
-    && (value.paper == null || (isPlainRecord(value.paper)
-      && optional(value.paper.minutes, Number.isFinite)
-      && validMap(value.paper.points, item => item === null || Number.isFinite(item))));
+    && (value.paper == null || validPaper(value.paper, value.ids));
 }
 
 function validSubject(value) {

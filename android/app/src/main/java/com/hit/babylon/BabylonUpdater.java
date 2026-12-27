@@ -272,7 +272,7 @@ final class BabylonUpdater {
         }
     };
 
-    private static void transfer(String source, OutputStream out, long limit, MessageDigest digest) throws IOException {
+    static void transfer(String source, OutputStream out, long limit, MessageDigest digest) throws IOException {
         URL url = new URL(source);
         long deadline = SystemClock.elapsedRealtime() + 180000;
         for (int redirects = 0; redirects < 6; redirects++) {

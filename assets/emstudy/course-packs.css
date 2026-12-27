@@ -1,0 +1,30 @@
+.pack-option{display:inline-flex;gap:.55em;align-items:center;margin:0 0 1em;cursor:pointer;font:500 .95rem/1.55 system-ui,sans-serif}
+.pack-option input{height:1.12em;width:1.12em;accent-color:var(--oe-crimson,#b91933)}
+#coursePackCard{
+  --cp-bg:#fffefa;--cp-text:#17191e;--cp-muted:#535c68;--cp-line:#d8d9da;--cp-link:#9d1730;
+  position:fixed;inset:0;margin:auto;width:min(30rem,calc(100% - 2rem));height:fit-content;
+  max-height:90vh;overflow:auto;box-sizing:border-box;border:1px solid var(--cp-line);border-radius:12px;
+  color:var(--cp-text);background:var(--cp-bg);box-shadow:0 18px 70px #0003;
+  padding:clamp(18px,5vw,30px);text-align:left;font:400 16px/1.65 system-ui,"Microsoft YaHei",sans-serif;
+  z-index:5000;overflow-wrap:anywhere
+}
+#coursePackCard::backdrop{background:#10121899}
+#coursePackCard [hidden]{display:none!important}
+#coursePackCard small{font:600 .82em system-ui;color:var(--cp-link)}
+#coursePackCard h2{margin:.45em 0 .3em;font:700 1.32em/1.35 system-ui;color:inherit}
+#coursePackCard p{margin:.3em 0;color:var(--cp-muted);font-size:.93em}
+#coursePackCard [role=status]{margin:.85em 0 1.2em;color:inherit}
+#coursePackCard .pack-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+#coursePackCard :is(button,a){
+  display:inline-flex;justify-content:center;align-items:center;min-height:44px;margin:0;
+  box-sizing:border-box;padding:8px 13px;border-radius:6px;border:1px solid var(--cp-line);
+  font:600 .9em/1.4 system-ui;color:var(--cp-text);background:transparent;cursor:pointer;text-decoration:none
+}
+#coursePackCard [data-close]{float:right;padding:0;min-width:44px;min-height:44px;border:none;font-size:1.5em}
+#coursePackCard [data-install]{background:#ba1532;color:#fff;border-color:transparent}
+#coursePackCard :is(button,a):focus-visible{outline:3px solid var(--cp-link);outline-offset:3px}
+#coursePackCard :is(:disabled,[aria-disabled=true]){opacity:.55;cursor:default;pointer-events:none}
+#coursePackCard .pack-detail{border-top:1px solid var(--cp-line);margin-top:1.2em;padding-top:.5em;font-size:.88em;color:var(--cp-muted)}
+#coursePackCard [data-archive]{color:var(--cp-link);border:0;text-decoration:underline}
+@media(max-width:480px){#coursePackCard .pack-actions>*{flex:1 0 100%}}
+@media(prefers-color-scheme:dark){#coursePackCard{--cp-bg:#1b1d22;--cp-text:#f8f7f1;--cp-muted:#c1c6d0;--cp-line:#50535c;--cp-link:#ff96a7}}

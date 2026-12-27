@@ -23,6 +23,7 @@ units.forEach((u,i)=>u[6].forEach((id,j)=>questionIndex.set(id,[i,j])));
 seq.forEach((l,n)=>lessonNum.set(mainCode(l),n+1));
 const shelf = $('saveNotice'), trail=[];
 let raw=null, backup=false, warning='', here='', onlyRetry=false, state, timer, shortEnd=0;
+let localExtras={};
 function esc(x) {return String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function clockText(s) {
   s=Math.max(0,Math.ceil(s));
@@ -30,8 +31,8 @@ function clockText(s) {
   return (m>=60?Math.floor(m/60)+' 小时 ':'')+(m%60||m>=60?(m%60)+' 分':'')+(sec?' '+sec+' 秒':s?'':'0 秒');
 }
 function mins(t){return Math.ceil(t/60/state.speed)+' 分钟'}
-function btn(t,r,g=false) {
-  return '<button type="button" class="'+(g?'go':'')+'" onclick="goto(\''+r+'\')">'+esc(t)+'</button>';
+function btn(t,r,g=false,question='') {
+  return '<button type="button" '+(question?'data-question="'+esc(question)+'" ':'')+'class="'+(g?'go':'')+'" onclick="goto(\''+r+'\')">'+esc(t)+'</button>';
 }
 function pairs(ids){return ids.map(id=>btn(labelFor(id),questionRoute(id))).join('')}
 function fold(title,s){return '<details><summary>'+title+'</summary>'+s+'</details>'}
@@ -42,7 +43,7 @@ function validRoute(route) {
   if(!m)return false;
   const [,kind,a,b]=m,i=Number(a);
   if(kind==='learn')return !b && i>0 && i<=seq.length;
-  if(kind==='lab')return !b && i<tools.length;
+  if(kind==='lab')return i<tools.length && (b===undefined || Number(b)<tools[i].ids.length);
   const u=units[i];
   return !!u && (kind==='f'?b===undefined:b!==undefined&&Number(b)<(kind==='q'?u[6].length:u[7].length+u[8].length));
 }
@@ -61,8 +62,33 @@ function resumeLesson(){
 }
 function marks(o,keys,choices=[1,true]){
   const v={};
-  if(record(o))for(const k of keys)if(has(o,k)&&choices.includes(o[k]))v[k]=o[k];
+  if(record(o))for(const k of keys)if(has(o,k)){
+    if(choices.includes(o[k]))v[k]=o[k];
+    else if(![false,0].includes(o[k]))throw Error('invalid');
+  }
   return v;
+}
+// Keep unknown local history out of counters and exports. A pasted backup must
+// be representable in full, or its preview must not offer to replace the record.
+function extraFields(input,clean,importing=false){
+  const extra=Object.create(null);
+  for(const [k,v] of Object.entries(input)){
+    if(!has(clean,k)){
+      if(importing)throw Error('unsupported record');
+      extra[k]=v;
+    }else if(record(v)&&record(clean[k])){
+      const nested=extraFields(v,clean[k],importing);
+      if(Object.keys(nested).length)extra[k]=nested;
+    }else if(importing&&v!==clean[k])throw Error('invalid value');
+  }
+  return extra;
+}
+function withExtras(current,extra){
+  const data={...extra,...current};
+  for(const k of Object.keys(extra)){
+    if(has(current,k)&&record(current[k])&&record(extra[k]))data[k]=withExtras(current[k],extra[k]);
+  }
+  return data;
 }
 function normalize(obj) {
   if(!record(obj))throw Error('invalid');
@@ -78,9 +104,11 @@ function normalize(obj) {
     drills:marks(obj.drills,drills.map((_,i)=>i),[1,2]),
     micro:marks(obj.micro,ls,['ok','hint','redo']),
     days:marks(obj.days,days.map(slotId)),quick:marks(obj.quick,testIds,['ok','redo']),
+    quickDeadline:Number.isSafeInteger(obj.quickDeadline)&&obj.quickDeadline>0
+      ?Math.min(obj.quickDeadline,Date.now()+2100000):0,
     paper:cleanPapers(obj.paper)
   };
-  for(const id of Object.keys(out.practiceAgain))delete out.done[id];
+  for(const id of Object.keys(out.practiceAgain))if(out.done[id])throw Error('conflicting marks');
   return out;
 }
 function showWarning(type) {
@@ -99,18 +127,29 @@ function initState(){
   if(raw!==null){
     try{
       const obj=JSON.parse(raw);
-      if(!record(obj)||Object.keys(obj).length&&!['done','seen','last','speed','practiceAgain','paper','micro','drills','quick','days','lesson'].some(k=>has(obj,k)))throw Error('invalid');
+      if(!record(obj)||Object.keys(obj).length&&!['done','seen','last','speed','practiceAgain','paper','micro','drills','quick','quickDeadline','days','lesson'].some(k=>has(obj,k)))throw Error('invalid');
       state=normalize(obj);
+      localExtras=extraFields(obj,state);
     }catch{showWarning('invalid')}
   }
 }
-function save(){
+function save(importing=false){
   if(backup)return false;
   try{if(localStorage.getItem(key)!==raw){showWarning('conflict');return false}}
   catch{showWarning('read');return false}
   try{
-    const data=JSON.stringify(state);
-    if(data!==raw){localStorage.setItem(key,data);raw=data}
+    const data=JSON.stringify(withExtras(state,localExtras));
+    if(data!==raw){
+      if(importing===true&&raw!==null){
+        const previous=key+'.before-import';
+        localStorage.setItem(previous,raw);
+        if(localStorage.getItem(previous)!==raw)throw Error('backup');
+        if(localStorage.getItem(key)!==raw){showWarning('conflict');return false}
+      }
+      localStorage.setItem(key,data);
+      if(localStorage.getItem(key)!==data){showWarning('conflict');return false}
+      raw=data;
+    }
     return true;
   }catch{showWarning('write');return false}
 }
@@ -135,6 +174,10 @@ function backupPage(){
   '<section><h2>接着学</h2><p>粘贴同一门课的记录，先核对数量。只有确认后才会替换本课进度，其他科目保持原样。需要留存的旧记录请先复制。</p>'+
   '<textarea id="takeCode" placeholder="粘贴本课的记录" rows="3" spellcheck="false" aria-label="粘贴进度"></textarea><nav><button id="peekCarry">核对记录</button><button class="go" id="applyCarry" hidden>确认替换本课记录</button></nav><p id="carryCheck" role="status"></p></section>';
   $('carryCode').value=JSON.stringify({subject:key,format:1,progress:state});
+  if(warning==='invalid'&&raw!==null){
+    $('carryCode').parentElement.insertAdjacentHTML('afterend','<section><h2>异常记录原文</h2><p>请先复制留存，原记录未被覆盖。</p><textarea id="rawCarry" readonly aria-label="异常记录原文" rows="4"></textarea></section>');
+    $('rawCarry').value=raw;
+  }
   $('selectCarry').onclick=()=>{$('carryCode').focus();$('carryCode').select()};
   let candidate=null;
   $('takeCode').oninput=()=>{candidate=null;$('applyCarry').hidden=true;$('carryCheck').textContent=''};
@@ -146,6 +189,7 @@ function backupPage(){
       const v=JSON.parse(input);
       if(v.subject!==key||v.format!==1||!record(v.progress)||!record(v.progress.done)||!record(v.progress.seen))throw Error();
       const next=normalize(v.progress);
+      extraFields(v.progress,next,true);
       $('carryCheck').textContent=guide.title+'，已看 '+Object.keys(next.seen).length+' 段，独立做出 '+Object.keys(next.done).length+' 组例题，含 '+Object.keys(next.paper).length+' 份试卷记录。';
       if(backup){$('carryCheck').textContent+=' 当前写入暂停，先保留本课记录并检查存储。';return}
       candidate=next;$('applyCarry').hidden=false;
@@ -154,8 +198,8 @@ function backupPage(){
   $('applyCarry').onclick=()=>{
     if(!candidate||backup)return;
     const old=state;state=candidate;
-    if(!save()){state=old;return}
-    home();
+    if(!save(true)){state=old;return}
+    goto('home',{keepQuick:true});
   };
 }
 
@@ -313,7 +357,10 @@ function slotRoute(d) {
 function planPage() {
  const allDays=[...new Set(days.map(d=>d[0]))], now=new Date(), today=String(now.getMonth()+1).padStart(2,'0')+String(now.getDate()).padStart(2,'0');
  const selected=allDays.includes(today)&&now.getFullYear()===(today.startsWith('12')?2026:2027)?today:days.find(d=>!state.days[slotId(d)])?.[0]||allDays[0];
- const first=days.find(d=>d[0]===selected&&!state.days[slotId(d)])||days.find(d=>d[0]===selected);
+ function refreshNext(){
+   const next=days.find(d=>d[0]===selected&&!state.days[slotId(d)])||days.find(d=>!state.days[slotId(d)]);
+   $('planNext').innerHTML=next?btn(dateText(next[0])+' · 继续学习',slotRoute(next),true):btn('全部完成，进入重练','retry',true);
+ }
  const left=days.filter(d=>!state.days[slotId(d)]);
  const total=days.reduce((s,d)=>s+dayDuration(d),0);
  page.innerHTML='<small>'+guide.title+'　/　每日安排</small><h1>'+dateText(days[0][0])+'至'+dateText(days[days.length-1][0])+'</h1>'+
@@ -321,7 +368,7 @@ function planPage() {
   (course==='ph'?'个人课表为 105 分钟，期初课件写 120 分钟，考前以正式通知为准。':'')+'</div>'+
   '<div class="spread"><small>'+allDays.length+' 个学习日 · 共 '+clockText(total*60)+'，主线原速 '+clockText(lessonSeconds())+'</small>'+speedPick()+'</div>'+
   '<nav class="calendarNav">'+allDays.map(d=>'<button type="button" data-to-day="'+d+'" class="'+(d===selected?'go':'')+'">'+ +d.slice(0,2)+'.'+d.slice(2)+'</button>').join('')+'</nav>'+
-  '<div class="spread"><b id="dayCount">已完成 '+(days.length-left.length)+' / '+days.length+' 个时段</b>'+btn(dateText(selected)+' · 开始学习',slotRoute(first),true)+'</div>'+
+  '<div class="spread"><b id="dayCount">已完成 '+(days.length-left.length)+' / '+days.length+' 个时段</b><span id="planNext"></span></div>'+
   allDays.map(d=>{
     const list=days.filter(x=>x[0]===d),duration=list.reduce((s,z)=>s+dayDuration(z),0);
     return '<h2 class="dayTitle" tabindex="-1" id="day'+d+'">'+dateText(d)+'<small>共 '+duration+' 分钟</small></h2>'+
@@ -338,15 +385,21 @@ function planPage() {
  page.querySelectorAll('[data-to-day]').forEach(b=>b.onclick=()=>{
    const h=$('day'+b.dataset.toDay);h.focus({preventScroll:true});h.scrollIntoView?.({block:'start'});
  });
+ refreshNext();
  page.querySelectorAll('.slotDone').forEach(b=>b.onclick=()=>{
   const id=b.closest('[data-slot]').dataset.slot;
   if(state.days[id])delete state.days[id];else state.days[id]=1;
   b.setAttribute('aria-pressed',String(!!state.days[id]));b.textContent=state.days[id]?'已完成':'标记完成';
-  $('dayCount').textContent='已完成 '+Object.keys(state.days).length+' / '+days.length+' 个时段';save();
+  $('dayCount').textContent='已完成 '+Object.keys(state.days).length+' / '+days.length+' 个时段';save();refreshNext();
  });
 }
 function toolsFor(ids){
- const hits=tools.map((t,i)=>t.ids.some(id=>ids.includes(id))?btn('动手试 · '+t.title,'lab-'+i):'');
+ const hits=tools.map((t,i)=>{
+   const matches=t.ids.filter(id=>ids.includes(id));
+   if(!matches.length)return '';
+   const suffix=matches.length===1?'-'+t.ids.indexOf(matches[0]):'';
+   return btn('动手试 · '+t.title,'lab-'+i+suffix);
+ });
  return hits.join('');
 }
 function toolsPage() {
@@ -354,10 +407,12 @@ function toolsPage() {
    '<div class="grid">'+tools.map((t,i)=>'<article><small>'+t.ids.join(' / ')+'</small><h2>'+t.title+'</h2><nav>'+btn('打开演示','lab-'+i,true)+pairs(t.ids)+'</nav></article>').join('')+'</div>'+
    '<h2>公式实验室</h2><nav>'+guide.oldTools.map((s,i)=>'<button type="button" data-lab="'+i+'">'+s+'</button>').join('')+'</nav>';
 }
-function openLabPage(i) {
+function openLabPage(i,preset) {
  const tool=tools[i];
  page.innerHTML='<small>'+guide.title+'　/　互动演示</small><h1>'+tool.title+'</h1><section class="studyLab" id="labSpace"></section><nav>'+pairs(tool.ids)+btn('更多演示','tools')+'</nav>';
- tool.mount($('labSpace'));
+ const space=$('labSpace');
+ if(preset!==undefined)space.dataset.studyQuestion=tool.ids[Number(preset)];
+ tool.mount(space);
 }
 function bonusPage(){
  const groups=courseOrder().filter(i=>guide.supplements.some(s=>s.i===i));
@@ -399,21 +454,40 @@ function retryPage(){
 const paperRows = mode => guide.paper.filter(q=>mode==='mock'||q[3]);
 const paperMinutes = mode => mode==='short'?50:105;
 function safeScore(v,max){
- return typeof v==='number' && Number.isFinite(v)&&v>=0&&v<=max&&Number.isInteger(v*2);
+ return Number.isFinite(v)&&Number.isFinite(max)&&max>0&&v>=0&&v<=max&&Number.isSafeInteger(v*2);
 }
 function cleanPapers(saved){
  const out={};
  if(!record(saved))return out;
  for(const mode of ['mock','short']){
-  const source=saved[mode];if(!record(source))continue;
+  if(!has(saved,mode))continue;
+  const source=saved[mode];
+  if(!record(source))throw Error('invalid');
   const rows=paperRows(mode), ks=rows.map(q=>q[0]),max=paperMinutes(mode)*60;
+  for(const field of ['notes','flag','scores','corrected']){
+    if(has(source,field)&&!record(source[field]))throw Error('invalid');
+  }
+  for(const field of ['remaining','deadline','round']){
+    if(has(source,field)&&(!Number.isSafeInteger(source[field])||source[field]<(field==='round'?1:0)))throw Error('invalid');
+  }
+  if(source.remaining>max||has(source,'submitted')&&typeof source.submitted!=='boolean')throw Error('invalid');
   const p={notes:{},scores:{},flag:marks(source.flag,ks),corrected:marks(source.corrected,ks),
     remaining:Number.isInteger(source.remaining)&&source.remaining>=0&&source.remaining<=max?source.remaining:max,
     submitted:source.submitted===true,deadline:0,round:Math.min(999,Math.max(1,Math.floor(Number(source.round)||1)))};
   if(!p.submitted&&Number.isSafeInteger(source.deadline)&&source.deadline>0)p.deadline=Math.min(Date.now()+max*1000,source.deadline);
   for(const [id,,pts] of rows){
-   if(typeof source.notes?.[id]==='string')p.notes[id]=source.notes[id].slice(0,1600);
-   if(p.submitted&&safeScore(source.scores?.[id],pts))p.scores[id]=source.scores[id];
+   for(const field of ['flag','corrected']){
+     if(source[field]&&has(source[field],id)&&![true,false,1,0].includes(source[field][id]))throw Error('invalid');
+   }
+   if(source.notes&&has(source.notes,id)){
+     const text=source.notes[id];
+     if(typeof text!=='string'||text.length>1600)throw Error('invalid');
+     p.notes[id]=text;
+   }
+   if(source.scores&&has(source.scores,id)){
+     if(!safeScore(source.scores[id],pts)||!p.submitted)throw Error('invalid');
+     p.scores[id]=source.scores[id];
+   }
   }
   out[mode]=p;
  }
@@ -430,6 +504,7 @@ function renderPaper(mode){
  const full=mode==='mock',rows=paperRows(mode),total=rows.reduce((s,q)=>s+q[2],0);
  const p=state.paper[mode] ||= {notes:{},scores:{},flag:{},corrected:{},deadline:0,remaining:paperMinutes(mode)*60,submitted:false,round:1};
  const result=p.submitted;
+ const current=()=>state.paper[mode]===p&&p.submitted===result&&page.refreshPaper===paint;
  page.innerHTML='<small>'+guide.title+'　/　自编训练 · 第 '+p.round+' 次</small><h1>'+(full?'整卷训练':'精简训练')+'</h1>'+
   '<p>'+rows.length+' 题 · '+total+' 分 · '+paperMinutes(mode)+' 分钟。'+(full?guide.paperIntro:'从整卷抽取题目，沿用原编号，两份记录分开。想测整卷时建议先做整卷。')+'</p>'+
   '<nav>'+btn(full?'切换到精简卷':'切换到整卷',full?'short':'mock')+btn('35 分钟小测','exam')+'</nav>'+
@@ -475,8 +550,9 @@ function renderPaper(mode){
    const field=$('note'+id);
    if(!result){
      field.value=p.notes[id]||'';
-     field.oninput=()=>{p.notes[id]=field.value.slice(0,1600);save();paint()};
+     field.oninput=()=>{if(!current())return;p.notes[id]=field.value.slice(0,1600);save();paint()};
      $('flag'+id).onclick=e=>{
+       if(!current())return;
        if(p.flag[id])delete p.flag[id];else p.flag[id]=1;
        e.currentTarget.textContent=p.flag[id]?'已标记':'标记难题';
        e.currentTarget.setAttribute('aria-pressed',String(!!p.flag[id]));save();paint();
@@ -485,6 +561,7 @@ function renderPaper(mode){
      field.hidden=!p.notes[id];field.textContent=p.notes[id]?'你的记录　'+p.notes[id]:'';
      const sc=$('score'+id);sc.value=p.scores[id]??'';
      sc.oninput=()=>{
+       if(!current())return;
        const v=sc.valueAsNumber;
        if(sc.validity.badInput||sc.value!==''&&!safeScore(v,max)){
          $('error'+id).textContent='请填 0 至 '+max+'，最小半分。当前值未计分。';sc.setAttribute('aria-invalid','true');
@@ -496,21 +573,24 @@ function renderPaper(mode){
        delete p.corrected[id];$('correct'+id).setAttribute('aria-pressed','false');$('correct'+id).textContent='标记已订正';save();paint();
      };
      $('correct'+id).onclick=e=>{
+       if(!current())return;
        if(p.corrected[id])delete p.corrected[id];else p.corrected[id]=1;
        e.currentTarget.textContent=p.corrected[id]?'已订正':'标记已订正';
        e.currentTarget.setAttribute('aria-pressed',String(!!p.corrected[id]));save();paint();
      };
    }
  }
- $(result?'resetPaper':'submitPaper').onclick=()=>{$('paperConfirm').hidden=false;$('cancelCheck').focus()};
+ $(result?'resetPaper':'submitPaper').onclick=()=>{if(!current())return;$('paperConfirm').hidden=false;$('cancelCheck').focus()};
  $('cancelCheck').onclick=()=>{$('paperConfirm').hidden=true;$(result?'resetPaper':'submitPaper').focus()};
  $('agreeCheck').onclick=()=>{
+   if(!current()||$('paperConfirm').hidden)return;
    clearInterval(timer);
    if(result){state.paper[mode]={remaining:paperMinutes(mode)*60,deadline:0,submitted:false,notes:{},flag:{},scores:{},corrected:{},round:p.round+1}}
    else{p.remaining=paperTime(p);p.deadline=0;p.submitted=true}
    save();goto(mode,{replace:true});
  };
  if(!result)$('timeToggle').onclick=()=>{
+   if(!current())return;
    if(p.deadline){p.remaining=paperTime(p);p.deadline=0}
    else if(p.remaining)p.deadline=Date.now()+p.remaining*1000;
    save();paint();restoreTimer();
@@ -520,6 +600,7 @@ function renderPaper(mode){
 function restoreTimer(){
  clearInterval(timer);
  if(here==='exam'&&shortEnd&&$('clock')){
+   $('clock').disabled=true;
    const t=()=>{const left=Math.max(0,Math.ceil((shortEnd-Date.now())/1000));$('clock').textContent=left?displayTime(left):'时间到，请核对';if(!left)clearInterval(timer)};
    timer=setInterval(t,500);t();
  }else if((here==='mock'||here==='short')&&state.paper[here]?.deadline){
@@ -531,7 +612,14 @@ function restoreTimer(){
    timer=setInterval(tick,1000);tick();
  }
 }
-function start(){shortEnd=Date.now()+2100000;$('clock').disabled=true;restoreTimer()}
+function start(){
+ if(here!=='exam'||shortEnd||Object.keys(state.quick).length===testIds.length)return;
+ state.quickDeadline=shortEnd=Date.now()+2100000;
+ save();restoreTimer();
+}
+function clearQuick(){
+ state.quick={};state.quickDeadline=shortEnd=0;save();
+}
 
 // ---- existing ----
 function toggleRetry(k){
@@ -542,7 +630,11 @@ function toggleRetry(k){
 function retryLabel(k){
  const button=$('again');
  if(button)button.textContent=state.practiceAgain[k]?'移出重练清单':'加入重练清单';
- if($('done'))$('done').textContent=state.done[k]?'已掌握 · 改为重练':'能独立做出，标为掌握'
+ if($('done'))$('done').textContent=state.done[k]?'已掌握 · 改为重练':'能独立做出，标为掌握';
+ for(const b of page.querySelectorAll('button[data-question]')){
+   const id=b.dataset.question;
+   b.textContent=(state.done[id]?'✓ ':'')+id;
+ }
 }
 function retryLinks(){
  const ids=Object.keys(state.practiceAgain).filter(k=>has(cards,k)&&state.practiceAgain[k]);
@@ -560,7 +652,7 @@ page.addEventListener('click',e=>{if(e.target.matches('figure img')){let z=$('zo
 function question(q,hide=false){return '<article><strong>'+q.name+'</strong><p>'+q.task+'</p>'+(q.figure||'')+fold('只给第一步',q.hint)+fold('展开逐步讲解',q.steps.map((s,n)=>'<h3>'+(n+1)+'　'+s.name+'</h3><p>'+s.content+'</p>'+equation(s)).join('')+'<div class="note">'+(q.answer||q.expected)+'</div>'+(q.trap?'<p>易错点　'+q.trap+'</p>':''))+'</article>'}
 function viva(u){return '<div class="note">'+u[3]+'</div>'+fold('口述自测　'+u[4],u[5])}
 function practice(i,j){let u=units[i],id=u[6][j],c=cards[id];if(!c)return home();let g=c.gate
-page.innerHTML=tabs(i)+'<h1>'+id+'　'+c.name+'</h1><nav>'+u[6].map((k,m)=>btn((state.done[k]?'✓ ':'')+k,'q-'+i+'-'+m,m===j)).join('')+'</nav>'+viva(u)+'<section id="gateBox"><strong>落笔前先判断</strong><p>'+g.stem+'</p>'+g.options.map((v,m)=>'<button class="row" onclick="answer('+m+',\''+id+'\')">'+v+'</button>').join('')+'<div id="why" role="status"></div></section>'+c.pics+c.q.map(q=>coachedQuestion(q)).join('')+'<nav><button class="go" id="done" onclick="mark(\''+id+'\')">'+(state.done[id]?'已掌握 · 改为重练':'能独立做出，标为掌握')+'</button>'+ (j+1<u[6].length?btn('下一题 →','q-'+i+'-'+(j+1)):chapterNext(i))+'</nav><h3>按题找视频</h3>'+u[6].map((x,m)=>'<div class="subclip">'+btn(x+'　'+cards[x].name,'q-'+i+'-'+m)+' '+btn('看相关课','v-'+i+'-'+u[10][m])+'</div>').join('')}
+page.innerHTML=tabs(i)+'<h1>'+id+'　'+c.name+'</h1><nav>'+u[6].map((k,m)=>btn((state.done[k]?'✓ ':'')+k,'q-'+i+'-'+m,m===j,k)).join('')+'</nav>'+viva(u)+'<section id="gateBox"><strong>落笔前先判断</strong><p>'+g.stem+'</p>'+g.options.map((v,m)=>'<button class="row" onclick="answer('+m+',\''+id+'\')">'+v+'</button>').join('')+'<div id="why" role="status"></div></section>'+c.pics+c.q.map(q=>coachedQuestion(q)).join('')+'<nav><button class="go" id="done" onclick="mark(\''+id+'\')">'+(state.done[id]?'已掌握 · 改为重练':'能独立做出，标为掌握')+'</button>'+ (j+1<u[6].length?btn('下一题 →','q-'+i+'-'+(j+1)):chapterNext(i))+'</nav><h3>按题找视频</h3>'+u[6].map((x,m)=>'<div class="subclip">'+btn(x+'　'+cards[x].name,'q-'+i+'-'+m)+' '+btn('看相关课','v-'+i+'-'+u[10][m])+'</div>').join('')}
 function answer(m,k){
  const g=cards[k].gate;
  page.querySelectorAll('#gateBox .row').forEach((b,j)=>{b.setAttribute('aria-pressed',String(j===m));b.classList.toggle('go',j===m)});
@@ -582,6 +674,12 @@ function reveal(btn,all){
  if(!all&&!nav.hidden)panel.appendChild(nav)
 }
 function examReview(ids){
+ shortEnd=state.quickDeadline;
+ $('clock').insertAdjacentHTML('afterend',' <button id="restartQuick">重新开始本轮</button>');
+ $('restartQuick').onclick=()=>{
+   if((shortEnd||Object.keys(state.quick).length)&&!confirm('清空本轮核对记录并重新开始？重练清单会保留。'))return;
+   clearQuick();goto('exam',{replace:true});
+ };
  page.insertAdjacentHTML('beforeend','<section id="results"><h2>交卷核对</h2><p>每题都标记一次。看过提示、漏条件、算错单位的题都留到下一轮。</p><strong id="summaryScore" aria-live="polite"></strong><nav id="mistakes"></nav></section>');
  const rows=[...page.querySelectorAll('article')];
  function update(){
@@ -589,18 +687,22 @@ function examReview(ids){
  const missed=ids.filter((id,i)=>rows[i].dataset.score==='redo');
  $('summaryScore').textContent='独立完成 '+ok+' / '+ids.length+'　待重练 '+missed.length+'　未核对 '+(ids.length-ok-missed.length);
  $('mistakes').innerHTML=missed.map(id=>{let i=units.findIndex(u=>u[6].includes(id));return btn('重练 '+id,'q-'+i+'-'+units[i][6].indexOf(id))}).join('');
- if(ok+missed.length===ids.length){clearInterval(timer);shortEnd=0;$('clock').disabled=true;$('clock').textContent='已核对'}
+ if(ok+missed.length===ids.length){clearInterval(timer);state.quickDeadline=shortEnd=0;$('clock').disabled=true;$('clock').textContent='已核对'}
  }
  rows.forEach((el,n)=>{
  const id=ids[n],field=document.createElement('nav');
+ if(state.quick[id])el.dataset.score=state.quick[id];
  el.append(field);
  for(const [k,label] of [['ok','独立完成'],['redo','需要重练']]){
- const b=document.createElement('button');b.textContent=label;b.onclick=()=>{
- el.dataset.score=k;field.querySelectorAll('button').forEach(t=>{t.classList.toggle('go',t===b);t.setAttribute('aria-pressed',String(t===b))});
- if(k==='redo'){state.practiceAgain[id]=1;delete state.done[id]}else delete state.practiceAgain[id];save();update()
+ const b=document.createElement('button');b.textContent=label;
+ b.classList.toggle('go',state.quick[id]===k);b.setAttribute('aria-pressed',String(state.quick[id]===k));
+ b.onclick=()=>{
+ if(!page.contains(b))return;
+ state.quick[id]=el.dataset.score=k;field.querySelectorAll('button').forEach(t=>{t.classList.toggle('go',t===b);t.setAttribute('aria-pressed',String(t===b))});
+ if(k==='redo'){state.practiceAgain[id]=1;delete state.done[id]}else delete state.practiceAgain[id];update();save()
  };field.append(b)
  }
- });update()
+ });update();restoreTimer()
 }
 
 // ---- exercises ----
@@ -621,7 +723,7 @@ function showTools(i,id) {
  const relevant=toolsFor(id?[id]:units[i][6]);
  if(relevant)nav.insertAdjacentHTML('beforeend',relevant);
  const old=id?guide.oldIds.findIndex(ids=>ids.includes(id)):guide.oldChapters[i];
- if(old>=0)nav.insertAdjacentHTML('beforeend','<button data-lab="'+old+'">动手试 · '+guide.oldTools[old]+'</button>');
+ if(old>=0)nav.insertAdjacentHTML('beforeend','<button data-lab="'+old+'">同类演示 · '+guide.oldTools[old]+'</button>');
 }
 function addQuickVideo(i,j){
  const u=units[i],id=u[6][j],m=u[10][j];
@@ -664,7 +766,7 @@ function updateLocation(r){
     if(state.last!==r){state.last=r;save()}
   }
   const hash=r.startsWith('v-')&&lessonNum.has(r.slice(2))?'learn-'+lessonNum.get(r.slice(2)):r;
-  if(location.hash!=='#'+hash){
+  if(location.hash!=='#'+hash&&!(r==='home'&&location.hash==='#original-practice')){
     try{history.replaceState(history.state,'','#'+hash)}catch{}
   }
   document.querySelectorAll('header [data-nav]').forEach(b=>{
@@ -677,7 +779,9 @@ function stash(){
  const fragment=document.createDocumentFragment(),y=window.scrollY;
  const anchor=page.contains(document.activeElement)?document.activeElement:null;
  const scrolls=[...page.querySelectorAll('.scroll,.stepEq,.math,.table-wrap')].filter(e=>e.scrollLeft).map(e=>[e,e.scrollLeft]);
- const snap={route:here,fragment,y,scrolls,anchor,onlyRetry,shortEnd,refresh:page.refreshPaper};
+ const record=here==='exam'?state.quick:state.paper[here];
+ const snap={route:here,fragment,y,scrolls,anchor,onlyRetry,shortEnd,refresh:page.refreshPaper,
+   record,revision:record&&JSON.stringify(record)};
  fragment.append(...page.childNodes);
  if(trail.length>=5)trail.shift();
  trail.push(snap);
@@ -686,6 +790,11 @@ function comeBack(){
  if(!trail.length){home();return}
  clearInterval(timer);
  const snap=trail.pop();
+ const current=snap.route==='exam'?state.quick:state.paper[snap.route];
+ if(snap.record&&(snap.record!==current||snap.revision!==JSON.stringify(current)||
+    (snap.route==='exam'&&snap.shortEnd!==state.quickDeadline))){
+   goto(snap.route,{replace:true});window.scrollTo(0,snap.y);return;
+ }
  here=snap.route;onlyRetry=snap.onlyRetry;shortEnd=snap.shortEnd;page.refreshPaper=snap.refresh;
  page.replaceChildren(snap.fragment);
  if(!trail.length)$('fromVid')?.remove();
@@ -715,6 +824,7 @@ function pageFooter(){
 }
 function goto(input,opts={}){
  const r=resolve(input);
+ if(here&&input==='home'&&!opts.keepQuick&&(state.quickDeadline||Object.keys(state.quick).length))clearQuick();
  const [key,x,y]=r.split('-'),i=+x||0,j=+y||0,old=here.split('-')[0];
  if(!opts.top&&!opts.replace&&r!=='home'&&trail.length&&trail[trail.length-1].route===r&&r!==here){comeBack();return}
  clearInterval(timer);
@@ -729,7 +839,7 @@ function goto(input,opts={}){
  else if(key==='plan')planPage();
  else if(['catalog','practice','formula'].includes(key))selectPage(key);
  else if(key==='tools')toolsPage();
- else if(key==='lab')openLabPage(i);
+ else if(key==='lab')openLabPage(i,y);
  else if(key==='q'){practice(i,j);addQuickVideo(i,j)}
  else if(key==='f'){formula(i);showTools(i)}
  else if(key==='all')all();

@@ -4,25 +4,50 @@ const $=key=>document.getElementById(key), data=JSON.parse($('indexdata').textCo
 const path=['01','02','03','04','05','06','07','00'];
 const map={}, pages=[...document.querySelectorAll('.sheet')],groups=path.map(c=>$('book-'+c));
 for(const n of path)for(const t of data[n].list)map[t.id]={...t,book:n};
-function warnStorage(){
- if(document.getElementById('bbStoreNotice'))return;
- const note=document.createElement('div');
+function warnStorage(text='浏览器无法保存阅读位置，离开前请记下题号或分集。'){
+ const note=$('bbStoreNotice')||document.createElement('div');
  note.id='bbStoreNotice';
  note.setAttribute('role','status');
- note.textContent='浏览器无法保存阅读位置，离开前请记下题号或分集。';
- note.addEventListener('click',()=>note.remove());
- document.body.append(note);
- setTimeout(()=>note.remove(),9500);
+ note.textContent=text;
+ note.onclick=()=>note.remove();
+ if(!note.isConnected)document.body.append(note);
+}
+const record=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
+// Reader and video history can fail independently. Never turn a failed read into a reset.
+function progress(key,valid){
+ let raw, value={}, paused=false;
+ function stop(message){paused=true;warnStorage(message)}
+ try{
+  raw=localStorage.getItem(key);
+  const parsed=raw===null?{}:JSON.parse(raw);
+  if(!record(parsed)||!valid(parsed))throw Error();
+  value=parsed;
+ }catch{stop('部分旧记录无法读取，已暂停覆盖。请记下本次阅读位置或分集。')}
+ return {value,save(changes){
+  if(paused)return;
+  try{
+   if(localStorage.getItem(key)!==raw){
+    stop('另一窗口已更新记录。本页已暂停写入，请重新打开阅读器。');return;
+   }
+   const next=JSON.stringify({...value,...changes});
+   if(next===raw)return;
+   localStorage.setItem(key,next);
+   raw=next;
+   if(localStorage.getItem(key)!==next)stop('保存结果未能确认，已暂停写入。请记下阅读位置或分集。');
+  }catch{paused=true;warnStorage()}
+ }};
 }
 const pref='em-tablet.reader.22EE31002.v1';
-let store={};
-try{store=JSON.parse(localStorage.getItem(pref)||'{}')||{}}catch{}
+const readerStore=progress(pref,s=>
+ (!('last' in s)||typeof s.last==='string')&&(!('testing' in s)||typeof s.testing==='boolean')&&
+ (!('returnTo' in s)||(record(s.returnTo)&&Object.values(s.returnTo).every(id=>typeof id==='string'))));
+const store=readerStore.value;
 let volume='',cur='',testing=store.testing===true,returnTo=store.returnTo||{},frozen=false,requested=0,queued=false;
 const good=id=>typeof id==='string'&&Object.prototype.hasOwnProperty.call(map,id);
 const target=n=>good(returnTo[n])&&map[returnTo[n]].book===n?returnTo[n]:n==='02'?'t03':data[n].list[0].id;
 const space=()=>Math.round($('controls').getBoundingClientRect().height||58)+60;
 function save(){
- try{localStorage.setItem(pref,JSON.stringify({last:cur,testing,returnTo}))}catch{warnStorage()}
+ if(cur)readerStore.save({last:cur,testing,returnTo});
 }
 function anchors(){
  if(!volume)return;
@@ -143,10 +168,11 @@ jump(good(arg)?arg:good(store.last)?store.last:'t03',good(arg)?'replace':'none')
 /* 内置的分章视频目录，讲解正文与逐题索引共用一个阅读位置。 */
 const padInfo=JSON.parse($('padData').textContent), units=padInfo.items, cKeys=padInfo.order.split(''), pad=$('padHub');
 const padKE='em-tablet.video.22EE31002.v1';
-let state={};
-try{state=JSON.parse(localStorage.getItem(padKE)||'{}')||{}}catch{}
-if(!state||typeof state!=='object'||Array.isArray(state))state={};
-if(!state.chapters||typeof state.chapters!=='object'||Array.isArray(state.chapters))state.chapters={};
+const videoStore=progress(padKE,s=>
+ (!('active' in s)||typeof s.active==='string')&&(!('skip' in s)||typeof s.skip==='boolean')&&
+ (!('chapters' in s)||(record(s.chapters)&&Object.values(s.chapters).every(n=>Number.isSafeInteger(n)&&n>=0))));
+const state=videoStore.value;
+if(!state.chapters)state.chapters={};
 let padLesson=null,showing='reader',fromQuestion='';
 const escapePad=v=>String(v).replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
 const en=escapePad;
@@ -165,7 +191,7 @@ function readBtn(text,id,cls='s-lt',task='study'){
  return button(text,task,cls,'data-q="'+en(id)+'"');
 }
 function memorize(){
- try{localStorage.setItem(padKE,JSON.stringify(state))}catch{warnStorage()}
+ videoStore.save(state);
 }
 function blockBook(mode){
  for(const id of ['controls','layout','end']){

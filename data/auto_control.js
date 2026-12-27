@@ -7,7 +7,7 @@ window.SUBJECT_BANKS["auto_control"] = {
     "generatedAt": "2026-12-04",
     "totalQuestions": 372,
     "totalChapters": 9,
-    "renderedFigurePages": 47,
+    "renderedFigurePages": 56,
     "appName": "巴比伦"
   },
   "chapters": [
