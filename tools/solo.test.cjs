@@ -37,7 +37,7 @@ function reader(k, hash, stored = {}) {
   return {w,q,all,close,type,key,state:()=>JSON.parse(w.localStorage.getItem(key))}
 }
 
-for (const [k,count,extra,paper,supp] of [['tm',12,6,8,8],['ph',45,11,19,11]]) {
+for (const [k,count,extra,paper,supp] of [['tm',12,6,8,8],['ph',49,19,19,11]]) {
   test(k+' independent lessons, video targets, progress and every daily activity', () => {
     const id = k==='tm'?'L01':'P01'
     const {w,q,all,close,state} = reader(k,'learn',{done:{[id]:1},seen:{'0-0':1},speed:1.5,drills:{3:2}})
@@ -192,7 +192,7 @@ test('a returning physics student can resume quantum or fill earlier lessons, wi
     q('.hero-route .go').click()
     assert.equal(w.location.hash,'#learn-35')
     assert.ok(q('.gaps'))
-    w.goto('learn-45')
+    w.goto('learn-49')
     assert.match(q('#nextLesson').textContent,/补第 1 段/)
     q('#nextLesson').click()
     assert.equal(w.location.hash,'#learn-1')
@@ -416,4 +416,68 @@ test('hydrogen thresholds, coupled Carnot sliders, grating missing orders and sm
     assert.match(q('.labBig').textContent,/0\.0001\s*%/)
     assert.match(q('.labNote').textContent,/99\.9999\s*%/)
   }finally{close()}
+})
+
+
+test('F labels match the course guidance without replacing the original video titles', () => {
+  const {w,q,all,close}=reader('tm','check')
+  try{
+    assert.equal(all('.checkCard').length,5)
+    assert.ok(all('.checkCard details').every(x=>!x.open))
+    for(const [n,p] of [[11,13],[12,14]]){
+      w.goto('learn-'+n)
+      assert.match(q('.scopeLabel').textContent,/F 主线/)
+      assert.match(q('.watch p').textContent,/选学/)
+      assert.equal(q('#padBili').href,'https://www.bilibili.com/video/BV1xSCPYMEqj/?p='+p+'&t=0')
+    }
+    const self=all('.lessonChecks details').find(el=>el.textContent.includes('4F_E'))
+    assert.ok(self && !self.open && self.textContent.includes('29 400'))
+    assert.equal(w.eval('lessonSeconds()'),18182)
+    assert.equal(w.eval("watchInfo(0,3).span+watchInfo(0,4).span"),2413)
+  }finally{close()}
+})
+
+test('physics appends four lessons, preserves supplement IDs and keeps historical check marks separate', () => {
+  const seen={}
+  for(const [unit,count] of [[0,13],[1,26],[2,2],[3,4]])for(let n=0;n<count;n++)seen[unit+'-'+n]=1
+  const old={seen,lesson:'0-12',last:'v-0-14',micro:{'0-12':'hint'},days:{'0103-1430':1,'0105-1100':1},done:{P11:1},speed:1.5}
+  const {w,q,all,close,state}=reader('ph','home',old)
+  try{
+    assert.match(q('.progress-panel').textContent,/45 \/ 49/)
+    assert.equal(w.eval('lessonSeconds()'),23295)
+    assert.equal(w.eval('lessonSeconds(46,49)'),2706)
+    for(let j=13;j<=17;j++){
+      w.goto('v-0-'+j)
+      assert.equal(q('#padBili').href,'https://www.bilibili.com/video/BV1wW411y7h9/?p='+(j+5)+'&t=0')
+      assert.equal(q('#nextLesson'),null)
+    }
+    w.goto('plan')
+    assert.equal(q('[data-slot="0103-1430"] .slotDone').getAttribute('aria-pressed'),'true')
+    assert.equal(q('[data-slot="0103-1545"] .slotDone').getAttribute('aria-pressed'),'false')
+    assert.equal(q('[data-slot="0105-1100"] .slotDone').getAttribute('aria-pressed'),'true')
+    w.goto('learn-45')
+    const pages=[['BV1wW411y7h9',14],['BV1wW411y7h9',15],['BV1HG411H73N',71],['BV1wW411y7h9',16]]
+    for (const [index,[bv,p]] of pages.entries()) {
+      q('#nextLesson').click()
+      assert.equal(w.location.hash,'#learn-'+(46+index))
+      assert.equal(q('#padBili').href,'https://www.bilibili.com/video/'+bv+'/?p='+p+'&t=0')
+      assert.equal(q('#microSolution').open,false)
+      assert.equal(q('#courseList .row.go').dataset.slotId,'0-'+(18+index))
+      q('#seenLesson').click()
+      assert.match(q('#courseList .row.go').textContent,/已看/)
+      assert.equal(state().seen['0-'+(18+index)],1)
+      assert.equal(state().seen['0-'+(13+index)],undefined)
+    }
+    q('#nextLesson').click()
+    assert.equal(w.location.hash,'#practice')
+    assert.equal(state().micro['0-12'],'hint')
+    assert.equal(state().done.P11,1)
+    assert.equal(state().speed,1.5)
+    assert.equal(Object.keys(state().seen).length,49)
+    w.goto('check')
+    assert.equal(all('.checkCard').length,7)
+    for(const a of all('.checkCard button')){
+      assert.ok(w.validRoute(a.getAttribute('onclick').split("'")[1]))
+    }
+  } finally {close()}
 })

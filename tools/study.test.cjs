@@ -232,7 +232,21 @@ if(course==='phstudy'){
 let q=0,t=0,n=0
 for(let i=0;i<chapters;i++){
 let u=w.eval('units['+i+']')
-for(let j=0;j<u[7].length+u[8].length;j++){w.goto('v-'+i+'-'+j);let a=d.querySelector('#padBili');assert.equal(a.target,'_blank');assert.ok(a.href.includes('?p='+[...u[7],...u[8]][j][1]+'&t=0'));n++}
+const videos=[...u[7],...u[8]], slots=w.eval('guide.videoSlots?.['+i+']')||videos.map((_,j)=>j)
+assert.deepEqual(Array.from(slots).sort((a,b)=>a-b),Array.from({length:videos.length},(_,j)=>j))
+const windows=w.eval('guide.windows||{}')
+for(const [pos,[bv,p,duration]] of videos.entries()){
+  const j=slots[pos],code=i+'-'+j
+  w.goto('v-'+code)
+  const a=d.querySelector('#padBili'), [start,end]=windows[code]||[0,duration]
+  assert.ok(0<=start && start<end && end<=duration)
+  assert.equal(a.target,'_blank')
+  assert.equal(a.href,'https://www.bilibili.com/video/'+bv+'/?p='+p+'&t='+start)
+  const label=d.querySelector('.watch strong').textContent
+  const stop=end===duration?'看到完':'看到 '+[Math.floor(end/60),end%60].map(q=>String(q).padStart(2,'0')).join(':')+' 停'
+  assert.ok(label.includes(stop),label)
+  n++
+}
 for(let j=0;j<u[6].length;j++){w.goto('q-'+i+'-'+j);d.querySelector('.row').click();assert.ok(d.querySelector('#why').textContent);for(const item of d.querySelectorAll('article'))assert.ok(item.querySelector('.note').textContent.trim());q+=d.querySelectorAll('article').length;assert.doesNotMatch(d.querySelector('#page').textContent,/undefined|\[object Object\]|NaN|\[\[ANCHOR/)}
 w.goto('f-'+i);t+=d.querySelectorAll('math').length;assert.ok(d.querySelector('math'))}
 w.goto('exam');assert.equal(d.querySelectorAll('article').length,6);w.start();w.goto('all');assert.equal(d.querySelectorAll('article').length,count);assert.equal(d.querySelectorAll('figure img').length,figs);assert.equal(errors.length,0,errors.join())

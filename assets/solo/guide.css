@@ -194,3 +194,17 @@ footer button{font-size:14px;padding:6px 11px}
  header b{font-size:14px}
  header button[data-nav]{font-size:13px}
 }
+
+/* Use the existing course palette in both system themes. */
+.scopeLinks{margin:12px 0;gap:8px;flex-wrap:wrap}
+.scopeLinks>button:first-child,.scopeLabel{color:var(--sea);font-weight:700}
+.watch .scopeLabel{display:block;font-size:.92rem;margin-bottom:5px}
+.checkGrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));align-items:start}
+.checkCard,.lessonChecks{line-height:1.65;overflow-wrap:anywhere}
+.checkCard h3{margin-top:0}
+.checkCard small,.lessonChecks small{display:block;color:var(--sub);margin-top:10px}
+.lessonChecks>div{margin:14px 0;padding:16px;border-left:3px solid var(--sea);background:var(--soft);border-radius:4px 12px 12px 4px}
+.lessonChecks details{margin:8px 0}
+.lessonChecks summary{cursor:pointer}
+.lessonChecks nav,.checkCard nav{margin-bottom:0}
+.demo math,.try math{font-size:1.07em}

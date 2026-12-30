@@ -9,9 +9,15 @@ const has = (obj,k) => Object.prototype.hasOwnProperty.call(obj,k);
 const record = v => v && typeof v === 'object' && !Array.isArray(v);
 const speeds = [1,1.25,1.5,1.75,2], seq = guide.lessons, days = guide.days;
 const questionIndex = new Map(), lessonNum = new Map(), tools = window.studyLabs?.[course] || [];
-const mainCode = l => l.i+'-'+l.j;
+// A course can grow without repointing previously shared v-i-j links.
+// Unit order is for display. Slot IDs are persistent for routes and progress.
+const slotFor = (i,pos) => guide.videoSlots?.[i]?.[pos] ?? pos;
+const clipBySlot = units.map((unit,i) => new Map(
+  unit[7].concat(unit[8]).map((v,pos)=>[slotFor(i,pos),v])
+));
+const mainCode = l => l.i+'-'+slotFor(l.i,l.j);
 const lessonVideo = l => units[l.i][7][l.j];
-const lessonRoute = (i,j) => 'v-'+i+'-'+j;
+const lessonRoute = (i,j) => 'v-'+i+'-'+slotFor(i,j);
 const questionRoute = id => 'q-'+questionIndex.get(id).join('-');
 const labelFor = id => id+' '+cards[id].name;
 const lessonSeconds = (a=1,b=seq.length) => seq.slice(a-1,b).reduce((s,l)=>s+lessonVideo(l)[2],0);
@@ -38,14 +44,14 @@ function pairs(ids){return ids.map(id=>btn(labelFor(id),questionRoute(id))).join
 function fold(title,s){return '<details><summary>'+title+'</summary>'+s+'</details>'}
 function validRoute(route) {
   if(typeof route!=='string')return false;
-  if(['home','learn','catalog','plan','focus','all','exam','mock','short','retry','backup','bonus','tools','formula','practice'].includes(route))return true;
+  if(['home','learn','catalog','check','plan','focus','all','exam','mock','short','retry','backup','bonus','tools','formula','practice'].includes(route))return true;
   const m=/^(v|q|f|learn|lab)-(\d+)(?:-(\d+))?$/.exec(route);
   if(!m)return false;
   const [,kind,a,b]=m,i=Number(a);
   if(kind==='learn')return !b && i>0 && i<=seq.length;
   if(kind==='lab')return i<tools.length && (b===undefined || Number(b)<tools[i].ids.length);
   const u=units[i];
-  return !!u && (kind==='f'?b===undefined:b!==undefined&&Number(b)<(kind==='q'?u[6].length:u[7].length+u[8].length));
+  return !!u && (kind==='f'?b===undefined:b!==undefined&&(kind==='q'?Number(b)<u[6].length:clipBySlot[i].has(Number(b))));
 }
 function resolve(r) {
   if(!validRoute(r))return 'home';
@@ -226,6 +232,36 @@ function gapLinks(n,all=false){
   const jump=gap>1?btn('补第 '+gap+' 段','learn-'+gap):'';
   return first+jump;
 }
+function clockPoint(t) {
+  return [Math.floor(t/60),t%60].map(s=>String(s).padStart(2,'0')).join(':');
+}
+function watchInfo(i,j) {
+  const key=i+'-'+j, video=clipBySlot[i].get(j), [bv,p,total,raw]=video;
+  const [start,end]=guide.windows?.[key] || [0,total];
+  const begin=start?clockPoint(start)+' 开始':'从头开始';
+  const stop=end===total?'看到完':'看到 '+clockPoint(end)+' 停';
+  return {raw,p,begin,stop,part:start>0||end<total,span:end-start,
+    flag:guide.flags?.[key]||'',url:'https://www.bilibili.com/video/'+bv+'/?p='+p+'&t='+start};
+}
+function checkLinks(row,n=0) {
+  return row.links.filter(([,route])=>route!=='learn-'+n).map(([text,route])=>btn(text,route)).join('');
+}
+function crossCheck(c,n=0) {
+  return '<article class="checkCard"><h3>'+esc(c.topic)+'</h3><p>'+esc(c.ask)+'</p>'+
+   fold('先想一步，再看判断','<p>'+esc(c.answer)+'</p>')+
+   '<nav>'+checkLinks(c,n)+'</nav><small>'+esc(c.source)+'</small></article>';
+}
+function checkPage(){
+  page.innerHTML='<small>'+esc(guide.title)+' · 按题找课</small><h1>'+esc(guide.checkTitle)+'</h1>'+
+   '<p>'+esc(guide.checkLead)+'</p><nav>'+btn('接着看主线','learn',true)+btn('完整选集','catalog')+
+   btn('课件补练','bonus')+btn('每日安排','plan')+'</nav><div class="grid checkGrid">'+
+   guide.checks.map(c=>crossCheck(c)).join('')+'</div>';
+}
+function fastPath(){
+  return '<nav class="scopeLinks">'+btn(guide.checkTitle,'check')+
+    guide.pick.map(([label,dest])=>btn(label,dest)).join('')+'</nav>';
+}
+
 function overview(){
   const n=resumeLesson(),l=seq[n-1],last=state.last,seen=Object.keys(state.seen).length;
   const allSeen=seen===seq.length;
@@ -235,7 +271,7 @@ function overview(){
     '<div class="hero-route"><b>'+(allSeen?'主线视频已看完':String(n).padStart(2,'0')+'　'+l.title)+'</b><nav>'+
     btn(headline,allSeen?'practice':'learn',true)+gapLinks(n,allSeen)+btn('每日安排','plan')+btn('选集与补看','catalog')+
     (other?btn('回到上次的'+routeName(last),last):'')+'</nav></div></div>'+stats()+'</div>'+
-    '<nav class="hubActions">'+btn('逐题练习','practice')+btn('公式自测','formula')+btn('连续详解','all')+btn('课件补练','bonus')+btn('互动演示','tools')+btn('35 分钟小测','exam')+btn('105 分钟整卷','mock')+'</nav>'+
+    fastPath()+'<nav class="hubActions">'+btn('逐题练习','practice')+btn('公式自测','formula')+btn('连续详解','all')+btn('课件补练','bonus')+btn('互动演示','tools')+btn('35 分钟小测','exam')+btn('105 分钟整卷','mock')+'</nav>'+
     '<div class="secHead"><h2>按章学习</h2><small>点章节选集可从指定位置开始</small></div><div class="grid">'+courseOrder().map((i,p)=>{
       const u=units[i],first=lessonNum.get(i+'-0');
       return '<article><small>0'+(p+1)+'　'+u[1]+'</small><h2>'+u[0]+'</h2><p>'+u[2]+'</p><small>第 '+first+'–'+(first+u[7].length-1)+' 段 · '+mins(seconds(u))+' · 例题 '+u[6].filter(k=>state.done[k]).length+' / '+u[6].length+'</small>'+
@@ -248,26 +284,28 @@ function overview(){
 }
 function routeName(r) {
   const base=r.split('-')[0];
-  return ({v:'视频',q:'例题',f:'公式',exam:'小测',short:'精简卷',mock:'整卷',all:'连续详解',focus:'考前十练',bonus:'加练',tools:'互动演示',lab:'互动演示',formula:'公式'})[base]||'页面';
+  return ({check:'查漏',v:'视频',q:'例题',f:'公式',exam:'小测',short:'精简卷',mock:'整卷',all:'连续详解',focus:'考前十练',bonus:'加练',tools:'互动演示',lab:'互动演示',formula:'公式'})[base]||'页面';
 }
 function videoRow(i,j,selected=false) {
-  const u=units[i],v=u[7].concat(u[8])[j],n=lessonNum.get(i+'-'+j);
-  const watched=!!state.seen[i+'-'+j],mark=state.micro[i+'-'+j];
-  const detail=(n?'第 '+n+' 段 · ':'补看 · ')+'P'+v[1]+' · '+mins(v[2])+(watched?' · 已看':'')+(mark?' · '+labels[mark]:'');
-  return '<button class="row courseRow '+(selected?'go':'')+'" onclick="goto(\'v-'+i+'-'+j+'\')"><span>'+(n?seq[n-1].title:esc(v[3]))+'</span><small>'+detail+'</small></button>';
+  const v=watchInfo(i,j), code=i+'-'+j, n=lessonNum.get(code);
+  const watched=!!state.seen[code],mark=state.micro[code];
+  const kind=n?'第 '+n+' 段':v.part?'补看片段':'补看';
+  const detail=kind+' · P'+v.p+' · '+mins(v.span)+(watched?' · 已看':'')+(mark?' · '+labels[mark]:'');
+  const title=n?seq[n-1].title:v.flag||v.raw;
+  return '<button class="row courseRow '+(selected?'go':'')+'" data-slot-id="'+code+'" onclick="goto(\'v-'+code+'\')"><span>'+esc(title)+'</span><small>'+esc(detail)+'</small></button>';
 }
 function selectPage(r){
  const h={catalog:'选集与补看',practice:'逐题练习',formula:'公式自测'}[r];
  page.innerHTML='<small>'+guide.title+'</small><h1>'+h+'</h1><nav>'+btn('接着看课','learn',true)+btn('重练清单','retry')+btn('综合加练','bonus')+
    (r==='practice'?btn('考前十练','focus')+btn('闭卷小测','exam')+btn('做整卷','mock'):'')+'</nav>'+
-   (r==='catalog'?stats():'')+
+   (r==='catalog'?fastPath()+stats():'')+
    (r!=='formula'?'<input type="search" class="find" id="findCourse" placeholder="输入题号、章节或关键词" aria-label="搜索题号、章节或关键词"><small id="matches" role="status"></small>':'')+
    courseOrder().map(i=>{
      const u=units[i];
-     const rows=r==='catalog'?u[7].concat(u[8]).map((v,j)=>{
-       const n=lessonNum.get(i+'-'+j);
+     const rows=r==='catalog'?u[7].concat(u[8]).map((v,pos)=>{
+       const j=slotFor(i,pos), n=lessonNum.get(i+'-'+j);
        const l=n?seq[n-1]:null;
-       return '<div data-find="'+esc([v[3],u[0],l?.title||'',l?.why||'',...(l?.ids||[]).map(labelFor)].join(' '))+'">'+videoRow(i,j)+'</div>';
+       return '<div data-find="'+esc([v[3],u[0],guide.flags?.[i+'-'+j],l?.title||'',l?.why||'',guide.extra[i+'-'+j]?.[0],...(l?.ids||[]).map(labelFor)].join(' '))+'">'+videoRow(i,j)+'</div>';
      }):r==='practice'?u[6].map((id,j)=>{
        const v=segments[id],note=state.practiceAgain[id]?'重练':state.done[id]?'已掌握':'未标记';
        return '<div data-find="'+esc(u[0]+' '+labelFor(id)+' '+v[3])+'"><button type="button" class="row courseRow" onclick="goto(\'q-'+i+'-'+j+'\')"><span>'+esc(labelFor(id))+'</span><small>'+note+' · '+v[1]+'</small></button></div>';
@@ -291,13 +329,16 @@ function actionVideo(url) {
   return '<nav><a class="go" id="padBili" target="_blank" rel="noopener" href="'+esc(url)+'">打开 B 站</a><a id="padWeb" hidden target="_blank" rel="noopener">打不开？用网页版</a></nav>';
 }
 function lesson(i,j){
- const u=units[i], v=u[7].concat(u[8])[j], [bv,p,t,title]=v, code=i+'-'+j;
+ const u=units[i], v=watchInfo(i,j), code=i+'-'+j;
  const n=lessonNum.get(code), l=n?seq[n-1]:null, seen=!!state.seen[code];
- const url='https://www.bilibili.com/video/'+bv+'/?p='+p+'&t=0';
+ const related=n?guide.checks.filter(c=>c.go.includes(n)):[];
  const rest=n&&n<seq.length?seq[n]:null, gap=n?missingBefore(n):0;
  const banner='<small>'+guide.title+'　/　'+u[0]+'　·　'+(n?'第 '+n+' / '+seq.length+' 段':'按需补看')+'</small>'+
-  '<h1>'+(l?l.title:esc(title))+'</h1><p class="why">'+(l?l.why:guide.extra[code]?.[0]||u[3])+'</p>';
- const clip='<section class="watch"><div><strong>P'+p+'　从头开始，看到完</strong><p>'+esc(title)+'</p><small>原速 '+clockText(t)+' · '+state.speed+' 倍约 '+clockText(t/state.speed)+'</small></div>'+actionVideo(url)+'</section>';
+  '<h1>'+esc(l?l.title:v.flag||v.raw)+'</h1><p class="why">'+(l?l.why:guide.extra[code]?.[0]||u[3])+'</p>';
+ const flag=n&&v.flag?'<b class="scopeLabel">'+esc(v.flag)+'</b>':'';
+ const clip='<section class="watch"><div>'+flag+'<strong>P'+v.p+'　'+v.begin+'，'+v.stop+'</strong>'+
+   '<p>'+(v.flag?'原片 · ':'')+esc(v.raw)+'</p><small>'+(v.part?'片段':'原速')+' '+clockText(v.span)+
+   ' · '+state.speed+' 倍约 '+clockText(v.span/state.speed)+'</small></div>'+actionVideo(v.url)+'</section>';
  let content='';
  if(l) {
    const ids=l.ids, labs=toolsFor(ids);
@@ -308,18 +349,22 @@ function lesson(i,j){
      '<nav class="rate" aria-label="自评这道变式">'+Object.entries(labels).map(([m,label])=>'<button data-grade="'+m+'" aria-pressed="'+(state.micro[code]===m)+'">'+label+'</button>').join('')+'</nav>'+
      '<small id="microStatus" role="status"></small></section></div>';
    if(ids.length || labs)content+='<section class="practiceLinks"><b>接着练</b><nav>'+pairs(ids)+labs+'</nav></section>';
-   const end=n===seq.length;
+    if(related.length)content+='<aside class="lessonChecks">'+related.map(c=>
+      '<div><b>'+esc(c.topic)+'</b>'+fold('先自测，再决定是否补看','<p>'+esc(c.ask)+'</p>'+
+      fold('核对判断','<p>'+esc(c.answer)+'</p>')+'<small>'+esc(c.source)+'</small>')+
+      '<nav>'+checkLinks(c,n)+'</nav></div>').join('')+'</aside>';
+    const end=n===seq.length;
    const next=end?(gap?'看完，补第 '+gap+' 段':'看完，去闭卷练习'):'看完，下一段 →';
    content+='<div class="nextBox">'+(rest?'<small>下一段　'+rest.title+'</small>':gap?'<small>到了最后一段，前面还有没标已看的课。可以补看，也可以直接练习。</small>':'<small>到这里是主线最后一段。先把标记过的变式做一遍，再计时。</small>')+
      '<nav><button id="nextLesson" class="go">'+next+'</button><button id="seenLesson" aria-pressed="'+seen+'">'+(seen?'已看 · 撤销标记':'只标已看')+'</button>'+
      (n>1?btn('上一段','learn-'+(n-1)):'')+(rest?btn('先跳过','learn-'+(n+1)):gap?btn('直接练习','practice'):'')+btn('每日安排','plan')+'</nav></div>';
  }else{
    const info=guide.extra[code];
-   content=(info?'<section><h2>看完动笔</h2><p>'+info[1]+'</p>'+fold('核对方法','<p>'+info[2]+'</p>')+'</section>':'')+'<nav>'+btn('回到主线','learn',true)+btn('本章首题','q-'+i+'-0')+btn('综合加练','bonus')+'</nav>';
+   content=(info?'<section><h2>看完动笔</h2><p>'+info[1]+'</p>'+fold('核对方法','<p>'+info[2]+'</p>')+'</section>':'')+'<nav>'+btn('回到主线','learn',true)+btn(guide.checkTitle,'check')+btn('本章首题','q-'+i+'-0')+btn('综合加练','bonus')+'</nav>';
  }
  page.innerHTML=banner+(gap?'<nav class="gaps"><small>第 '+gap+' 段还没有标记已看</small>'+gapLinks(n)+'</nav>':'')+clip+content+
-  '<details id="courseList"><summary>本章选集和补看</summary>'+u[7].concat(u[8]).map((z,m)=>videoRow(i,m,m===j)).join('')+'</details>'+
-  '<nav>'+btn('全部选集','catalog')+btn('本章例题','q-'+i+'-0')+btn('公式自测','f-'+i)+speedPick()+'</nav>';
+  '<details id="courseList"><summary>本章选集和补看</summary>'+[...clipBySlot[i].keys()].map(m=>videoRow(i,m,m===j)).join('')+'</details>'+
+  '<nav>'+btn(guide.checkTitle,'check')+btn('全部选集','catalog')+btn('本章例题','q-'+i+'-0')+btn('公式自测','f-'+i)+speedPick()+'</nav>';
  if(!l)return;
  const paint=()=>{
   page.querySelectorAll('[data-grade]').forEach(b=>b.setAttribute('aria-pressed',String(state.micro[code]===b.dataset.grade)));
@@ -334,7 +379,7 @@ function lesson(i,j){
    if(state.seen[code])delete state.seen[code];else state.seen[code]=1;
    save();const b=e.currentTarget;b.setAttribute('aria-pressed',String(!!state.seen[code]));
    b.textContent=state.seen[code]?'已看 · 撤销标记':'只标已看';
-   const rows=page.querySelectorAll('#courseList .row');if(rows[j])rows[j].outerHTML=videoRow(i,j,true);
+   const row=page.querySelector('#courseList [data-slot-id="'+code+'"]');if(row)row.outerHTML=videoRow(i,j,true);
  };
  $('nextLesson').onclick=()=>{
    state.seen[code]=1;
@@ -367,7 +412,7 @@ function planPage() {
   '<p>'+guide.planIntro+'</p><div class="note">时段按 1.25 倍安排，可整体顺延。时段包含动笔时间，分集看到完再试小题。有余力才看补充视频。'+
   (course==='ph'?'个人课表为 105 分钟，期初课件写 120 分钟，考前以正式通知为准。':'')+'</div>'+
   '<div class="spread"><small>'+allDays.length+' 个学习日 · 共 '+clockText(total*60)+'，主线原速 '+clockText(lessonSeconds())+'</small>'+speedPick()+'</div>'+
-  '<nav class="calendarNav">'+allDays.map(d=>'<button type="button" data-to-day="'+d+'" class="'+(d===selected?'go':'')+'">'+ +d.slice(0,2)+'.'+d.slice(2)+'</button>').join('')+'</nav>'+
+  fastPath()+'<nav class="calendarNav">'+allDays.map(d=>'<button type="button" data-to-day="'+d+'" class="'+(d===selected?'go':'')+'">'+ +d.slice(0,2)+'.'+d.slice(2)+'</button>').join('')+'</nav>'+
   '<div class="spread"><b id="dayCount">已完成 '+(days.length-left.length)+' / '+days.length+' 个时段</b><span id="planNext"></span></div>'+
   allDays.map(d=>{
     const list=days.filter(x=>x[0]===d),duration=list.reduce((s,z)=>s+dayDuration(z),0);
@@ -416,12 +461,12 @@ function openLabPage(i,preset) {
 }
 function bonusPage(){
  const groups=courseOrder().filter(i=>guide.supplements.some(s=>s.i===i));
- page.innerHTML='<small>'+guide.title+'　/　课件补练</small><h1>课件补练与综合加练</h1><p>这 '+guide.supplements.length+' 道题按课件方法自编。先列第一行，做完再打开解法和验算。标有选做的内容可以留到最后。</p>'+
+ page.innerHTML='<small>'+guide.title+'　/　课件补练</small><h1>课件补练与综合加练</h1><p>这 '+guide.supplements.length+' 道题按课件方法自编。先列第一行，做完再打开解法和验算。卡住时回到对应主课。</p>'+
   '<nav>'+groups.map(i=>'<button data-jump="supp'+i+'">'+units[i][0]+'</button>').join('')+'<button data-jump="integrated">原有综合加练</button></nav>'+
   groups.map(i=>'<h2 id="supp'+i+'">'+units[i][0]+'</h2>'+guide.supplements.filter(s=>s.i===i).map(s=>
    '<article class="ext"><small>'+esc(s.source)+'</small><h3>'+esc(s.title)+'</h3><p>'+esc(s.task)+'</p>'+
     fold('第一步','<p>'+esc(s.hint)+'</p>')+fold('完整解法与验算','<p>'+esc(s.solution)+'</p><div class="note">'+esc(s.check)+'</div>')+
-    '<nav>'+btn('回看 '+labelFor(s.hook),questionRoute(s.hook))+btn('本章公式','f-'+i)+'</nav></article>').join('')).join('')+
+    '<nav>'+(s.video?btn('回到第 '+s.video.slice(6)+' 段',s.video,true):'')+btn('回看 '+labelFor(s.hook),questionRoute(s.hook))+btn('本章公式','f-'+i)+'</nav></article>').join('')).join('')+
    '<h2 id="integrated">综合加练</h2>'+('PX1' in cards?btn('推导与证明 · 可逆绝热方程',questionRoute('PX1')):'')+
   bonus.map(([t,q,h,a,k])=>'<article><h2>'+esc(t)+'</h2><p>'+esc(q)+'</p>'+fold('第一步',esc(h))+fold('完整解法',esc(a))+(t.includes('薄透镜')?btn('薄透镜视频',guide.lens):back(k))+'</article>').join('');
  page.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>$(b.dataset.jump)?.scrollIntoView?.());
@@ -837,6 +882,7 @@ function goto(input,opts={}){
  page.replaceChildren();page.refreshPaper=null;shortEnd=0;onlyRetry=false;here=r;
  if(key==='v')lesson(i,j);
  else if(key==='plan')planPage();
+ else if(key==='check')checkPage();
  else if(['catalog','practice','formula'].includes(key))selectPage(key);
  else if(key==='tools')toolsPage();
  else if(key==='lab')openLabPage(i,y);

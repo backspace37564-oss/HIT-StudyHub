@@ -3,14 +3,14 @@
   "minProtocol": 1,
   "id": "course-library-pack",
   "revision": 1,
-  "version": "1.9.19",
+  "version": "1.9.20",
   "mode": "core",
   "onlineFirst": false,
   "archive": {
     "name": "course-library-pack-r1.zip",
     "size": 95775457,
     "sha256": "bce94e3a7eadc8a16e6225608cadda3673be927cb53a9de91bfde0ff25155bd1",
-    "url": "https://github.com/backspace37564-oss/HIT-StudyHub/releases/download/v1.9.19/course-library-pack-r1.zip"
+    "url": "https://github.com/backspace37564-oss/HIT-StudyHub/releases/download/v1.9.20/course-library-pack-r1.zip"
   },
   "expandedBytes": 95772215,
   "files": [

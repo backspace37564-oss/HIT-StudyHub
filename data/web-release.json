@@ -1,5 +1,5 @@
 {
-  "version": "1.9.19",
+  "version": "1.9.20",
   "mode": "core",
   "roots": [
     "index.html",
@@ -217,6 +217,6 @@
     "vendor/katex.min.css",
     "vendor/katex.min.js"
   ],
-  "cacheKey": "1.9.19-core-24d63047124d0c60cf8ba27b21655cc2aea265847535561cd96490ef529c93e5",
-  "coursePackSha256": "04fccc32d9f6f8b4b7f452aef1cffbee36aedfc2d32af25d612989a6e22ab0b5"
+  "cacheKey": "1.9.20-core-3878b0d1af5230321fe08aa3ec4d2fddd72cce0f91fcccc555ae2e28005d23ae",
+  "coursePackSha256": "9c64eb4242e6c6579292ffbc87edde9445bcf30294bf46e88b1a6ae5b38d2929"
 }

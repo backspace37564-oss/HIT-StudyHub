@@ -6,7 +6,7 @@
 
 - [下载最新版本](https://github.com/backspace37564-oss/HIT-StudyHub/releases/latest) · [项目仓库](https://github.com/backspace37564-oss/HIT-StudyHub)
 - 网页和 PWA 使用同一套静态文件。既有 [GitHub Pages 站点](https://backspace37564-oss.github.io/HIT-StudyHub/) 的版本以实际部署为准。
-- 本次 v1.9.19 为网页 / PWA 更新；Windows 和 Android 的正式安装包保持 v1.9.16，等待新版本签发及实机验证。网页沿用旧版已公开 PDF 链接并支持逐份校验缓存，暂未提供新版资料 ZIP。
+- 网页和 PWA 已更新至 v1.9.20。理论力学 F 保留 12 段主线，增加虚位移与惯性力自测。大学物理 B2 在原 45 段后续接 4 段量子物理，保留原进度和补看链接。Windows 与 Android 正式安装包仍为 v1.9.16。网页沿用已公开的 PDF 链接与逐份校验缓存，未发布新版资料 ZIP。
 - 本地安装包及便携版输出至 `dist/`，文件名包含当前构建版本。
 
 ## 2026 秋期末双科冲刺舱
