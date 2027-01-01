@@ -774,3 +774,49 @@ test('each independent course is selectable from every bank without borrowing a 
     assert.equal($('#subjectModal').getAttribute('aria-hidden'),'true');
   }
 });
+
+test('desktop reader lets the title bar work without activating the bank behind it', async t => {
+  const { w, $, click, key, view, switchTo, stored } = await app(t);
+  const actions = [];
+  w.pywebview = { api: { window_action: async name => { actions.push(name); return true; } } };
+  click('#btnSubjectModal');
+  click('[data-course-choice="tm"] .enter-course');
+  assert.ok($('.topbar').inert);
+  w.dispatchEvent(new w.Event('pywebviewready'));
+  assert.ok(!$('.topbar').inert);
+  assert.ok($('#subjectModal').inert);
+  assert.ok($('.main-container').inert);
+  const reader = $('.em-reader iframe');
+  const saved = stored();
+  click('[data-window-action="maximize"]');
+  assert.deepEqual(actions, ['maximize']);
+  for (const name of ['About', 'Backup', 'Stats']) {
+    click('#btn' + name + 'Modal');
+    assert.ok($('.em-reader').inert);
+    assert.ok(!$('#' + name.toLowerCase() + 'Modal').inert);
+    key('Escape');
+    assert.ok(!$('.em-reader').inert);
+    assert.equal($('.em-reader iframe'), reader);
+    assert.ok(!$('.topbar').inert);
+    assert.ok($('#subjectModal').inert);
+  }
+  click('#btnSubjectModal');
+  assert.ok(!$('#subjectModal').inert);
+  click('[data-course-choice="ph"] .enter-course');
+  view('wrong');
+  assert.equal(w.document.querySelector('.em-reader'), null);
+  assert.ok(!$('.main-container').inert);
+  assert.equal($('#subjectModal').getAttribute('aria-hidden'), 'true');
+  assert.ok($('#view-wrong').classList.contains('active'));
+  assert.deepEqual(stored(), saved);
+  view('chapters');
+  switchTo('electric_machines');
+  click('#emOpen');
+  assert.ok(!$('.topbar').inert);
+  assert.ok($('.main-container').inert);
+  click('#btnAboutModal');
+  click('button[data-close-modal="aboutModal"]');
+  assert.ok(!$('.em-reader').inert);
+  key('Escape');
+  assert.ok(!$('.main-container').inert);
+});

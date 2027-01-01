@@ -52,7 +52,7 @@ export function renderElectricStudy(panel, android, subject, chapterId) {
 
 // Keep the host mounted. It owns drafts, desktop keepalive and the window
 // controls. The lesson owns its own scroll and never writes bank state.
-export function bindElectricStudy(panel, android) {
+export function bindElectricStudy(panel, android, syncHost, closePicker) {
   if (!panel || android) return; // Android intercepts these same local links natively.
   let frame, layer, previousFocus, historyEntry = false;
   const readerPath = new URL(readerHome, location.href);
@@ -64,29 +64,30 @@ export function bindElectricStudy(panel, android) {
   const allowed = url => url.origin === readerPath.origin &&
     [readerPath.pathname, plainPath.pathname, psPath.pathname, ...finalPaths.keys()].includes(url.pathname);
   const body = document.body;
-  const host = document.querySelector('.main-container');
   const topbar = document.querySelector('.topbar');
-  const locked = [];
+  const size = typeof ResizeObserver === 'function' && new ResizeObserver(updateInset);
   function updateInset() {
     if (!layer) return;
     const height = body.classList.contains('native-window') ? topbar?.getBoundingClientRect().bottom : 0;
     layer.style.top = Math.max(0, height || 0) + 'px';
+    layer.setAttribute('aria-modal', String(!body.classList.contains('native-window')));
   }
   function dismiss(back = true) {
     if (!layer) return;
     window.removeEventListener('resize', updateInset);
     window.removeEventListener('pywebviewready', updateInset);
+    if (size) size.disconnect();
     layer.remove();
     layer = frame = null;
     body.classList.remove('em-reading');
-    while (locked.length) locked.pop().removeAttribute('inert');
+    syncHost();
     previousFocus?.focus({ preventScroll: true });
     previousFocus = null;
     if (back && historyEntry && history.state?.babylonStudy) history.back();
     historyEntry = false;
   }
   function onKey(event) {
-    if (!frame || event.key !== 'Escape' || event.defaultPrevented) return;
+    if (!frame || layer.inert || event.key !== 'Escape' || event.defaultPrevented) return;
     event.preventDefault();
     event.stopPropagation();
     if (!frame.contentWindow?.babylonReaderBack?.()) dismiss();
@@ -127,8 +128,6 @@ export function bindElectricStudy(panel, android) {
     layer = document.createElement('div');
     layer.className = 'em-reader';
     layer.setAttribute('role', 'dialog');
-    layer.setAttribute('aria-modal', 'true');
-    const sourcePicker = anchor.closest('#subjectModal');
     const path = new URL(anchor.href).pathname;
     const power = path === psPath.pathname;
     const finalTitle = finalPaths.get(path);
@@ -144,19 +143,14 @@ export function bindElectricStudy(panel, android) {
     frame.src = anchor.href;
     layer.append(frame);
     body.classList.add('em-reading');
-    // Lock the picker, but keep its modal stack entry to suspend bank timing.
-    for (const el of sourcePicker ? [sourcePicker] : [host, ...topbar.querySelectorAll('.subject-switcher-btn, nav, .topbar-actions')]) {
-      if (el && !el.hasAttribute('inert')) {
-        el.setAttribute('inert', '');
-        locked.push(el);
-      }
-    }
     try {
       history.pushState({ babylonStudy: true }, '', location.href);
       historyEntry = true;
     } catch { historyEntry = false; }
     updateInset();
     body.append(layer);
+    syncHost();
+    if (size && topbar) size.observe(topbar);
     window.addEventListener('resize', updateInset);
     window.addEventListener('pywebviewready', updateInset);
     layer.querySelector('button').focus({ preventScroll: true });
@@ -168,6 +162,18 @@ export function bindElectricStudy(panel, android) {
     event.preventDefault();
     open(anchor);
   };
+  // Switching the host view leaves the lesson. Utility dialogs, appearance
+  // and window controls must keep the same iframe and scroll position.
+  topbar.addEventListener('click', event => {
+    if (!layer || layer.inert) return;
+    if (event.target.closest('.nav-tab')) {
+      const fromPicker = previousFocus.closest('#subjectModal');
+      dismiss();
+      if (fromPicker) closePicker();
+    } else if (event.target.closest('#btnSubjectModal')) {
+      dismiss();
+    }
+  }, true);
   panel.addEventListener('click', handleOpen);
   finalsEntry?.addEventListener('click', handleOpen);
   document.getElementById('subjectModalBody')?.addEventListener('click', handleOpen);

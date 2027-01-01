@@ -1,7 +1,7 @@
 window.APP_CONFIG = {
   appName: "巴比伦",
   appSubtitle: "BABYLON // ARCHIVE",
-  version: "1.9.20",
+  version: "1.9.21",
   githubOwner: "backspace37564-oss",
   githubRepo: "HIT-StudyHub",
   author: "backspace37564-oss"

@@ -365,12 +365,20 @@ for (const [k,id,other,correct,defaultAnswer,totals] of [
     const {w,q,all,close}=reader(k,'plan')
     try{
       const route=()=>q('#planNext button').getAttribute('onclick')
-      const before=route(),slot=all('.slot').find(el=>el.querySelector('nav button').getAttribute('onclick')===before)
-      const done=slot.querySelector('.slotDone')
-      done.focus();done.click()
-      assert.notEqual(route(),before)
-      assert.equal(w.document.activeElement,done)
-      for(const b of all('.slotDone[aria-pressed=false]'))b.click()
+      // Today's paper and the grading slot can intentionally open the same paper.
+      const selected=q('[data-to-day].go').dataset.toDay
+      const slots=all('.slot'),today=el=>el.dataset.slot.startsWith(selected+'-')
+      const order=[...slots.filter(today),...slots.filter(el=>!today(el))]
+      const target=slot=>slot.querySelector('nav button').getAttribute('onclick')
+      assert.equal(route(),target(order[0]))
+      for(const [index,slot] of order.entries()){
+        const done=slot.querySelector('.slotDone')
+        done.focus();done.click()
+        assert.equal(w.document.activeElement,done)
+        assert.equal(done.getAttribute('aria-pressed'),'true')
+        assert.ok(q('#dayCount').textContent.includes((index+1)+' / '+order.length))
+        if(index+1<order.length)assert.equal(route(),target(order[index+1]))
+      }
       assert.equal(route(),"goto('retry')")
     }finally{close()}
   })

@@ -221,14 +221,29 @@ import { assembleMock, mockProfile, mockTypeCounts } from './mock-exams.mjs';
     }, 2300);
   }
 
+  const reading = () => document.body.classList.contains('em-reading');
+
+  function isolate(element, locked) {
+    element.inert = locked;
+    element.toggleAttribute('inert', locked);
+  }
+
+  function activeDialog() {
+    const id = modalStack[modalStack.length - 1];
+    // Keep the picker mounted for back navigation, but suspend its focus trap.
+    return reading() && id === 'subjectModal' ? null : id;
+  }
+
   function syncModalIsolation() {
-    const activeId = modalStack[modalStack.length - 1] || null;
+    const activeId = activeDialog();
     document.querySelectorAll('.modal').forEach(modal => {
-      modal.inert = modal.id !== activeId;
+      isolate(modal, modal.id !== activeId);
     });
     [...document.body.children].forEach(element => {
       if (element.classList.contains('modal') || element.tagName === 'SCRIPT') return;
-      element.inert = Boolean(activeId);
+      const available = element.classList.contains('em-reader') ||
+        (document.body.classList.contains('native-window') && element.classList.contains('topbar'));
+      isolate(element, Boolean(activeId) || (reading() && !available));
     });
   }
 
@@ -248,7 +263,7 @@ import { assembleMock, mockProfile, mockTypeCounts } from './mock-exams.mjs';
       syncPracticeTimer();
       const focusTarget = modal.querySelector('button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex="0"]');
       requestAnimationFrame(() => {
-        if (modalStack[modalStack.length - 1] === id) focusTarget?.focus({ preventScroll: true });
+        if (activeDialog() === id) focusTarget?.focus({ preventScroll: true });
       });
       return;
     }
@@ -1085,7 +1100,7 @@ import { assembleMock, mockProfile, mockTypeCounts } from './mock-exams.mjs';
     const timerButton = document.getElementById('btnToggleTimer');
     timerButton.textContent = session.paused ? '继续' : '暂停';
     timerButton.setAttribute('aria-pressed', String(session.paused));
-    if (session.paused || document.hidden || modalStack.length) {
+    if (session.paused || document.hidden || reading() || modalStack.length) {
       stopSessionTimer();
     } else if (timerId == null) {
       lastTick = performance.now();
@@ -1537,6 +1552,7 @@ import { assembleMock, mockProfile, mockTypeCounts } from './mock-exams.mjs';
 
   // ==================== 5. 多科目切换与预留中心 ====================
   function openSubjectModal() {
+    if (activeDialog() === 'subjectModal') return;
     const body = document.getElementById('subjectModalBody');
     body.innerHTML = `
       <h4 class="picker-heading">速通课程</h4>
@@ -1651,7 +1667,9 @@ import { assembleMock, mockProfile, mockTypeCounts } from './mock-exams.mjs';
         status.textContent = '发现新版本 v' + data.latestVersion + '（当前 v' + current + '）';
         apply.textContent = isAndroidApp ? '下载并安装' : '一键更新到最新版';
       } else {
-        status.textContent = '当前已是最新版本（v' + current + '）。';
+        const channel = isAndroidApp ? '安卓安装包' : runtime.isDesktopHost ? 'Windows 课程包' : '网页版';
+        status.textContent = channel + '已是最新版本（v' + current + '）。' +
+          (isAndroidApp || runtime.isDesktopHost ? '网页版可能先行更新。' : '');
         apply.textContent = '检查网页更新';
       }
       apply.classList.toggle('hidden', !available && (silent || isAndroidApp || runtime.isDesktopHost));
@@ -1880,8 +1898,8 @@ import { assembleMock, mockProfile, mockTypeCounts } from './mock-exams.mjs';
     if (chapterSidebarMedia.addEventListener) chapterSidebarMedia.addEventListener('change', handleSidebarMediaChange);
     else chapterSidebarMedia.addListener(handleSidebarMediaChange);
     document.addEventListener('keydown', event => {
-      const activeModal = modalStack.length ? document.getElementById(modalStack[modalStack.length - 1]) : null;
-      if (document.body.classList.contains('em-reading')) return;
+      const activeModal = document.getElementById(activeDialog());
+      if (reading() && !activeModal) return;
       if (event.key === 'Escape' && activeModal) {
         event.preventDefault();
         setModalVisibility(activeModal.id, false);
@@ -2127,7 +2145,7 @@ import { assembleMock, mockProfile, mockTypeCounts } from './mock-exams.mjs';
     // Keep native activation for focused buttons and do not hijack typing or system shortcuts.
     document.addEventListener('keydown', e => {
       const s = ui.session;
-      if (!s || modalStack.length || ui.view !== 'builder' || e.defaultPrevented
+      if (!s || reading() || modalStack.length || ui.view !== 'builder' || e.defaultPrevented
         || e.ctrlKey || e.metaKey || e.altKey || e.isComposing || e.repeat) return;
       if (e.target.closest?.('input, textarea, select, [contenteditable], .scoring-review, a[href]')) return;
       const id = s.ids[s.idx];
@@ -2154,6 +2172,7 @@ import { assembleMock, mockProfile, mockTypeCounts } from './mock-exams.mjs';
     controls.hidden = false;
     document.querySelector('.window-drag-space').hidden = false;
     document.body.classList.add('native-window');
+    if (reading()) syncModalIsolation();
     controls.addEventListener('click', event => {
       const button = event.target.closest('[data-window-action]');
       if (button) api.window_action(button.dataset.windowAction)
@@ -2179,7 +2198,10 @@ import { assembleMock, mockProfile, mockTypeCounts } from './mock-exams.mjs';
     updateWrongBadge();
     initWrongFilters();
     initEvents();
-    bindElectricStudy(document.getElementById('emStudyEntry'), isAndroidApp);
+    bindElectricStudy(document.getElementById('emStudyEntry'), isAndroidApp, () => {
+      syncModalIsolation();
+      syncPracticeTimer();
+    }, () => setModalVisibility('subjectModal', false));
     renderChapterView();
     renderBuilderPanel();
     refreshShelf();
